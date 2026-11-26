@@ -29,8 +29,12 @@ public static class ForestMapBuilder
         if (scene.GetRootGameObjects().Any(g => g.name == RootName))
             throw new InvalidOperationException("The designed map already exists. Move or rename it before building another.");
         Folder("Assets/Sprites/Environment"); Folder(Prefabs); Folder("Assets/Materials/Environment");
-        if (!AssetDatabase.LoadAssetAtPath<Texture2D>(Atlas) && !AssetDatabase.CopyAsset("Assets/Sprites/Items/map1_resources.png", Atlas))
-            throw new InvalidOperationException("Could not copy the forest atlas.");
+        if (!AssetDatabase.LoadAssetAtPath<Texture2D>(Atlas))
+        {
+            string source = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/Items/Map1_Environment.png")
+                ? "Assets/Sprites/Items/Map1_Environment.png" : "Assets/Sprites/Items/map1_resources.png";
+            if (!AssetDatabase.CopyAsset(source, Atlas)) throw new InvalidOperationException("Could not copy the forest atlas.");
+        }
         var importer = (TextureImporter)AssetImporter.GetAtPath(Atlas);
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Multiple;
@@ -48,10 +52,12 @@ public static class ForestMapBuilder
         if (pieces.Count != Names.Length) throw new InvalidOperationException("Expected " + Names.Length + " pieces, found " + pieces.Count);
         var factories = new SpriteDataProviderFactories(); factories.Init();
         var provider = factories.GetSpriteEditorDataProviderFromObject(importer); provider.InitSpriteEditorDataProvider();
+        var previousIds = provider.GetSpriteRects().ToDictionary(r => r.name, r => r.spriteID);
         var rects = new List<SpriteRect>();
         for (int i = 0; i < pieces.Count; i++)
         {
-            var p = pieces[i]; p.name = Names[i]; p.guid = GUID.Generate();
+            var p = pieces[i]; p.name = Names[i];
+            p.guid = previousIds.ContainsKey(p.name) ? previousIds[p.name] : GUID.Generate();
             rects.Add(new SpriteRect { name = p.name, rect = new Rect(p.rect.x, p.rect.y, p.rect.width, p.rect.height), pivot = new Vector2(0.5f, 0), alignment = SpriteAlignment.BottomCenter, spriteID = p.guid });
         }
         provider.SetSpriteRects(rects.ToArray());
