@@ -217,6 +217,11 @@ public static class ForestMapBuilder
         return result;
     }
 
+    internal static List<Vector2[]> GetSpriteOutlines(RectInt rect, List<int> pixels, int[] labels, int width, int height, int label)
+    {
+        return Outlines(new Piece { rect = rect, pixels = pixels, label = label }, labels, width, height);
+    }
+
     // Follow each component's silhouette, excluding neighboring artwork even where bounding boxes overlap.
     static List<Vector2[]> Outlines(Piece piece, int[] labels, int w, int h)
     {

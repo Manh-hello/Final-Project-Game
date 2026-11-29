@@ -56,7 +56,7 @@ public static class ForestMapIntegration
 
         // Keep the existing flight controller, skill slots, muzzle transforms and UI callbacks intact.
         Undo.RecordObject(player.transform, "Place current player at forest entrance");
-        player.transform.position = new Vector3(1, 1.1f, 0);
+        player.transform.position = new Vector3(1, 0.82f, 0);
         var sprite = player.GetComponent<SpriteRenderer>();
         if (sprite) { Undo.RecordObject(sprite, "Sort player in front of terrain"); sprite.sortingLayerName = "Characters"; sprite.sortingOrder = 10; }
         var body = player.GetComponent<Rigidbody2D>();
@@ -69,6 +69,16 @@ public static class ForestMapIntegration
             body.sharedMaterial = noFriction;
         }
         foreach (var collider in player.GetComponents<Collider2D>()) { Undo.RecordObject(collider, "Remove terrain friction"); collider.sharedMaterial = noFriction; }
+        var capsule = player.GetComponent<CapsuleCollider2D>();
+        if (capsule)
+        {
+            // A vertical capsule wider than its height expands vertically in Unity.
+            // Match the idle feet at local Y=-0.8, excluding transparent sprite margins and the tail.
+            Undo.RecordObject(capsule, "Fit Dragon collision to body and feet");
+            capsule.direction = CapsuleDirection2D.Vertical;
+            capsule.size = new Vector2(1.25f, 1.5f);
+            capsule.offset = new Vector2(0, -0.05f);
+        }
 
         var walls = roots.FirstOrDefault(g => g.name == "Walls");
         if (!walls) { walls = new GameObject("Walls"); Undo.RegisterCreatedObjectUndo(walls, "Create map boundaries"); }

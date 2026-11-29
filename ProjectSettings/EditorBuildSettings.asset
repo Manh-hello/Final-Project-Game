@@ -32,5 +32,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GamePlayMap1.unity
     guid: f9b60f358f0968147808e47e37b2b70b
+  - enabled: 1
+    path: Assets/Scenes/GamePlayMap2.unity
+    guid: 9ebeb2329087f32449eef945ab8cbe64
+  - enabled: 1
+    path: Assets/Scenes/GamePlayMap3.unity
+    guid: bdc15ec812340ac4d9c09c64c51cfce8
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
