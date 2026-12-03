@@ -31,7 +31,7 @@ public class SkillEffect : MonoBehaviour
 
         if (other.CompareTag("Enemy"))
         {
-            // other.GetComponent<EnemyHealth>()?.TakeDamage(damage);
+            other.GetComponent<Health>()?.TakeDamage(damage);
             if (pierceEnemy) return;
         }
 
