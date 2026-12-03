@@ -1,0 +1,40 @@
+{
+  "generator": "built-in image_gen",
+  "status": "Preview artwork only; no Unity imports, prefabs or gameplay changes.",
+  "items": [
+    {
+      "id": "health_fruit",
+      "name_vi": "Quả hồi phục",
+      "color": "red/green",
+      "purpose": "Restore HP",
+      "image": "health_fruit.png"
+    },
+    {
+      "id": "xp_crystal",
+      "name_vi": "Tinh thể kinh nghiệm",
+      "color": "cyan/blue",
+      "purpose": "Grant EXP",
+      "image": "xp_crystal.png"
+    },
+    {
+      "id": "upgrade_stone",
+      "name_vi": "Đá cường hóa",
+      "color": "amber/bronze",
+      "purpose": "Upgrade attributes or skills",
+      "image": "upgrade_stone.png"
+    },
+    {
+      "id": "evolution_stone",
+      "name_vi": "Đá tiến hóa",
+      "color": "violet/magenta",
+      "purpose": "Evolution ingredient",
+      "image": "evolution_stone.png"
+    }
+  ],
+  "prompts": {
+    "health_fruit": "Use case: stylized-concept. Asset type: a single collectible item sprite preview for a 2D fantasy monster-evolution game, shared by forest, desert and snowy maps. Cohesive polished hand-painted fantasy game art with cute adventurous monster-RPG proportions, rich painterly gradients, clean restrained dark contour, crisp silhouette and upper-left soft daylight. Readable at 48-64 pixels; substantial simple forms rather than tiny ornament. Orthographic/three-quarter game-item view, one centered isolated object occupying about 70% of a square canvas, generous clear padding. Genuine transparent alpha background; no scenery, no ground, no floor shadow, no UI frame, no pedestal, no lettering, no numbers, no logos, no watermark. Minimize detached sparkles and avoid a huge fuzzy glow so it will be easy to use as a pickup and inventory icon. This is an image preview only, not a prefab. Primary subject: ONE magical healing fruit, a plump ripe ruby-red apple-like berry with a gently heart-shaped two-lobed silhouette, a short warm brown stem and two fresh emerald-green leaves. Soft juicy highlights and a subtly luminous pink-red heart of the fruit convey vitality. Organic, edible and friendly, not a potion bottle or a literal flat heart symbol. Keep the whole fruit and leaves visible, no cutaway, no additional fruit. Color identity RED/GREEN.",
+    "xp_crystal": "Use case: stylized-concept. Asset type: a single collectible item sprite preview for a 2D fantasy monster-evolution game, shared by forest, desert and snowy maps. Cohesive polished hand-painted fantasy game art with cute adventurous monster-RPG proportions, rich painterly gradients, clean restrained dark contour, crisp silhouette and upper-left soft daylight. Readable at 48-64 pixels; substantial simple forms rather than tiny ornament. Orthographic/three-quarter game-item view, one centered isolated object occupying about 70% of a square canvas, generous clear padding. Genuine transparent alpha background; no scenery, no ground, no floor shadow, no UI frame, no pedestal, no lettering, no numbers, no logos, no watermark. Minimize detached sparkles and avoid a huge fuzzy glow so it will be easy to use as a pickup and inventory icon. This is an image preview only, not a prefab. Primary subject: ONE experience crystal, an elongated diamond-shaped faceted cyan-blue crystal with a bright sky-blue inner energy core. Clear six-sided angular prism silhouette, pointed top and bottom, a few broad sapphire facets, a tiny white glint on one edge. No rock base, no clusters, no environment, no gold mount. It must read as collectible magical experience, airy luminous blue, distinct from the warm chunky enhancement stone and rounded purple evolution stone. Color identity CYAN/BLUE.",
+    "upgrade_stone": "Use case: stylized-concept. Asset type: a single collectible item sprite preview for a 2D fantasy monster-evolution game, shared by forest, desert and snowy maps. Cohesive polished hand-painted fantasy game art with cute adventurous monster-RPG proportions, rich painterly gradients, clean restrained dark contour, crisp silhouette and upper-left soft daylight. Readable at 48-64 pixels; substantial simple forms rather than tiny ornament. Orthographic/three-quarter game-item view, one centered isolated object occupying about 70% of a square canvas, generous clear padding. Genuine transparent alpha background; no scenery, no ground, no floor shadow, no UI frame, no pedestal, no lettering, no numbers, no logos, no watermark. Minimize detached sparkles and avoid a huge fuzzy glow so it will be easy to use as a pickup and inventory icon. This is an image preview only, not a prefab. Primary subject: ONE enhancement stone used to strengthen attributes or skills: a compact rugged irregular bronze-gray mineral stone with bold molten golden-amber veins running through its broad facets. Shape is squat and chunky, wider than tall, recognizably a solid natural ore chunk, not a diamond, not a crystal spire, not a weapon. Warm golden energy shines from a few large cracks, with restrained highlights and a strong dark bronze silhouette. No symbols or writing. Distinct readable amber/gold color and rugged shape set it apart from the blue experience crystal and purple evolution stone. Color identity AMBER/BRONZE.",
+    "evolution_stone": "Use case: stylized-concept. Asset type: a single collectible item sprite preview for a 2D fantasy monster-evolution game, shared by forest, desert and snowy maps. Cohesive polished hand-painted fantasy game art with cute adventurous monster-RPG proportions, rich painterly gradients, clean restrained dark contour, crisp silhouette and upper-left soft daylight. Readable at 48-64 pixels; substantial simple forms rather than tiny ornament. Orthographic/three-quarter game-item view, one centered isolated object occupying about 70% of a square canvas, generous clear padding. Genuine transparent alpha background; no scenery, no ground, no floor shadow, no UI frame, no pedestal, no lettering, no numbers, no logos, no watermark. Minimize detached sparkles and avoid a huge fuzzy glow so it will be easy to use as a pickup and inventory icon. This is an image preview only, not a prefab. Primary subject: ONE rare evolution stone: an upright rounded teardrop-shaped amethyst-purple mineral core, gently egg-like but clearly crystalline stone, containing a luminous lavender-white curling spiral of natural magical energy inside. Several broad polished violet facets and a few rough edges; magical inner core hints at transformation and new life. A restrained magenta rim light, not a giant glow. No literal baby creature inside, no creature face, no jewelry mount, no symbols or lettering, no orbiting rocks. Elegant rounded silhouette distinct from the long angular blue XP crystal and squat gold enhancement ore. Color identity VIOLET/MAGENTA."
+  }
+}
