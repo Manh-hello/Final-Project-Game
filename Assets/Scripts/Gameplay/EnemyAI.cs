@@ -16,7 +16,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] float loseRange = 9f;
 
     [Header("Tấn công")]
-    [SerializeField] float attackRange = 1.2f;
+    [SerializeField] float attackRange = 0.5f;          // khoảng cách giữa MÉP hai collider
     [SerializeField] int attackDamage = 10;
     [SerializeField] float attackCooldown = 1f;
     [SerializeField] string attackTrigger = "Attack";   // để trống nếu không có animation
@@ -27,6 +27,7 @@ public class EnemyAI : MonoBehaviour
     Rigidbody2D rb;
     Health health;
     SpriteRenderer sr;
+    Collider2D myCol, playerCol;
     Animator anim;
     Transform player;
     Health playerHealth;
@@ -45,6 +46,7 @@ public class EnemyAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         sr = GetComponentInChildren<SpriteRenderer>();
+        myCol = GetComponent<Collider2D>();
         anim = GetComponent<Animator>();
         startPos = transform.position;
         health.OnDied += () => Destroy(gameObject);
@@ -53,7 +55,7 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         var p = GameObject.FindGameObjectWithTag("Player");
-        if (p) { player = p.transform; playerHealth = p.GetComponent<Health>(); }
+        if (p) { player = p.transform; playerHealth = p.GetComponent<Health>(); playerCol = p.GetComponentInChildren<Collider2D>(); }
     }
 
     void FixedUpdate()
@@ -61,15 +63,19 @@ public class EnemyAI : MonoBehaviour
         bool playerAlive = player && playerHealth && !playerHealth.IsDead;
         float dist = playerAlive ? Vector2.Distance(transform.position, player.position) : float.MaxValue;
 
+        // khoảng cách giữa mép hai collider (đúng cả khi Player bay cao hơn enemy)
+        float gap = dist;
+        if (playerAlive && myCol && playerCol) gap = Mathf.Max(0f, myCol.Distance(playerCol).distance);
+
         if (!playerAlive) state = State.Patrol;
-        else if (dist <= attackRange) state = State.Attack;
+        else if (gap <= attackRange) state = State.Attack;
         else if (dist <= detectRange || (state == State.Chase && dist <= loseRange)) state = State.Chase;
         else state = State.Patrol;
 
         switch (state)
         {
             case State.Patrol: DoPatrol(); break;
-            case State.Chase:  DoChase();  break;
+            case State.Chase: DoChase(); break;
             case State.Attack: DoAttack(); break;
         }
     }
@@ -110,6 +116,6 @@ public class EnemyAI : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow; Gizmos.DrawWireSphere(transform.position, detectRange);
-        Gizmos.color = Color.red;    Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.color = Color.red; Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

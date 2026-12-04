@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 2568593252225043013}
   - component: {fileID: 7388151634633895473}
   - component: {fileID: 680480316354230967}
-  - component: {fileID: 6145379608745351183}
   - component: {fileID: 5201487052021275290}
   - component: {fileID: 6084263133524798967}
-  - component: {fileID: 4213961950712896654}
+  - component: {fileID: 4612827465935663865}
+  - component: {fileID: 1312794027828469643}
   m_Layer: 7
   m_Name: Enemy_Slime
   m_TagString: Enemy
@@ -62,7 +62,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &680480316354230967
 BoxCollider2D:
@@ -110,22 +110,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &6145379608745351183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4855668609497431320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3d4990f42d73774891804cac590320c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
-  speed: 2
-  patrolDistance: 4
-  contactDamage: 10
-  damageCooldown: 1
 --- !u!212 &5201487052021275290
 SpriteRenderer:
   serializedVersion: 3
@@ -200,9 +184,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 50
   showPopup: 1
-  popupColor: {r: 0.3143094, g: 0.90943396, b: 0.25223923, a: 1}
+  popupColor: {r: 1, g: 0.9169811, b: 0.441189, a: 1}
   popupOffset: {x: 0, y: 1, z: 0}
---- !u!114 &4213961950712896654
+--- !u!114 &4612827465935663865
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -211,10 +195,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 4855668609497431320}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3d4990f42d73774891804cac590320c, type: 3}
+  m_Script: {fileID: 11500000, guid: 3ef00e69bba837c43945809a9944c06a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
-  speed: 2
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  patrolSpeed: 1.5
+  chaseSpeed: 3
   patrolDistance: 4
-  contactDamage: 10
-  damageCooldown: 1
+  detectRange: 6
+  loseRange: 9
+  attackRange: 1.2
+  attackDamage: 10
+  attackCooldown: 1
+  attackTrigger: Attack
+--- !u!114 &1312794027828469643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4855668609497431320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 175ba8aad5ebcb84a9113428e8fe4b42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldBar
+  health: {fileID: 0}
+  mana: {fileID: 0}
+  width: 1
+  height: 0.12
+  gap: 0.15
+  hideWhenFull: 0
+  healthColor: {r: 0.85, g: 0.15, b: 0.15, a: 1}
+  manaColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  backColor: {r: 0, g: 0, b: 0, a: 0.65}

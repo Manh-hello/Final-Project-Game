@@ -11,6 +11,7 @@ public class SkillSlot
     public GameObject effectPrefab;
     public Transform spawnPoint;
     public float cooldown = 2f;
+    public int manaCost = 10;
     public string animTrigger = "Attack";
     public Image cooldownImage;
     public Key hotkey = Key.None;
@@ -23,7 +24,7 @@ public class SkillSlot
     [Header("Hướng bay (x, y đều tịnh tiến)")]
     [FormerlySerializedAs("aimDirection")]
     public Vector2 aimDirectionRight = new Vector2(1f, -1f);   // khi Player nhìn phải
-    public Vector2 aimDirectionLeft  = new Vector2(-1f, -1f);  // khi Player nhìn trái
+    public Vector2 aimDirectionLeft = new Vector2(-1f, -1f);  // khi Player nhìn trái
 
     [Header("Kích thước (nhân với scale gốc của prefab)")]
     public bool overrideSize = false;
@@ -32,7 +33,7 @@ public class SkillSlot
     [Header("Góc xoay hình")]
     public bool overrideRotation = true;
     public Vector3 rotationFacingRight = new Vector3(0f, 0f, -110f);
-    public Vector3 rotationFacingLeft  = new Vector3(180f, 0f, 60f);
+    public Vector3 rotationFacingLeft = new Vector3(180f, 0f, 60f);
 
     [HideInInspector] public float nextReadyTime;
 }
@@ -43,11 +44,13 @@ public class SkillManager : MonoBehaviour
     [SerializeField] SpriteRenderer sprite;
 
     Animator anim;
+    Mana mana;
     readonly Dictionary<string, SkillSlot> byId = new();
 
     void Awake()
     {
         anim = GetComponent<Animator>();
+        mana = GetComponent<Mana>();
         if (!sprite) sprite = GetComponent<SpriteRenderer>();
 
         foreach (var s in skills)
@@ -90,6 +93,7 @@ public class SkillManager : MonoBehaviour
     {
         if (s.effectPrefab == null || s.spawnPoint == null) return;
         if (Time.time < s.nextReadyTime) return;
+        if (mana != null && !mana.TrySpend(s.manaCost)) return;
         s.nextReadyTime = Time.time + s.cooldown;
 
         if (anim != null && !string.IsNullOrEmpty(s.animTrigger)) anim.SetTrigger(s.animTrigger);
