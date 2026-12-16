@@ -79,6 +79,8 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     void SaveTokens(AuthResult result)
     {
         if (result == null || string.IsNullOrEmpty(result.accessToken)) return;
+        PlayerPrefs.DeleteKey("mw.wallet.gold");
+        PlayerPrefs.DeleteKey("mw.wallet.gems");
         PlayerPrefs.SetString(TokenKey, result.accessToken);
         PlayerPrefs.SetString(RefreshKey, result.refreshToken ?? "");
         PlayerPrefs.SetString("refreshToken", result.refreshToken ?? "");
@@ -104,6 +106,8 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         PlayerPrefs.DeleteKey(RefreshKey);
         PlayerPrefs.DeleteKey("refreshToken");
         PlayerPrefs.DeleteKey("username");
+        PlayerPrefs.DeleteKey("mw.wallet.gold");
+        PlayerPrefs.DeleteKey("mw.wallet.gems");
         PlayerPrefs.Save();
     }
 }

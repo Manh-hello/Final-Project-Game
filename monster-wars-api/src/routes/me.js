@@ -38,6 +38,8 @@ router.get('/', asyncHandler(async (req, res) => {
     : null;
   const profileView = {
     ...profile,
+    gold: profile.gold.toString(),
+    totalExp: profile.totalExp.toString(),
     level,
     expIntoLevel: remainingExp,
     expToNext: level >= MAX_PET_LEVEL ? 0 : expToNext(level),
@@ -76,7 +78,14 @@ router.patch('/', validate(patchSchema), asyncHandler(async (req, res) => {
     if (!um?.isUnlocked) throw badRequest('MAP_LOCKED', 'Map chưa mở khóa');
   }
   const profile = await prisma.playerProfile.update({ where: { userId }, data: req.body });
-  res.json({ profile: { ...profile, rank: rankLabel(profile.rankPoints) } });
+  res.json({
+    profile: {
+      ...profile,
+      gold: profile.gold.toString(),
+      totalExp: profile.totalExp.toString(),
+      rank: rankLabel(profile.rankPoints),
+    },
+  });
 }));
 
 // Lịch sử thu/chi vàng-đá

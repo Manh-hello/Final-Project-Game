@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -37,7 +38,7 @@ public sealed class ApiSceneController : MonoBehaviour
     [Serializable] class Item { public string code; public string nameVi; public string description; public int quantity; public string category; public string effectType; }
     [Serializable] class ProfileResult { public User user; public Profile profile; public Stats stats; }
     [Serializable] class User { public string username; }
-    [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public int gold; public int gems; }
+    [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public string gold; public int gems; }
     [Serializable] class Stats
     {
         public int petsOwned; public int achievementsUnlocked; public int achievementsTotal;
@@ -71,11 +72,15 @@ public sealed class ApiSceneController : MonoBehaviour
         petSprites = Resources.Load<PetSpriteCatalog>("MonsterWarsPetSpriteCatalog");
         if (scene == "MainMenu")
         {
-            if (api.IsAuthenticated)
+            if (!api.IsAuthenticated)
             {
-                StartCoroutine(LoadMainMenuProfile());
-                StartCoroutine(LoadPets());
+                SetWalletDisplay("--", "--");
+                return;
             }
+
+            if (!ApplyWalletCache()) SetWalletDisplay("--", "--");
+            StartCoroutine(LoadMainMenuProfile());
+            StartCoroutine(LoadPets());
             return;
         }
         if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
@@ -104,9 +109,7 @@ public sealed class ApiSceneController : MonoBehaviour
             SetText("NameText", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
             SetText("CharName", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
             SetText("LevelText", "Lv." + x.profile.level);
-            SetText("CoinText", x.profile.gold.ToString("N0"));
-            SetText("CoinText ", x.profile.gold.ToString("N0"));
-            SetText("GemText", x.profile.gems.ToString("N0"));
+            ApplyWallet(x.profile);
             SetText("StatRank", "Hạng: " + (x.profile.rank ?? "Đồng III"));
             SetText("StatPets", $"Thú sở hữu: {x.stats?.petsOwned ?? 0}");
             SetText("StatAchievement", $"Thành tựu: {x.stats?.achievementsUnlocked ?? 0} / {x.stats?.achievementsTotal ?? 0}");
@@ -124,16 +127,31 @@ public sealed class ApiSceneController : MonoBehaviour
 
     IEnumerator LoadMainMenuProfile()
     {
+        while (scene == "MainMenu" && api.IsAuthenticated)
+        {
+            bool loaded = false;
+            yield return api.Request("GET", "/api/me", null, raw =>
+            {
+                var x = JsonUtility.FromJson<ProfileResult>(raw);
+                if (x?.profile == null) return;
+                string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
+                SetText("NameText", displayName);
+                ApplyWallet(x.profile);
+                SetText("CharLevel", "Lv." + x.profile.level);
+                loaded = true;
+            }, HandleApiError);
+
+            if (loaded || scene != "MainMenu" || !api.IsAuthenticated) yield break;
+            yield return new WaitForSecondsRealtime(10f);
+        }
+    }
+
+    IEnumerator RefreshWallet()
+    {
         yield return Fetch("/api/me", raw =>
         {
             var x = JsonUtility.FromJson<ProfileResult>(raw);
-            if (x?.profile == null) return;
-            string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
-            SetText("NameText", displayName);
-            SetText("CoinText", x.profile.gold.ToString("N0"));
-            SetText("CoinText ", x.profile.gold.ToString("N0"));
-            SetText("GemText", x.profile.gems.ToString("N0"));
-            SetText("CharLevel", "Lv." + x.profile.level);
+            if (x?.profile != null) ApplyWallet(x.profile);
         });
     }
 
@@ -189,9 +207,38 @@ public sealed class ApiSceneController : MonoBehaviour
         {
             var x = JsonUtility.FromJson<ProfileResult>(raw);
             if (x?.profile == null) return;
-            SetText("CoinText ", x.profile.gold.ToString("N0"));
-            SetText("GemText", x.profile.gems.ToString("N0"));
+            ApplyWallet(x.profile);
         });
+    }
+
+    bool ApplyWalletCache()
+    {
+        if (!PlayerPrefs.HasKey("mw.wallet.gold") || !PlayerPrefs.HasKey("mw.wallet.gems")) return false;
+        string cachedGold = PlayerPrefs.GetString("mw.wallet.gold", "");
+        if (string.IsNullOrEmpty(cachedGold))
+            cachedGold = PlayerPrefs.GetInt("mw.wallet.gold").ToString(CultureInfo.InvariantCulture);
+        if (!ulong.TryParse(cachedGold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var goldValue)) return false;
+        string gold = goldValue.ToString("N0");
+        string gems = PlayerPrefs.GetInt("mw.wallet.gems").ToString("N0");
+        SetWalletDisplay(gold, gems);
+        return true;
+    }
+
+    void ApplyWallet(Profile profile)
+    {
+        if (profile == null) return;
+        if (!ulong.TryParse(profile.gold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var gold)) return;
+        PlayerPrefs.SetString("mw.wallet.gold", gold.ToString(CultureInfo.InvariantCulture));
+        PlayerPrefs.SetInt("mw.wallet.gems", profile.gems);
+        PlayerPrefs.Save();
+        SetWalletDisplay(gold.ToString("N0"), profile.gems.ToString("N0"));
+    }
+
+    void SetWalletDisplay(string gold, string gems)
+    {
+        SetText("CoinText", gold);
+        SetText("CoinText ", gold);
+        SetText("GemText", gems);
     }
 
     void RenderPetList()
@@ -322,7 +369,11 @@ public sealed class ApiSceneController : MonoBehaviour
     IEnumerator EvolvePet(Pet selected)
     {
         if (selected == null || selected.nextEvolution == null) yield break;
-        yield return api.Request("POST", "/api/pets/" + selected.id + "/evolve", "{}", _ => StartCoroutine(LoadPets()), HandleApiError);
+        yield return api.Request("POST", "/api/pets/" + selected.id + "/evolve", "{}", _ =>
+        {
+            StartCoroutine(LoadPets());
+            StartCoroutine(RefreshWallet());
+        }, HandleApiError);
     }
 
     void RenderQuestPage()
@@ -473,12 +524,22 @@ public sealed class ApiSceneController : MonoBehaviour
 
     IEnumerator ClaimQuest(int id)
     {
-        yield return api.Request("POST", "/api/quests/" + id + "/claim", "{}", _ => { status = "Đã nhận thưởng"; StartCoroutine(LoadQuests()); }, HandleApiError);
+        yield return api.Request("POST", "/api/quests/" + id + "/claim", "{}", _ =>
+        {
+            status = "Đã nhận thưởng";
+            StartCoroutine(LoadQuests());
+            StartCoroutine(RefreshWallet());
+        }, HandleApiError);
     }
 
     IEnumerator ClaimAchievement(int id)
     {
-        yield return api.Request("POST", "/api/achievements/" + id + "/claim", "{}", _ => { status = "Đã nhận thưởng"; StartCoroutine(LoadAchievements()); }, HandleApiError);
+        yield return api.Request("POST", "/api/achievements/" + id + "/claim", "{}", _ =>
+        {
+            status = "Đã nhận thưởng";
+            StartCoroutine(LoadAchievements());
+            StartCoroutine(RefreshWallet());
+        }, HandleApiError);
     }
 
     void BindInventoryCategories()

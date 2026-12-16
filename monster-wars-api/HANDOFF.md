@@ -9,11 +9,11 @@
 - Bố cục mới không còn vẽ panel IMGUI che game. Profile cập nhật text trong các ô hiện hữu; thú đặt chữ và vùng bấm trên danh sách trong BGPlayer; quest/thành tựu dùng các hàng `AchRow1–5`; vật phẩm dùng ô lưới và vùng chi tiết/dùng đã vẽ trong BGBag. Các nút back, trang, chọn thú, nhận thưởng, lọc loại và dùng XP crystal được nối.
 - Các nền được ánh xạ vào scene: BGPlayer, BGProfile, BGAchievement (Quest và Achievement), BGBag, BGMain và BGFlash.
 - Nút bánh răng ở MainMenu mở panel cài đặt trong khung trống bên phải của BGMain; panel có bật/tắt âm thanh, đóng panel và đăng xuất. Đăng xuất xóa access/refresh token cùng username cục bộ, gọi `/api/auth/logout` để thu hồi refresh token rồi trở về LoadingScene.
-- Thêm xử lý token hết hạn, công cụ Editor `Monster Wars > Clear local API session`, JSON replacer chuyển Prisma BigInt thành chuỗi, và ba prefab thú Dragon/Wolf/CarnivorousPlant.
+- Thêm xử lý token hết hạn, công cụ Editor `Monster Wars > Clear local API session`, serialize Prisma BigInt thành giá trị JSON an toàn, và ba prefab thú Dragon/Wolf/CarnivorousPlant.
 
 ## Chạy cục bộ
 
-API đã được khởi động lại bằng `npm run dev` tại `http://localhost:3000`. Client Unity cũng cấu hình cổng 3000.
+Client Unity cấu hình `http://localhost:3000`. Trạng thái lần kiểm tra gần nhất (2026-12-16): cổng 3000 không có tiến trình lắng nghe; người dùng đang tự chạy lại API.
 
 Khởi tạo schema và dữ liệu sau khi MySQL hoạt động:
 
@@ -49,3 +49,14 @@ npm run db:seed
 - `dotnet build Assembly-CSharp.csproj --no-restore -v:q`: 0 lỗi, 107 cảnh báo serialization/API obsolete hiện có. `git diff --check` sạch (còn cảnh báo chuyển LF/CRLF).
 - Unity Console có cảnh báo `Account API did not become accessible within 30 seconds`; chuỗi này không nằm trong `Assets/Scripts`/`Assets/Editor`. API game localhost vẫn đăng nhập và trả dữ liệu được trong Play, nên ghi nhận đây là cảnh báo dịch vụ Account của Editor, không phải phản hồi lỗi từ Monster Wars API.
 - Tài khoản kiểm thử còn trong database; trong phiên Play đã dùng hết các tinh thể kinh nghiệm còn lại của tài khoản đó. Không lưu mật khẩu trong ghi chú này.
+
+## Sửa ví và chọn map — 2026-12-16
+
+- Thêm ba `Button` trong suốt `MapCardHitArea1–3` dưới `MainCanvas` của MainMenu. Chúng được lưu trong scene; `MainMenuMapSelector` chỉ bind sự kiện khi Play, không tạo hit area lúc chạy. Bấm từng thẻ trong Game view cập nhật `NameMap`/`InfomationMap` và lưu lựa chọn để nút Khám Phá dùng đúng map.
+- MainMenu hiển thị số ví từ `/api/me`, dùng cache giữa các scene và làm mới cache sau khi nhận thưởng nhiệm vụ/thành tựu hoặc tiến hóa thú. Đăng xuất xóa cache coin/gem; khi không có access token, ví hiện `--` thay cho số mẫu trong scene.
+- `/api/me` trả `gold` và `totalExp` thành chuỗi thập phân; `ApiSceneController` parse `gold` 64-bit và lưu cache dưới dạng chuỗi để tránh mất độ chính xác.
+- MainMenu thử tải lại `/api/me` mỗi 10 giây khi request thất bại; LoadingScene chỉ xóa token/cache khi API trả 401/403, còn lỗi kết nối giữ phiên đã lưu để dùng tiếp khi backend tạm dừng.
+- Unity Play Mode: đã bấm thẻ Rừng nguyên sinh, Sa mạc tử địa và Băng nguyên; tên, mô tả và lựa chọn thay đổi đúng. Game view hiện đang ở Play mode.
+- Play Mode từ LoadingScene khi API tắt: phiên đã lưu được giữ lại và tự vào MainMenu; ví hiện `--` khi chưa có cache, thay vì hiện số mẫu `1250/35`.
+- `node --check src/routes/me.js` qua. `npm test` không có script trong `package.json`. Cổng 3000 không lắng nghe nên chưa xác nhận được health check hoặc cập nhật số coin/gem trực tiếp từ API trong lượt này.
+- Khi API được bật lại, MainMenu đang mở sẽ thử lại `/api/me` mỗi 10 giây; sau đó kiểm tra claim reward và chuyển scene với tài khoản đang dùng.
