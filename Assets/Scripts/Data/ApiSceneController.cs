@@ -20,6 +20,7 @@ public sealed class ApiSceneController : MonoBehaviour
     readonly List<Item> items = new List<Item>();
     readonly List<Pet> pets = new List<Pet>();
     PetSpriteCatalog petSprites;
+    Sprite claimButtonBackground;
     long selectedPetId;
     int selectedIndex;
     int page;
@@ -38,7 +39,7 @@ public sealed class ApiSceneController : MonoBehaviour
     [Serializable] class Item { public string code; public string nameVi; public string description; public int quantity; public string category; public string effectType; }
     [Serializable] class ProfileResult { public User user; public Profile profile; public Stats stats; }
     [Serializable] class User { public string username; }
-    [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public string gold; public int gems; }
+    [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public string gold; public int gems; public int lastMapId = 0; }
     [Serializable] class Stats
     {
         public int petsOwned; public int achievementsUnlocked; public int achievementsTotal;
@@ -60,7 +61,16 @@ public sealed class ApiSceneController : MonoBehaviour
     void OnEnable() => SceneManager.sceneLoaded += OnScene;
     void OnDisable() => SceneManager.sceneLoaded -= OnScene;
     void Start() { api = MonsterWarsApiClient.Ensure(); LoadScene(SceneManager.GetActiveScene().name); }
-    void OnScene(Scene loaded, LoadSceneMode mode) => LoadScene(loaded.name);
+    void OnScene(Scene loaded, LoadSceneMode mode) => StartCoroutine(LoadSceneAfterUiActivation(loaded.name));
+
+    IEnumerator LoadSceneAfterUiActivation(string loadedSceneName)
+    {
+        // UIScreenManager hides screens in Awake and shows the start screen in Start.
+        // Wait one frame so scene data binds to the active UI instead of missing it.
+        yield return null;
+        if (SceneManager.GetActiveScene().name != loadedSceneName) yield break;
+        LoadScene(loadedSceneName);
+    }
 
     void LoadScene(string name)
     {
@@ -81,6 +91,7 @@ public sealed class ApiSceneController : MonoBehaviour
             if (!ApplyWalletCache()) SetWalletDisplay("--", "--");
             StartCoroutine(LoadMainMenuProfile());
             StartCoroutine(LoadPets());
+            StartCoroutine(PrimeAccountCache());
             return;
         }
         if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
@@ -95,6 +106,7 @@ public sealed class ApiSceneController : MonoBehaviour
 
     IEnumerator Fetch(string path, Action<string> success)
     {
+        if (api.TryGetCachedResponse(path, out var cached)) success?.Invoke(cached);
         yield return api.Request("GET", path, null, success, HandleApiError);
     }
 
@@ -129,20 +141,43 @@ public sealed class ApiSceneController : MonoBehaviour
     {
         while (scene == "MainMenu" && api.IsAuthenticated)
         {
+            if (api.TryGetCachedResponse("/api/me", out var cached)) ApplyMainMenuProfile(cached);
             bool loaded = false;
             yield return api.Request("GET", "/api/me", null, raw =>
             {
-                var x = JsonUtility.FromJson<ProfileResult>(raw);
-                if (x?.profile == null) return;
-                string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
-                SetText("NameText", displayName);
-                ApplyWallet(x.profile);
-                SetText("CharLevel", "Lv." + x.profile.level);
-                loaded = true;
+                loaded = ApplyMainMenuProfile(raw);
             }, HandleApiError);
 
             if (loaded || scene != "MainMenu" || !api.IsAuthenticated) yield break;
             yield return new WaitForSecondsRealtime(10f);
+        }
+    }
+
+    bool ApplyMainMenuProfile(string raw)
+    {
+        if (!TryParseProfile(raw, out var x)) return false;
+        string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
+        SetText("NameText", displayName);
+        ApplyWallet(x.profile);
+        SetText("CharLevel", "Lv." + x.profile.level);
+        MainMenuMapSelector.RestoreServerSelection(x.profile.lastMapId);
+        return true;
+    }
+
+    IEnumerator PrimeAccountCache()
+    {
+        string[] paths = { "/api/quests", "/api/achievements", "/api/inventory" };
+        foreach (string path in paths)
+        {
+            if (!api.IsAuthenticated) yield break;
+            if (api.TryGetCachedResponse(path, out _)) continue;
+            string error = null;
+            yield return api.Request("GET", path, null, _ => { }, message => error = message);
+            if (!string.IsNullOrEmpty(error))
+            {
+                if (error.StartsWith("401:", StringComparison.Ordinal)) HandleApiError(error);
+                yield break;
+            }
         }
     }
 
@@ -213,11 +248,16 @@ public sealed class ApiSceneController : MonoBehaviour
 
     bool ApplyWalletCache()
     {
-        if (!PlayerPrefs.HasKey("mw.wallet.gold") || !PlayerPrefs.HasKey("mw.wallet.gems")) return false;
+        if (!PlayerPrefs.HasKey("mw.wallet.gold") || !PlayerPrefs.HasKey("mw.wallet.gems"))
+            return ApplyWalletFromCachedProfile();
         string cachedGold = PlayerPrefs.GetString("mw.wallet.gold", "");
         if (string.IsNullOrEmpty(cachedGold))
             cachedGold = PlayerPrefs.GetInt("mw.wallet.gold").ToString(CultureInfo.InvariantCulture);
-        if (!ulong.TryParse(cachedGold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var goldValue)) return false;
+        if (!ulong.TryParse(cachedGold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var goldValue))
+        {
+            Debug.LogWarning("Cached wallet gold could not be parsed; trying the cached /api/me profile.");
+            return ApplyWalletFromCachedProfile();
+        }
         string gold = goldValue.ToString("N0");
         string gems = PlayerPrefs.GetInt("mw.wallet.gems").ToString("N0");
         SetWalletDisplay(gold, gems);
@@ -227,18 +267,39 @@ public sealed class ApiSceneController : MonoBehaviour
     void ApplyWallet(Profile profile)
     {
         if (profile == null) return;
-        if (!ulong.TryParse(profile.gold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var gold)) return;
+        if (!ulong.TryParse(profile.gold, NumberStyles.Integer, CultureInfo.InvariantCulture, out var gold))
+        {
+            Debug.LogWarning("/api/me returned a missing or invalid profile.gold value; keeping the last valid wallet cache.");
+            return;
+        }
         PlayerPrefs.SetString("mw.wallet.gold", gold.ToString(CultureInfo.InvariantCulture));
         PlayerPrefs.SetInt("mw.wallet.gems", profile.gems);
         PlayerPrefs.Save();
         SetWalletDisplay(gold.ToString("N0"), profile.gems.ToString("N0"));
     }
 
+    bool ApplyWalletFromCachedProfile()
+    {
+        if (!api.TryGetCachedResponse("/api/me", out var raw) || !TryParseProfile(raw, out var cached) || cached.profile == null)
+            return false;
+        ApplyWallet(cached.profile);
+        return PlayerPrefs.HasKey("mw.wallet.gold") && PlayerPrefs.HasKey("mw.wallet.gems");
+    }
+
+    static bool TryParseProfile(string raw, out ProfileResult result)
+    {
+        result = null;
+        try { result = JsonUtility.FromJson<ProfileResult>(raw); }
+        catch (Exception e) { Debug.LogWarning("Could not parse cached/API /api/me response: " + e.Message); }
+        return result?.profile != null;
+    }
+
     void SetWalletDisplay(string gold, string gems)
     {
-        SetText("CoinText", gold);
-        SetText("CoinText ", gold);
-        SetText("GemText", gems);
+        TMP_Text coin = FindText("CoinText") ?? FindText("CoinText ");
+        TMP_Text gem = FindText("GemText");
+        if (coin != null) coin.text = gold;
+        if (gem != null) gem.text = gems;
     }
 
     void RenderPetList()
@@ -485,10 +546,20 @@ public sealed class ApiSceneController : MonoBehaviour
             colors.highlightedColor = new Color(0.07f, 0.62f, 1f, 1f);
             colors.pressedColor = new Color(0.03f, 0.22f, 0.62f, 1f);
             colors.selectedColor = colors.normalColor;
-            colors.disabledColor = new Color(0.14f, 0.22f, 0.35f, 0.72f);
+            colors.disabledColor = Color.white;
             button.colors = colors;
             var image = button.GetComponent<Image>();
-            if (image != null) image.color = Color.white;
+            if (claimButtonBackground == null) claimButtonBackground = Resources.Load<Sprite>("ClaimButtonBackground");
+            if (image != null)
+            {
+                if (claimButtonBackground != null)
+                {
+                    image.sprite = claimButtonBackground;
+                    image.type = Image.Type.Simple;
+                    image.preserveAspect = false;
+                }
+                image.color = Color.white;
+            }
             var label = button.GetComponentInChildren<TMP_Text>(true);
             if (label != null) label.color = Color.white;
         }
@@ -500,8 +571,10 @@ public sealed class ApiSceneController : MonoBehaviour
         if (button == null) return;
         button.onClick.RemoveAllListeners();
         button.interactable = enabled;
+        var image = button.GetComponent<Image>();
+        if (image != null) image.color = Color.white;
         var text = button.GetComponentInChildren<TMP_Text>(true);
-        if (text != null) text.text = label;
+        if (text != null) { text.text = label; text.color = Color.white; }
         if (enabled) button.onClick.AddListener(() => action());
     }
 
@@ -711,7 +784,7 @@ public sealed class ApiSceneController : MonoBehaviour
     void HandleApiError(string message)
     {
         ShowStatus(message);
-        if (!string.IsNullOrEmpty(message) && (message.StartsWith("401:", StringComparison.Ordinal) || message.IndexOf("token", StringComparison.OrdinalIgnoreCase) >= 0))
+        if (!string.IsNullOrEmpty(message) && message.StartsWith("401:", StringComparison.Ordinal))
         {
             api.Logout();
             SceneManager.LoadScene("LoadingScene");

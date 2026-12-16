@@ -69,3 +69,27 @@ npm run db:seed
 - Các điểm cần kiểm chứng khi API hoạt động: `/api/me` cho ví và tiến độ cấp tài khoản; `GET /api/maps` cho dữ liệu/khóa map; `/api/pets` cho EXP/cấp thú. Source hiện vẫn hardcode tên/mô tả map, và DTO `ApiSceneController` chưa nhận `expIntoLevel`/`expToNext` của hồ sơ hoặc `expToNext` của thú.
 - Giai đoạn 1 chưa nối `GameManager`/`EnemyAI`/`EnemySpawner` với `/api/sessions/start` và `/api/sessions/:id/finish`; phần thắng/thua hiện chỉ đổi panel cục bộ. Chưa kiểm chứng thưởng, session, hồi quy scene hoặc dữ liệu server vì API không hoạt động.
 - Bước tiếp theo: bật API, hoàn tất bảng lỗi runtime và duyệt thứ tự ưu tiên trước khi sửa.
+
+## Cache hồ sơ, chọn map và nút nhiệm vụ — 2026-12-16
+
+- `MonsterWarsApiClient` cache JSON của `/api/me`, `/api/pets`, `/api/maps`, `/api/quests`, `/api/achievements`, `/api/inventory` trong `PlayerPrefs`; đăng nhập tài khoản mới và đăng xuất xóa cache cũ. MainMenu nạp hồ sơ/thú/map và prefetch nhiệm vụ, thành tựu, túi đồ; các scene đọc cache trước khi làm mới API. Ví có thể phục hồi từ cache `/api/me`; giá trị vàng parse lỗi có cảnh báo rõ, lỗi request không còn tự logout chỉ vì thông báo chứa chữ `token`.
+- `MainMenuMapSelector` tìm `NameMap` và `InfomationMap` bên trong `MapInfoGroup`, hiển thị tên, độ nguy hiểm, quái, thưởng, mở khóa và kỷ lục từ `/api/maps`; lựa chọn map được gửi bằng `PATCH /api/me {lastMapId}` và khôi phục theo hồ sơ. Thẻ map vẫn dùng hit area hiện có.
+- Nút nhận thưởng hiện dùng ảnh nền gradient xanh tím sáng `Assets/Resources/ClaimButtonBackground.png`; không thêm panel/khung. Sáu background được gửi đã có sẵn và đang gán đúng: MainMenu, Profile, Player, Inventory, Quest/Achievement và Loading.
+- Tái hiện trước sửa trong Unity Play: ví hiện `0/0`, đi qua PlayerScene rồi về MainMenu thành `--`; Console không có lỗi. Chọn thẻ Sa mạc cập nhật tên và thông tin ở phiên hiện tại, nên lỗi không tái hiện ở bước đó. Sau sửa, MainMenu hiển thị trạng thái đăng nhập trong `MapInfoGroup`; qua PlayerScene rồi quay lại vẫn giữ `--` khi chưa có phiên đăng nhập.
+- `dotnet restore` và `dotnet build Assembly-CSharp.csproj --no-restore -t:Rebuild -v:q`: thành công, 0 lỗi; 119 cảnh báo tổng thể trên các API obsolete và DTO/UI serialization đang có. Không có cảnh báo mới từ `MainMenuMapSelector` hoặc `MonsterWarsApiClient`. Unity Play từ MainMenu: Console 0 error/0 warning sau khi xóa log cũ; LoadingScene và chuyển MainMenu/PlayerScene chạy được khi API tắt.
+- API không chạy theo yêu cầu dừng trước đó: `GET http://127.0.0.1:3000/health` timeout và cổng 3000 đang trống. Vì vậy chưa kiểm chứng login thật, dữ liệu server sau cache, `/api/maps`/PATCH, nút claim trên dữ liệu Quest, và hồi quy các scene có xác thực. Không chạy thêm `npm run dev`. Chưa commit các thay đổi cho tới khi hoàn tất Play test với API hoạt động.
+
+## Cập nhật smoke test API — 2026-12-16
+
+- Sau khi người dùng dừng API, xác nhận cổng 3000 trống rồi chạy `npm run dev` trên cổng 3000. Tiến trình hiện vẫn hoạt động; `/health` trả `200 {"status":"ok"}`.
+- Smoke test bằng tài khoản kiểm thử ngẫu nhiên: đăng ký `201`, đăng nhập `200`, sáu API `/api/me`, `/api/maps`, `/api/pets`, `/api/quests`, `/api/achievements`, `/api/inventory` đều thành công. Hồ sơ mới trả ví `0/0`, 3 map, 1 thú, 5 nhiệm vụ, 6 thành tựu và 5 loại vật phẩm.
+- `PATCH /api/me {lastMapId: 1}` và GET `/api/me` tiếp theo xác nhận `lastMapId` vẫn là `1`. Không lưu thông tin đăng nhập hay token; bản ghi kiểm thử nằm trong database.
+- Unity compile thành công và Play Mode offline đã kiểm tra chuyển MainMenu → Player → MainMenu. Chưa kiểm tra đăng nhập/cache bằng API thật trong Unity hoặc nút claim với dữ liệu backend; bước đó cần đăng nhập thủ công trong Unity.
+
+## Sửa binding ví khi quay lại MainMenu — 2026-12-16
+
+- Nguyên nhân: `ApiSceneController` nạp dữ liệu ngay trong `sceneLoaded`, cùng lúc `UIScreenManager` còn đang tắt các screen trong `Awake`; `GameObject.Find` không thấy `CoinText`/`GemText`. Callback API trả về thành công nên không thử lại sau khi Hub hiện.
+- Sửa `OnScene` để chờ frame kế tiếp trước khi tải/bind dữ liệu, đồng thời bỏ các trace tạm. Không đổi API backend hay thêm panel.
+- Build `Assembly-CSharp.csproj` thành công, 0 lỗi và 119 cảnh báo có sẵn về DTO/serialization và API obsolete. `git diff --check` sạch, chỉ còn nhắc chuyển line ending LF/CRLF.
+- API đã chạy tại localhost:3000; health check trả `200 {"status":"ok"}`. Play test bắt đầu ở `LoadingScene`, đăng nhập bằng tài khoản kiểm thử được người dùng cung cấp, đi tới MainMenu → PlayerScene → quay lại MainMenu: số coin/gem giữ `0/0`, tên hồ sơ và thú Sói vẫn đúng. Chọn thẻ Sa mạc cập nhật `MapInfoGroup` thành Sa mạc tử địa, trạng thái CHƯA MỞ, Slime ×10 và thưởng 120 EXP/250 vàng.
+- Unity Console không có Error/Exception hoặc Warning mới trong lượt Play test. Đã dừng Play Mode; Editor đang ở `LoadingScene`. Chưa kiểm thử luồng session/thắng-thua trong trận hoặc xác minh PATCH map cho lựa chọn Sa mạc trên server.

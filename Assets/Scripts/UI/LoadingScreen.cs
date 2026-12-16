@@ -195,8 +195,7 @@ public class LoadingScreen : MonoBehaviour
                 if (reply == null || string.IsNullOrEmpty(reply.accessToken)) ShowMessage("API trả dữ liệu đăng nhập không hợp lệ.");
                 else
                 {
-                    PlayerPrefs.DeleteKey("mw.wallet.gold");
-                    PlayerPrefs.DeleteKey("mw.wallet.gems");
+                    MonsterWarsApiClient.Ensure().ClearCachedAccountData();
                     PlayerPrefs.SetString(MonsterWarsApiClient.TokenKey, reply.accessToken);
                     PlayerPrefs.SetString("refreshToken", reply.refreshToken ?? "");
                     PlayerPrefs.SetString("username", reply.user != null ? reply.user.username : usernameInput.text.Trim());

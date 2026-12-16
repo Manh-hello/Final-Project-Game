@@ -10,6 +10,10 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     public static MonsterWarsApiClient Instance { get; private set; }
     public const string TokenKey = "accessToken";
     public const string RefreshKey = "mw.refreshToken";
+    static readonly string[] CachedApiPaths =
+    {
+        "/api/me", "/api/pets", "/api/maps", "/api/quests", "/api/achievements", "/api/inventory"
+    };
     [SerializeField] string baseUrl = "http://localhost:3000";
     public string AccessToken => PlayerPrefs.GetString(TokenKey, "");
     public bool IsAuthenticated => !string.IsNullOrEmpty(AccessToken);
@@ -43,7 +47,12 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
             if (authenticated && IsAuthenticated) req.SetRequestHeader("Authorization", "Bearer " + AccessToken);
             req.timeout = 12;
             yield return req.SendWebRequest();
-            if (req.result == UnityWebRequest.Result.Success) success?.Invoke(req.downloadHandler.text);
+            if (req.result == UnityWebRequest.Result.Success)
+            {
+                string response = req.downloadHandler.text;
+                if (string.Equals(method, "GET", StringComparison.OrdinalIgnoreCase)) CacheResponse(path, response);
+                success?.Invoke(response);
+            }
             else
             {
                 var message = req.error;
@@ -79,8 +88,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     void SaveTokens(AuthResult result)
     {
         if (result == null || string.IsNullOrEmpty(result.accessToken)) return;
-        PlayerPrefs.DeleteKey("mw.wallet.gold");
-        PlayerPrefs.DeleteKey("mw.wallet.gems");
+        ClearCachedAccountData();
         PlayerPrefs.SetString(TokenKey, result.accessToken);
         PlayerPrefs.SetString(RefreshKey, result.refreshToken ?? "");
         PlayerPrefs.SetString("refreshToken", result.refreshToken ?? "");
@@ -106,8 +114,50 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         PlayerPrefs.DeleteKey(RefreshKey);
         PlayerPrefs.DeleteKey("refreshToken");
         PlayerPrefs.DeleteKey("username");
+        ClearCachedAccountData();
+        PlayerPrefs.Save();
+    }
+
+    public bool TryGetCachedResponse(string path, out string response)
+    {
+        string key = GetCacheKey(path);
+        response = string.IsNullOrEmpty(key) ? "" : PlayerPrefs.GetString(key, "");
+        return !string.IsNullOrEmpty(response);
+    }
+
+    public void ClearCachedAccountData()
+    {
         PlayerPrefs.DeleteKey("mw.wallet.gold");
         PlayerPrefs.DeleteKey("mw.wallet.gems");
+        PlayerPrefs.DeleteKey("mw.selectedMap");
+        PlayerPrefs.DeleteKey("mw.selectedMapId");
+        foreach (string path in CachedApiPaths)
+        {
+            string key = GetCacheKey(path);
+            if (!string.IsNullOrEmpty(key)) PlayerPrefs.DeleteKey(key);
+        }
         PlayerPrefs.Save();
+    }
+
+    static void CacheResponse(string path, string response)
+    {
+        string key = GetCacheKey(path);
+        if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(response)) return;
+        PlayerPrefs.SetString(key, response);
+        PlayerPrefs.Save();
+    }
+
+    static string GetCacheKey(string path)
+    {
+        switch (path)
+        {
+            case "/api/me": return "mw.cache.me";
+            case "/api/pets": return "mw.cache.pets";
+            case "/api/maps": return "mw.cache.maps";
+            case "/api/quests": return "mw.cache.quests";
+            case "/api/achievements": return "mw.cache.achievements";
+            case "/api/inventory": return "mw.cache.inventory";
+            default: return null;
+        }
     }
 }
