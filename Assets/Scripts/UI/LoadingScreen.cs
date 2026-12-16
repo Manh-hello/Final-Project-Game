@@ -93,39 +93,42 @@ public class LoadingScreen : MonoBehaviour
 
     void ShowAuthPanel()
     {
+        // Loading controls overlap the starter-pet artwork once the form is shown.
+        string[] overlayNames = { "GameTitle", "LoadingBar", "LoadingText", "TipText" };
+        foreach (var root in gameObject.scene.GetRootGameObjects())
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+                foreach (string overlayName in overlayNames)
+                    if (child.name == overlayName) { child.gameObject.SetActive(false); break; }
+
         var canvasObject = new GameObject("Authentication Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         authCanvas = canvasObject.GetComponent<Canvas>();
         authCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
         authCanvas.sortingOrder = 100;
         var scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1080, 1920);
+        scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 0.5f;
 
-        var shade = Panel(canvasObject.transform, "Soft backdrop", new Color(0.035f, 0.07f, 0.075f, 0.48f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var card = Panel(shade.transform, "Login card", new Color(0.055f, 0.12f, 0.12f, 0.97f), new Vector2(0.1f, 0.2f), new Vector2(0.9f, 0.8f), Vector2.zero, Vector2.zero);
-        var cardImage = card.GetComponent<Image>(); cardImage.raycastTarget = true;
+        // Place text in the clear sky over the right side of BGFlash; use its artwork without extra boxes.
+        titleText = Label(canvasObject.transform, "Title", "Chào mừng trở lại", 31, Color.white, new Vector2(0.65f, 0.925f), new Vector2(0.95f, 0.975f), FontStyles.Bold);
+        Label(canvasObject.transform, "Subtitle", "Đăng nhập để tiếp tục hành trình", 18, new Color(0.82f, 0.91f, 1f), new Vector2(0.65f, 0.895f), new Vector2(0.95f, 0.925f));
 
-        Label(card.transform, "Brand", "QUÁI THÚ ĐẠI CHIẾN", 30, new Color(0.98f, 0.78f, 0.35f), new Vector2(0.08f, 0.84f), new Vector2(0.92f, 0.95f), FontStyles.Bold);
-        titleText = Label(card.transform, "Title", "Chào mừng trở lại", 38, Color.white, new Vector2(0.08f, 0.74f), new Vector2(0.92f, 0.84f), FontStyles.Bold);
-        Label(card.transform, "Subtitle", "Đăng nhập để tiếp tục hành trình", 21, new Color(0.74f, 0.84f, 0.79f), new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.75f));
-
-        usernameInput = Input(card.transform, "Username", "Tên đăng nhập", new Vector2(0.08f, 0.57f), new Vector2(0.92f, 0.66f));
-        emailInput = Input(card.transform, "Email", "Email", new Vector2(0.08f, 0.46f), new Vector2(0.92f, 0.55f));
-        displayNameInput = Input(card.transform, "Display name", "Tên hiển thị (không bắt buộc)", new Vector2(0.08f, 0.35f), new Vector2(0.92f, 0.44f));
-        passwordInput = Input(card.transform, "Password", "Mật khẩu (ít nhất 8 ký tự)", new Vector2(0.08f, 0.24f), new Vector2(0.92f, 0.33f), true);
-        petChoiceText = Label(card.transform, "Starter pet", "Thú khởi đầu: Rồng Địa Ngục", 20, new Color(0.98f, 0.78f, 0.35f), new Vector2(0.08f, 0.15f), new Vector2(0.92f, 0.22f));
-        var petChoice = ButtonView(card.transform, "Choose starter pet", "ĐỔI THÚ KHỞI ĐẦU", new Color(0.12f, 0.2f, 0.19f), new Vector2(0.08f, 0.21f), new Vector2(0.92f, 0.28f));
+        usernameInput = Input(canvasObject.transform, "Username", "Tên đăng nhập", new Vector2(0.66f, 0.825f), new Vector2(0.94f, 0.87f));
+        emailInput = Input(canvasObject.transform, "Email", "Email", new Vector2(0.66f, 0.775f), new Vector2(0.94f, 0.82f));
+        displayNameInput = Input(canvasObject.transform, "Display name", "Tên hiển thị (không bắt buộc)", new Vector2(0.66f, 0.725f), new Vector2(0.94f, 0.77f));
+        passwordInput = Input(canvasObject.transform, "Password", "Mật khẩu (ít nhất 8 ký tự)", new Vector2(0.66f, 0.675f), new Vector2(0.94f, 0.72f), true);
+        petChoiceText = Label(canvasObject.transform, "Starter pet", "Thú khởi đầu: Rồng Địa Ngục", 18, new Color(0.98f, 0.86f, 0.52f), new Vector2(0.66f, 0.635f), new Vector2(0.94f, 0.67f));
+        var petChoice = ButtonView(canvasObject.transform, "Choose starter pet", "ĐỔI THÚ KHỞI ĐẦU", new Color(0.025f, 0.19f, 0.39f, 0.9f), new Vector2(0.66f, 0.59f), new Vector2(0.94f, 0.63f));
         petChoiceButton = petChoice.button;
         petChoice.button.onClick.AddListener(CycleStarterPet);
 
-        var submit = ButtonView(card.transform, "Submit", "ĐĂNG NHẬP", new Color(0.88f, 0.57f, 0.19f), new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.21f));
+        var submit = ButtonView(canvasObject.transform, "Submit", "ĐĂNG NHẬP", new Color(0.015f, 0.42f, 0.91f, 0.94f), new Vector2(0.66f, 0.54f), new Vector2(0.94f, 0.585f));
         submitButton = submit.button; submitText = submit.label;
         submitButton.onClick.AddListener(() => StartCoroutine(SubmitAuth()));
-        var switchView = ButtonView(card.transform, "Switch mode", "Chưa có tài khoản? Đăng ký", new Color(0.12f, 0.2f, 0.19f), new Vector2(0.08f, 0.045f), new Vector2(0.92f, 0.11f));
+        var switchView = ButtonView(canvasObject.transform, "Switch mode", "Chưa có tài khoản? Đăng ký", new Color(0.025f, 0.19f, 0.39f, 0.9f), new Vector2(0.66f, 0.495f), new Vector2(0.94f, 0.54f));
         modeButton = switchView.button;
         modeButton.onClick.AddListener(ToggleMode);
-        messageText = Label(card.transform, "Message", "", 19, new Color(1f, 0.73f, 0.58f), new Vector2(0.08f, 0.005f), new Vector2(0.92f, 0.045f));
+        messageText = Label(canvasObject.transform, "Message", "", 17, new Color(1f, 0.78f, 0.72f), new Vector2(0.64f, 0.455f), new Vector2(0.96f, 0.49f));
         ApplyMode();
     }
 
@@ -140,14 +143,16 @@ public class LoadingScreen : MonoBehaviour
             if (label) label.text = registerMode ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký";
         }
         SetVisible(emailInput, registerMode); SetVisible(displayNameInput, registerMode);
-        SetAnchors(usernameInput.GetComponent<RectTransform>(), registerMode ? 0.60f : 0.51f, registerMode ? 0.69f : 0.63f);
-        SetAnchors(emailInput.GetComponent<RectTransform>(), 0.50f, 0.59f); SetAnchors(displayNameInput.GetComponent<RectTransform>(), 0.40f, 0.49f);
-        SetAnchors(passwordInput.GetComponent<RectTransform>(), registerMode ? 0.29f : 0.39f, registerMode ? 0.38f : 0.48f);
+        SetAnchors(usernameInput.GetComponent<RectTransform>(), registerMode ? 0.84f : 0.82f, registerMode ? 0.88f : 0.86f);
+        SetAnchors(emailInput.GetComponent<RectTransform>(), 0.80f, 0.84f); SetAnchors(displayNameInput.GetComponent<RectTransform>(), 0.76f, 0.80f);
+        SetAnchors(passwordInput.GetComponent<RectTransform>(), registerMode ? 0.72f : 0.77f, registerMode ? 0.76f : 0.81f);
+        SetAnchors(petChoiceText.rectTransform, 0.68f, 0.72f);
+        SetAnchors(petChoiceButton.GetComponent<RectTransform>(), 0.64f, 0.68f);
         SetVisible(petChoiceText, registerMode); SetVisible(petChoiceButton, registerMode);
         if (petChoiceText) petChoiceText.text = "Thú khởi đầu: " + StarterPetName();
-        SetAnchors(submitButton.GetComponent<RectTransform>(), registerMode ? 0.13f : 0.22f, registerMode ? 0.22f : 0.31f);
-        SetAnchors(modeButton.GetComponent<RectTransform>(), registerMode ? 0.045f : 0.14f, registerMode ? 0.11f : 0.21f);
-        SetAnchors(messageText.rectTransform, registerMode ? 0.005f : 0.08f, registerMode ? 0.04f : 0.13f);
+        SetAnchors(submitButton.GetComponent<RectTransform>(), registerMode ? 0.60f : 0.70f, registerMode ? 0.64f : 0.745f);
+        SetAnchors(modeButton.GetComponent<RectTransform>(), registerMode ? 0.56f : 0.65f, registerMode ? 0.60f : 0.695f);
+        SetAnchors(messageText.rectTransform, registerMode ? 0.52f : 0.60f, registerMode ? 0.56f : 0.645f);
         if (messageText) messageText.text = "";
     }
 
@@ -223,7 +228,9 @@ public class LoadingScreen : MonoBehaviour
 
     static void SetAnchors(RectTransform rect, float minY, float maxY)
     {
-        rect.anchorMin = new Vector2(0, minY); rect.anchorMax = new Vector2(1, maxY);
+        float minX = rect.anchorMin.x;
+        float maxX = rect.anchorMax.x;
+        rect.anchorMin = new Vector2(minX, minY); rect.anchorMax = new Vector2(maxX, maxY);
         rect.offsetMin = new Vector2(rect.offsetMin.x, 0); rect.offsetMax = new Vector2(rect.offsetMax.x, 0);
     }
 
@@ -244,16 +251,19 @@ public class LoadingScreen : MonoBehaviour
         var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI)); go.transform.SetParent(parent, false);
         var rect = go.GetComponent<RectTransform>(); rect.anchorMin = min; rect.anchorMax = max; rect.offsetMin = Vector2.zero; rect.offsetMax = Vector2.zero;
         var text = go.GetComponent<TextMeshProUGUI>(); text.text = value; text.font = TMP_Settings.defaultFontAsset; text.fontSize = size; text.color = color; text.fontStyle = style;
-        text.alignment = TextAlignmentOptions.Center; text.textWrappingMode = TextWrappingModes.Normal; return text;
+        text.alignment = TextAlignmentOptions.Center; text.textWrappingMode = TextWrappingModes.Normal;
+        var shadow = go.AddComponent<Shadow>(); shadow.effectColor = new Color(0.015f, 0.055f, 0.13f, 0.9f); shadow.effectDistance = new Vector2(1.5f, -1.5f);
+        return text;
     }
 
     static TMP_InputField Input(Transform parent, string name, string placeholder, Vector2 min, Vector2 max, bool password = false)
     {
-        var go = Panel(parent, name, new Color(0.96f, 0.94f, 0.86f, 1), min, max, Vector2.zero, Vector2.zero);
+        // Keep the editable area transparent so BGFlash remains the only visible panel.
+        var go = Panel(parent, name, Color.clear, min, max, Vector2.zero, Vector2.zero);
         var rect = go.GetComponent<RectTransform>(); rect.offsetMin = new Vector2(20, 0); rect.offsetMax = new Vector2(-20, 0);
-        var text = Label(go.transform, "Value", "", 23, new Color(0.12f, 0.16f, 0.14f), new Vector2(0.03f, 0), new Vector2(0.97f, 1));
+        var text = Label(go.transform, "Value", "", 20, new Color(0.025f, 0.11f, 0.24f), new Vector2(0.03f, 0), new Vector2(0.97f, 1));
         text.alignment = TextAlignmentOptions.MidlineLeft;
-        var hint = Label(go.transform, "Placeholder", placeholder, 21, new Color(0.38f, 0.43f, 0.39f), new Vector2(0.03f, 0), new Vector2(0.97f, 1));
+        var hint = Label(go.transform, "Placeholder", placeholder, 18, new Color(0.07f, 0.20f, 0.35f), new Vector2(0.03f, 0), new Vector2(0.97f, 1));
         hint.alignment = TextAlignmentOptions.MidlineLeft;
         var input = go.AddComponent<TMP_InputField>(); input.targetGraphic = go.GetComponent<Image>(); input.textViewport = rect;
         input.textComponent = text; input.placeholder = hint; input.lineType = TMP_InputField.LineType.SingleLine;
@@ -263,9 +273,11 @@ public class LoadingScreen : MonoBehaviour
 
     static (Button button, TMP_Text label) ButtonView(Transform parent, string name, string caption, Color color, Vector2 min, Vector2 max)
     {
-        var go = Panel(parent, name, color, min, max, Vector2.zero, Vector2.zero);
+        // Buttons remain hit targets, with text rendered directly over the background art.
+        var go = Panel(parent, name, Color.clear, min, max, Vector2.zero, Vector2.zero);
         var button = go.AddComponent<Button>(); var image = go.GetComponent<Image>();
-        var colors = button.colors; colors.normalColor = color; colors.highlightedColor = Color.Lerp(color, Color.white, 0.12f); colors.pressedColor = Color.Lerp(color, Color.black, 0.15f); button.colors = colors;
+        button.targetGraphic = image;
+        var colors = button.colors; colors.normalColor = Color.clear; colors.highlightedColor = Color.clear; colors.pressedColor = Color.clear; colors.selectedColor = Color.clear; colors.disabledColor = Color.clear; button.colors = colors;
         var label = Label(go.transform, "Label", caption, 24, Color.white, Vector2.zero, Vector2.one, FontStyles.Bold);
         return (button, label);
     }

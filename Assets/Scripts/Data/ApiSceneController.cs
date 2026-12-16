@@ -18,6 +18,7 @@ public sealed class ApiSceneController : MonoBehaviour
     readonly List<Achievement> achievements = new List<Achievement>();
     readonly List<Item> items = new List<Item>();
     readonly List<Pet> pets = new List<Pet>();
+    PetSpriteCatalog petSprites;
     long selectedPetId;
     int selectedIndex;
     int page;
@@ -67,11 +68,21 @@ public sealed class ApiSceneController : MonoBehaviour
         selectedIndex = 0;
         page = 0;
         api = MonsterWarsApiClient.Ensure();
-        if (scene == "MainMenu") return;
+        petSprites = Resources.Load<PetSpriteCatalog>("MonsterWarsPetSpriteCatalog");
+        if (scene == "MainMenu")
+        {
+            if (api.IsAuthenticated)
+            {
+                StartCoroutine(LoadMainMenuProfile());
+                StartCoroutine(LoadPets());
+            }
+            return;
+        }
         if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
 
         if (scene == "ProfileScene") StartCoroutine(LoadProfile());
         else if (scene == "PlayerScene") StartCoroutine(LoadPets());
+        else if (scene.StartsWith("GamePlayMap", StringComparison.Ordinal)) StartCoroutine(LoadPets());
         else if (scene == "QuestScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadQuests()); }
         else if (scene == "AchievementScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadAchievements()); }
         else if (scene == "InventoryScene") { BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
@@ -84,6 +95,7 @@ public sealed class ApiSceneController : MonoBehaviour
 
     IEnumerator LoadProfile()
     {
+        StartCoroutine(LoadPets());
         yield return Fetch("/api/me", raw =>
         {
             var x = JsonUtility.FromJson<ProfileResult>(raw);
@@ -92,6 +104,7 @@ public sealed class ApiSceneController : MonoBehaviour
             SetText("NameText", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
             SetText("CharName", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
             SetText("LevelText", "Lv." + x.profile.level);
+            SetText("CoinText", x.profile.gold.ToString("N0"));
             SetText("CoinText ", x.profile.gold.ToString("N0"));
             SetText("GemText", x.profile.gems.ToString("N0"));
             SetText("StatRank", "Hạng: " + (x.profile.rank ?? "Đồng III"));
@@ -109,6 +122,21 @@ public sealed class ApiSceneController : MonoBehaviour
         });
     }
 
+    IEnumerator LoadMainMenuProfile()
+    {
+        yield return Fetch("/api/me", raw =>
+        {
+            var x = JsonUtility.FromJson<ProfileResult>(raw);
+            if (x?.profile == null) return;
+            string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
+            SetText("NameText", displayName);
+            SetText("CoinText", x.profile.gold.ToString("N0"));
+            SetText("CoinText ", x.profile.gold.ToString("N0"));
+            SetText("GemText", x.profile.gems.ToString("N0"));
+            SetText("CharLevel", "Lv." + x.profile.level);
+        });
+    }
+
     IEnumerator LoadPets()
     {
         yield return Fetch("/api/pets", raw =>
@@ -117,7 +145,8 @@ public sealed class ApiSceneController : MonoBehaviour
             pets.Clear();
             if (x?.pets != null) pets.AddRange(x.pets);
             long.TryParse(x?.selectedUserPetId, out selectedPetId);
-            RenderPetList();
+            if (scene == "PlayerScene") RenderPetList();
+            else ApplySelectedPet();
         });
     }
 
@@ -167,26 +196,48 @@ public sealed class ApiSceneController : MonoBehaviour
 
     void RenderPetList()
     {
-        var group = FindRect("ProfileBG");
+        var oldGeneratedRoot = FindRect("ProfileBG");
+        if (oldGeneratedRoot != null) ClearGenerated(oldGeneratedRoot, "ApiPet_");
+        var group = FindRect("ListGroup");
         if (group != null)
         {
-            ClearGenerated(group, "ApiPet_");
-            int shown = Mathf.Min(pets.Count, 5);
-            for (int i = 0; i < shown; i++)
+            int slotCount = group.childCount;
+            for (int i = 0; i < slotCount; i++)
             {
-                var pet = pets[i];
-                long.TryParse(pet.id, out var petId);
-                int index = i;
-                string label = $"{DisplayPetName(pet)}   Lv.{pet.level}   EXP {pet.exp}";
-                float top = 0.715f - i * 0.12f;
-                var button = CreateTextHitArea(group, "ApiPet_" + i, label, new Vector2(0.045f, top - 0.045f), new Vector2(0.29f, top + 0.045f), 22);
-                button.onClick.AddListener(() => SelectPetAt(index));
-                if (petId == selectedPetId) button.GetComponentInChildren<TMP_Text>().color = new Color(1f, 0.84f, 0.25f);
+                var slot = group.GetChild(i);
+                bool owned = i < pets.Count;
+                var avatar = slot.Find("AvatarMask/AvatarImage")?.GetComponent<Image>();
+                var name = slot.Find("NameText")?.GetComponent<TMP_Text>();
+                var level = slot.Find("LevelText")?.GetComponent<TMP_Text>();
+                var button = slot.GetComponent<Button>();
+
+                if (avatar != null)
+                {
+                    avatar.enabled = owned;
+                    if (owned && petSprites != null) avatar.sprite = petSprites.Get(pets[i].code);
+                }
+                if (name != null) name.text = owned ? DisplayPetName(pets[i]) : "";
+                if (level != null) level.text = owned ? $"Lv.{pets[i].level}   EXP {pets[i].exp}" : "";
+
+                if (button != null)
+                {
+                    button.onClick.RemoveAllListeners();
+                    button.interactable = owned;
+                    if (owned)
+                    {
+                        int index = i;
+                        button.onClick.AddListener(() => SelectPetAt(index));
+                    }
+                }
+
+                if (name != null && owned && long.TryParse(pets[i].id, out var petId) && petId == selectedPetId)
+                    name.color = new Color(1f, 0.84f, 0.25f);
             }
         }
         Pet selected = pets.Find(p => { long.TryParse(p.id, out var id); return id == selectedPetId; }) ?? (pets.Count > 0 ? pets[0] : null);
         if (selected != null)
         {
+            if (selectedPetId == 0) long.TryParse(selected.id, out selectedPetId);
             SetText("CharName", DisplayPetName(selected));
             SetText("CharLevel", "Lv. " + selected.level);
             SetText("TitleText", "THÚ CỦA TÔI");
@@ -195,6 +246,8 @@ public sealed class ApiSceneController : MonoBehaviour
             SetText("SkillDesc", skill != null
                 ? $"{skill.description}\nHP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}"
                 : $"HP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}");
+            ApplyPetSprite(FindRect("Image"), selected);
+            SetImageSprite(FindRect("SkillIcon"), selected);
             Button equip = FindButton("EquipButton");
             if (equip != null) { equip.onClick.RemoveAllListeners(); equip.onClick.AddListener(() => SelectPetAt(pets.IndexOf(selected))); }
             Button evolve = FindButton("EvolveButton");
@@ -206,6 +259,56 @@ public sealed class ApiSceneController : MonoBehaviour
             }
         }
         else ShowStatus("Tài khoản chưa có thú.");
+    }
+
+    void ApplySelectedPet()
+    {
+        Pet selected = pets.Find(p => { long.TryParse(p.id, out var id); return id == selectedPetId; }) ?? (pets.Count > 0 ? pets[0] : null);
+        if (selected == null) return;
+        if (selectedPetId == 0) long.TryParse(selected.id, out selectedPetId);
+        if (scene == "MainMenu")
+        {
+            SetText("CharName", DisplayPetName(selected));
+            SetText("CharLevel", "Lv." + selected.level);
+            ApplyPetSprite(FindRect("CharacterGroup"), selected);
+            ApplyPetSprite(FindRect("ImageAvatar"), selected);
+        }
+        else if (scene == "ProfileScene")
+        {
+            ApplyPetSprite(FindRect("CharacterGroup"), selected);
+            SetImageSprite(FindRect("AvatarImage"), selected);
+        }
+        else if (scene.StartsWith("GamePlayMap", StringComparison.Ordinal))
+        {
+            var player = GameObject.FindGameObjectWithTag("Player");
+            var renderer = player != null ? player.GetComponent<SpriteRenderer>() : null;
+            if (renderer != null && petSprites != null) renderer.sprite = petSprites.Get(selected.code);
+        }
+    }
+
+    void ApplyPetSprite(Transform root, Pet pet)
+    {
+        if (root == null || pet == null || petSprites == null) return;
+        Sprite sprite = petSprites.Get(pet.code);
+        if (sprite == null) return;
+        var images = root.GetComponentsInChildren<Image>(true);
+        foreach (var image in images)
+        {
+            if (image.sprite == petSprites.dragon || image.sprite == petSprites.wolf || image.sprite == petSprites.carnivorousPlant)
+                image.sprite = sprite;
+        }
+    }
+
+    void SetImageSprite(Transform root, Pet pet)
+    {
+        if (root == null || pet == null || petSprites == null) return;
+        var image = root.GetComponent<Image>() ?? root.GetComponentInChildren<Image>(true);
+        var sprite = petSprites.Get(pet.code);
+        if (image != null && sprite != null)
+        {
+            image.sprite = sprite;
+            image.preserveAspect = true;
+        }
     }
 
     void SelectPetAt(int index)
@@ -246,7 +349,9 @@ public sealed class ApiSceneController : MonoBehaviour
         SetText("DetailProgress", $"{q.progress}/{q.target}");
         SetText("DetailReward", $"Thưởng: {q.reward?.gold ?? 0} vàng  •  {q.reward?.gems ?? 0} đá");
         SetProgress("DetailBar", q.target <= 0 ? 0 : (float)q.progress / q.target);
-        ConfigureClaim(q.status == "completed", "Nhận thưởng", () => StartCoroutine(ClaimQuest(q.id)));
+        bool claimed = q.status == "claimed";
+        ConfigureClaim(q.status == "completed", claimed ? "Đã nhận" : q.status == "in_progress" ? "Chưa hoàn thành" : "Nhận thưởng",
+            () => StartCoroutine(ClaimQuest(q.id)));
     }
 
     void RenderAchievementPage()
@@ -321,7 +426,21 @@ public sealed class ApiSceneController : MonoBehaviour
     void BindClaimButton()
     {
         var button = FindButton("DetailClaimButton");
-        if (button != null) button.onClick.RemoveAllListeners();
+        if (button != null)
+        {
+            button.onClick.RemoveAllListeners();
+            var colors = button.colors;
+            colors.normalColor = new Color(0.02f, 0.38f, 0.88f, 0.96f);
+            colors.highlightedColor = new Color(0.07f, 0.62f, 1f, 1f);
+            colors.pressedColor = new Color(0.03f, 0.22f, 0.62f, 1f);
+            colors.selectedColor = colors.normalColor;
+            colors.disabledColor = new Color(0.14f, 0.22f, 0.35f, 0.72f);
+            button.colors = colors;
+            var image = button.GetComponent<Image>();
+            if (image != null) image.color = Color.white;
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.color = Color.white;
+        }
     }
 
     void ConfigureClaim(bool enabled, string label, Action action)
@@ -383,6 +502,16 @@ public sealed class ApiSceneController : MonoBehaviour
     {
         var background = FindRect("InventoryBG");
         if (background == null) return;
+        SetOverlayText("ApiItemDetailName", "Chọn vật phẩm");
+        SetOverlayText("ApiItemDetailDesc", "Thông tin vật phẩm");
+        var use = FindButton("UseButton");
+        if (use != null)
+        {
+            use.onClick.RemoveAllListeners();
+            use.interactable = false;
+            var label = use.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = "DÙNG";
+        }
         Transform root = background.Find("ApiItemSlots");
         if (root == null)
         {
@@ -401,16 +530,16 @@ public sealed class ApiSceneController : MonoBehaviour
             // Coordinates match the six-by-four slots drawn in BGBag.png.
             var slot = CreateTextHitArea(root, "ApiItem_" + i, $"{item.nameVi}\nx{item.quantity}",
                 new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f),
-                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f), 17, new Vector2(120, 120));
+                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f), 20, new Vector2(120, 120));
             slot.onClick.AddListener(() => SelectItem(index));
         }
         OverlayText(background, "ApiItemDetailName", new Vector2(0.77f, 0.48f), new Vector2(0.97f, 0.55f), "Chọn vật phẩm", 22);
         OverlayText(background, "ApiItemDetailDesc", new Vector2(0.77f, 0.31f), new Vector2(0.97f, 0.45f), "Thông tin vật phẩm", 18);
-        var use = FindButton("UseButton");
-        if (use == null)
+        var useButton = FindButton("UseButton");
+        if (useButton == null)
         {
-            var useSlot = CreateTextHitArea(root, "UseButton", "DÙNG", new Vector2(0.775f, 0.17f), new Vector2(0.865f, 0.24f), 22);
-            useSlot.interactable = false;
+            var createdUseButton = CreateTextHitArea(root, "UseButton", "DÙNG", new Vector2(0.775f, 0.17f), new Vector2(0.865f, 0.24f), 22);
+            createdUseButton.interactable = false;
         }
     }
 

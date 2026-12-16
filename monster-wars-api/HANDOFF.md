@@ -35,6 +35,17 @@ npm run db:seed
 
 ## Cần làm tiếp
 
-1. Đăng nhập lại từ LoadingScene để kiểm tra dữ liệu trên BGProfile/BGPlayer/BGAchievement/BGBag.
-2. Kiểm tra thao tác claim nhiệm vụ/thành tựu và dùng XP crystal trong Unity; API GET đã xác nhận seed và payload.
-3. Kiểm tra lại UI ở độ phân giải thực tế, đặc biệt vị trí các text slot Player/Inventory trên BGPlayer và BGBag.
+1. Kiểm tra màn hình ở độ phân giải build thực tế; Unity Game View trong phiên này đang thu về 0.53x.
+2. Xem lại độ tách biệt của nút kỹ năng ở góc dưới phải khi hiệu ứng chiến đấu chạy; không thêm khung nền mới.
+3. Có thể chạy lại đăng ký mới trực tiếp từ Unity để xác nhận trọn luồng chọn thú; phiên này xác nhận đăng nhập, tải dữ liệu và thao tác túi đồ bằng tài khoản hiện có.
+
+## Rà soát Play và API — 2026-12-16
+
+- API đã có tiến trình lắng nghe cổng 3000. Thử mở thêm `npm run dev` trả `EADDRINUSE`; health check ngoài sandbox trả `200 {"status":"ok"}`. Không cần chạy seed lại trong lượt này.
+- Đăng nhập từ LoadingScene trong Unity thành công với tài khoản test `scenecheck_f36629`. MainMenu nhận đúng tên, ví/thú Sói; Profile nhận các trường thống kê từ `/api/me`.
+- Sửa `ApiSceneController.RenderPetList()` để cập nhật trực tiếp các `NameText`, `LevelText`, `AvatarImage` và nút của prefab `PetRow`. API trả một thú Sói thì chỉ hàng đó có ảnh/chữ; bốn slot còn lại giữ nguyên khung đã vẽ trong BGPlayer nhưng không còn nội dung thú mẫu. Ảnh kỹ năng và thú trên Profile cũng khớp với Sói đang chọn.
+- Kiểm thử trong Unity: mở Profile, Player, Inventory, Quest và Achievement; trang thành tựu chuyển được 1/2 → 2/2. Nhiệm vụ/thành tựu đã nhận hiển thị trạng thái tương ứng. Dùng tinh thể kinh nghiệm làm API giảm tồn kho và nạp lại lưới; sửa render để nút Dùng bị vô hiệu hóa và bỏ listener cũ trước khi chọn vật phẩm tiếp theo.
+- MainMenu Settings/logout đã được xác nhận ở phiên Play trước; phiên này cũng xác nhận token hết hạn dẫn trở lại LoadingScene. Form đăng nhập/đăng ký đặt chữ trên khoảng trời của BGFlash, không phủ nền bằng panel mới.
+- `dotnet build Assembly-CSharp.csproj --no-restore -v:q`: 0 lỗi, 107 cảnh báo serialization/API obsolete hiện có. `git diff --check` sạch (còn cảnh báo chuyển LF/CRLF).
+- Unity Console có cảnh báo `Account API did not become accessible within 30 seconds`; chuỗi này không nằm trong `Assets/Scripts`/`Assets/Editor`. API game localhost vẫn đăng nhập và trả dữ liệu được trong Play, nên ghi nhận đây là cảnh báo dịch vụ Account của Editor, không phải phản hồi lỗi từ Monster Wars API.
+- Tài khoản kiểm thử còn trong database; trong phiên Play đã dùng hết các tinh thể kinh nghiệm còn lại của tài khoản đó. Không lưu mật khẩu trong ghi chú này.
