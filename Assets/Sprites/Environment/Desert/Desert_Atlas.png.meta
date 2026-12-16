@@ -1,0 +1,3620 @@
+fileFormatVersion: 2
+guid: 7839731d577e48c478173c72ecf6c50c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5090853711325595686
+    second: Desert_Atlas_0
+  - first:
+      213: -6423073537680064109
+    second: Desert_Atlas_1
+  - first:
+      213: -2808786697573749797
+    second: Desert_Atlas_2
+  - first:
+      213: 3860565327973926856
+    second: Desert_Atlas_3
+  - first:
+      213: 9046638234268313982
+    second: Desert_Atlas_4
+  - first:
+      213: 6376724182096580017
+    second: Desert_Atlas_5
+  - first:
+      213: 6023883644243611871
+    second: Desert_Atlas_6
+  - first:
+      213: 7043873597810357949
+    second: Desert_Atlas_7
+  - first:
+      213: -7123496862392692985
+    second: Desert_Atlas_8
+  - first:
+      213: -4722423993838182727
+    second: Desert_Atlas_9
+  - first:
+      213: -631701492012525739
+    second: Desert_Atlas_10
+  - first:
+      213: 3856432164658356098
+    second: Desert_Atlas_11
+  - first:
+      213: -2512275916790730077
+    second: Desert_Atlas_12
+  - first:
+      213: 901657649882781657
+    second: Desert_Atlas_13
+  - first:
+      213: -1953455142352498940
+    second: Desert_Atlas_14
+  - first:
+      213: 8748093519809187719
+    second: Desert_Atlas_15
+  - first:
+      213: 9078745479994621280
+    second: Desert_Atlas_16
+  - first:
+      213: 7601035791683836148
+    second: Desert_Atlas_17
+  - first:
+      213: 2883887393155461075
+    second: Desert_Atlas_18
+  - first:
+      213: -8777517986137987450
+    second: Desert_Atlas_19
+  - first:
+      213: -181913987258576693
+    second: Desert_Atlas_20
+  - first:
+      213: -2583544736585595139
+    second: Desert_Atlas_21
+  - first:
+      213: 8235008303109730023
+    second: Desert_Atlas_22
+  - first:
+      213: 5673422917206066225
+    second: Desert_Atlas_23
+  - first:
+      213: -8109303743294375225
+    second: Desert_Atlas_24
+  - first:
+      213: 8605424250549201115
+    second: Desert_Atlas_25
+  - first:
+      213: 7813934381432307932
+    second: Desert_Atlas_26
+  - first:
+      213: 5049201457599493817
+    second: Desert_Atlas_27
+  - first:
+      213: -2695607647261953419
+    second: Desert_Atlas_28
+  - first:
+      213: -4259926610443269264
+    second: Desert_Atlas_29
+  - first:
+      213: -5755381994514621162
+    second: Desert_Atlas_30
+  - first:
+      213: 7445143745099010597
+    second: Desert_Atlas_31
+  - first:
+      213: -4726681315371444206
+    second: Desert_Atlas_32
+  - first:
+      213: 4782427125435823301
+    second: Desert_Atlas_33
+  - first:
+      213: -7529478540341072853
+    second: Desert_Atlas_34
+  - first:
+      213: -5510709685369309168
+    second: Desert_Atlas_35
+  - first:
+      213: 871098548064718929
+    second: Desert_Atlas_36
+  - first:
+      213: 644691548908439087
+    second: Desert_Atlas_37
+  - first:
+      213: -5259649289493902738
+    second: Desert_Atlas_38
+  - first:
+      213: 7098969360996146029
+    second: Desert_Atlas_39
+  - first:
+      213: -1934061147314180622
+    second: Desert_Atlas_40
+  - first:
+      213: -4997277670803547871
+    second: Desert_Atlas_41
+  - first:
+      213: -4966436081051958941
+    second: Desert_Atlas_42
+  - first:
+      213: 6101709118854494915
+    second: Desert_Atlas_43
+  - first:
+      213: 3882330201112111644
+    second: Desert_Atlas_44
+  - first:
+      213: -6875165089137746047
+    second: Desert_Atlas_45
+  - first:
+      213: 1841139182301108862
+    second: Desert_Atlas_46
+  - first:
+      213: 6869288866035399412
+    second: Desert_Atlas_47
+  - first:
+      213: 1974517678396341307
+    second: Desert_Atlas_48
+  - first:
+      213: -6289918038840830248
+    second: Desert_Atlas_49
+  - first:
+      213: -1282000211802775583
+    second: Desert_Atlas_50
+  - first:
+      213: 6981385781971778963
+    second: Desert_Atlas_51
+  - first:
+      213: 1794248082032486341
+    second: Desert_Atlas_52
+  - first:
+      213: 8620504268368252927
+    second: Desert_Atlas_53
+  - first:
+      213: -6585725985376938797
+    second: Desert_Atlas_54
+  - first:
+      213: 8361562172509883710
+    second: Desert_Atlas_55
+  - first:
+      213: 1308829202838908216
+    second: Desert_Atlas_56
+  - first:
+      213: -866585709714527128
+    second: Desert_Atlas_57
+  - first:
+      213: 6025108114658124077
+    second: Desert_Atlas_58
+  - first:
+      213: -7010840520484295272
+    second: Desert_Atlas_59
+  - first:
+      213: -5963158871915232038
+    second: Desert_Atlas_60
+  - first:
+      213: -5248314835477276919
+    second: Desert_Atlas_61
+  - first:
+      213: -4760243781482420052
+    second: Desert_Atlas_62
+  - first:
+      213: -1779507366935564190
+    second: Desert_Atlas_63
+  - first:
+      213: -8415639000834933910
+    second: Desert_Atlas_64
+  - first:
+      213: -8862826325290937653
+    second: Desert_Atlas_65
+  - first:
+      213: 1038012900640075676
+    second: Desert_Atlas_66
+  - first:
+      213: -2107262354128988627
+    second: Desert_Atlas_67
+  - first:
+      213: -4479367915376748407
+    second: Desert_Atlas_68
+  - first:
+      213: -3070435205697751564
+    second: Desert_Atlas_69
+  - first:
+      213: -6790392152763052186
+    second: Desert_Atlas_70
+  - first:
+      213: -8919332013130976587
+    second: Desert_Atlas_71
+  - first:
+      213: -5298648087751212661
+    second: Desert_Atlas_72
+  - first:
+      213: -3119343744730297941
+    second: Desert_Atlas_73
+  - first:
+      213: -5978418903662688414
+    second: Desert_Atlas_74
+  - first:
+      213: 6361239553020727456
+    second: Desert_Atlas_75
+  - first:
+      213: 9138488045179895819
+    second: Desert_Atlas_76
+  - first:
+      213: 6108733969256276971
+    second: Desert_Atlas_77
+  - first:
+      213: 6202951103251651845
+    second: Desert_Atlas_78
+  - first:
+      213: 6578966494390160765
+    second: Desert_Atlas_79
+  - first:
+      213: 2402282647524537004
+    second: Desert_Atlas_80
+  - first:
+      213: 991077569931818284
+    second: Desert_Atlas_81
+  - first:
+      213: -9085553636744029420
+    second: Desert_Atlas_82
+  - first:
+      213: 276404559138579372
+    second: Desert_Atlas_83
+  - first:
+      213: 5838433015925648484
+    second: Desert_Atlas_84
+  - first:
+      213: 6463612682641318145
+    second: Desert_Atlas_85
+  - first:
+      213: -3265925412267028858
+    second: Desert_Atlas_86
+  - first:
+      213: 4645737468830741075
+    second: Desert_Atlas_87
+  - first:
+      213: 6146450104578006190
+    second: Desert_Atlas_88
+  - first:
+      213: 3104182846772177752
+    second: Desert_Atlas_89
+  - first:
+      213: 2951392896231552739
+    second: Desert_Atlas_90
+  - first:
+      213: -1453453681577724304
+    second: Desert_Atlas_91
+  - first:
+      213: -2014351063041714739
+    second: Desert_Atlas_92
+  - first:
+      213: -1133662050622431161
+    second: Desert_Atlas_93
+  - first:
+      213: 3930128343206947426
+    second: Desert_Atlas_94
+  - first:
+      213: -4702895066450454196
+    second: Desert_Atlas_95
+  - first:
+      213: 139582493113485580
+    second: Desert_Atlas_96
+  - first:
+      213: -5487453289312593110
+    second: Desert_Atlas_97
+  - first:
+      213: -8268949379888676926
+    second: Desert_Atlas_98
+  - first:
+      213: -5439239197343935837
+    second: Desert_Atlas_99
+  - first:
+      213: -1251428962930618496
+    second: Desert_Atlas_100
+  - first:
+      213: 7371783286821076734
+    second: Desert_Atlas_101
+  - first:
+      213: 2607360207608929979
+    second: Desert_Atlas_102
+  - first:
+      213: 294499299484593666
+    second: Desert_Atlas_103
+  - first:
+      213: -8116825556177400717
+    second: Desert_Atlas_104
+  - first:
+      213: 1205517282648588251
+    second: Desert_Atlas_105
+  - first:
+      213: -7368404850304915274
+    second: Desert_Atlas_106
+  - first:
+      213: -4593647749353361366
+    second: Desert_Atlas_107
+  - first:
+      213: 4930115180749132013
+    second: Desert_Atlas_108
+  - first:
+      213: -5137040207790539462
+    second: Desert_Atlas_109
+  - first:
+      213: -7002856510817468073
+    second: Desert_Atlas_110
+  - first:
+      213: -1331227588511942761
+    second: Desert_Atlas_111
+  - first:
+      213: -1513786537529669816
+    second: Desert_Atlas_112
+  - first:
+      213: 4409897975910950259
+    second: Desert_Atlas_113
+  - first:
+      213: -4445907486615976982
+    second: Desert_Atlas_114
+  - first:
+      213: 5364490981910755031
+    second: Desert_Atlas_115
+  - first:
+      213: -6107357731903507952
+    second: Desert_Atlas_116
+  - first:
+      213: 7886020008199957350
+    second: Desert_Atlas_117
+  - first:
+      213: -8211538876202223267
+    second: Desert_Atlas_118
+  - first:
+      213: 4467732012320511220
+    second: Desert_Atlas_119
+  - first:
+      213: 8040826210187233897
+    second: Desert_Atlas_120
+  - first:
+      213: 6038819850279670081
+    second: Desert_Atlas_121
+  - first:
+      213: -4321965258230680944
+    second: Desert_Atlas_122
+  - first:
+      213: -6350432457977047899
+    second: Desert_Atlas_123
+  - first:
+      213: -4088398078196930290
+    second: Desert_Atlas_124
+  - first:
+      213: -8830869727807014108
+    second: Desert_Atlas_125
+  - first:
+      213: -7455062881754267253
+    second: Desert_Atlas_126
+  - first:
+      213: 7370918147881172444
+    second: Desert_Atlas_127
+  - first:
+      213: 8172165013532327100
+    second: Desert_Atlas_128
+  - first:
+      213: 7207792957147819732
+    second: Desert_Atlas_129
+  - first:
+      213: 2243142361694266354
+    second: Desert_Atlas_130
+  - first:
+      213: -5864191404088564954
+    second: Desert_Atlas_131
+  - first:
+      213: -3169700666919786528
+    second: Desert_Atlas_132
+  - first:
+      213: 601883864798617202
+    second: Desert_Atlas_133
+  - first:
+      213: -7001465513961699120
+    second: Desert_Atlas_134
+  - first:
+      213: 2241712818150124604
+    second: Desert_Atlas_135
+  - first:
+      213: 7952387137641231842
+    second: Desert_Atlas_136
+  - first:
+      213: 6755449162565408080
+    second: Desert_Atlas_137
+  - first:
+      213: 3687915003294585924
+    second: Desert_Atlas_138
+  - first:
+      213: -1014217878377442202
+    second: Desert_Atlas_139
+  - first:
+      213: 1262305673395987810
+    second: Desert_Atlas_140
+  - first:
+      213: -898848847774606579
+    second: Desert_Atlas_141
+  - first:
+      213: 5117186176373626886
+    second: Desert_Atlas_142
+  - first:
+      213: -4246444011563132991
+    second: Desert_Atlas_143
+  - first:
+      213: -4027347958270924600
+    second: Desert_Atlas_144
+  - first:
+      213: -4074854568947507604
+    second: Desert_Atlas_145
+  - first:
+      213: 2710584048779231599
+    second: Desert_Atlas_146
+  - first:
+      213: 5834773594129185617
+    second: Desert_Atlas_147
+  - first:
+      213: 4451930771450121787
+    second: Desert_Atlas_148
+  - first:
+      213: -6094247383043877299
+    second: Desert_Atlas_149
+  - first:
+      213: -6817391292411225615
+    second: Desert_Atlas_150
+  - first:
+      213: 3263366963400379835
+    second: Desert_Atlas_151
+  - first:
+      213: -8098669015022751791
+    second: Desert_Atlas_152
+  - first:
+      213: -641343727148336305
+    second: Desert_Atlas_153
+  - first:
+      213: 9146867243026941921
+    second: Desert_Atlas_154
+  - first:
+      213: -8561425474253283320
+    second: Desert_Atlas_155
+  - first:
+      213: 2417499091932677469
+    second: Desert_Atlas_156
+  - first:
+      213: -5482775616867895958
+    second: Desert_Atlas_157
+  - first:
+      213: 406187878551551835
+    second: Desert_Atlas_158
+  - first:
+      213: 4245462780664032273
+    second: Desert_Atlas_159
+  - first:
+      213: -4836223879938312883
+    second: Desert_Atlas_160
+  - first:
+      213: -3971557686554860220
+    second: Desert_Atlas_161
+  - first:
+      213: 6128061850439793198
+    second: Desert_Atlas_162
+  - first:
+      213: 7432036913568904242
+    second: Desert_Atlas_163
+  - first:
+      213: 5755500544013695734
+    second: Desert_Atlas_164
+  - first:
+      213: -8420735777578708766
+    second: Desert_Atlas_165
+  - first:
+      213: 5567599089714678161
+    second: Desert_Atlas_166
+  - first:
+      213: -4338782174645555553
+    second: Desert_Atlas_167
+  - first:
+      213: 97331222343339805
+    second: Desert_Atlas_168
+  - first:
+      213: 8335621045156226284
+    second: Desert_Atlas_169
+  - first:
+      213: -2158555398766751381
+    second: Desert_Atlas_170
+  - first:
+      213: 6749392434344016996
+    second: Desert_Atlas_171
+  - first:
+      213: 9051743210497458732
+    second: Desert_Atlas_172
+  - first:
+      213: 1180633465964996198
+    second: Desert_Atlas_173
+  - first:
+      213: -3525523296571626801
+    second: Desert_Atlas_174
+  - first:
+      213: -4504999182177392368
+    second: Desert_Atlas_175
+  - first:
+      213: -7167856866143061844
+    second: Desert_Atlas_176
+  - first:
+      213: 514391874552703681
+    second: Desert_Atlas_177
+  - first:
+      213: 3819559811084790911
+    second: Desert_Atlas_178
+  - first:
+      213: 1343455332429103203
+    second: Desert_Atlas_179
+  - first:
+      213: -8072840345160513139
+    second: Desert_Atlas_180
+  - first:
+      213: 6428399301303739162
+    second: Desert_Atlas_181
+  - first:
+      213: 152482858595622118
+    second: Desert_Atlas_182
+  - first:
+      213: -7796741386020524029
+    second: Desert_Atlas_183
+  - first:
+      213: 1521246273289145377
+    second: Desert_Atlas_184
+  - first:
+      213: -2486231704760972478
+    second: Desert_Atlas_185
+  - first:
+      213: 7408489162098077860
+    second: Desert_Atlas_186
+  - first:
+      213: -1714634508051441860
+    second: Desert_Atlas_187
+  - first:
+      213: -2043643059693024919
+    second: Desert_Atlas_188
+  - first:
+      213: -2163281739571005682
+    second: Desert_Atlas_189
+  - first:
+      213: 1589918979696146844
+    second: Desert_Atlas_190
+  - first:
+      213: -1451764357469821089
+    second: Desert_Atlas_191
+  - first:
+      213: 5396361486891301848
+    second: Desert_Atlas_192
+  - first:
+      213: -3559279717276022419
+    second: Desert_Atlas_193
+  - first:
+      213: -413157038131233540
+    second: Desert_Atlas_194
+  - first:
+      213: 1234967428476020755
+    second: Desert_Atlas_195
+  - first:
+      213: -3307346744387327589
+    second: Desert_Atlas_196
+  - first:
+      213: -6794122998949959184
+    second: Desert_Atlas_197
+  - first:
+      213: 2183247414874646243
+    second: Desert_Atlas_198
+  - first:
+      213: 4825319512326308408
+    second: Desert_Atlas_199
+  - first:
+      213: -9140483712296212400
+    second: Desert_Atlas_200
+  - first:
+      213: -5746313024641129122
+    second: Desert_Atlas_201
+  - first:
+      213: -5916492681406010135
+    second: Desert_Atlas_202
+  - first:
+      213: -1779192561089109327
+    second: Desert_Atlas_203
+  - first:
+      213: -8488472974453539026
+    second: Desert_Atlas_204
+  - first:
+      213: -9210829270990767883
+    second: Desert_Atlas_205
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ground_Left
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1046
+        width: 186
+        height: 122
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -4, y: -60}
+        - {x: 11, y: -57}
+        - {x: 21, y: -51}
+        - {x: 27, y: -51}
+        - {x: 42, y: -57}
+        - {x: 51, y: -57}
+        - {x: 59, y: -54}
+        - {x: 70, y: -58}
+        - {x: 82, y: -56}
+        - {x: 93, y: -57}
+        - {x: 93, y: 31}
+        - {x: 81, y: 30}
+        - {x: 73, y: 33}
+        - {x: 64, y: 31}
+        - {x: 51, y: 31}
+        - {x: 29, y: 35}
+        - {x: 25, y: 40}
+        - {x: 21, y: 42}
+        - {x: 13, y: 39}
+        - {x: 9, y: 48}
+        - {x: 3, y: 55}
+        - {x: -6, y: 59}
+        - {x: -14, y: 60}
+        - {x: -24, y: 56}
+        - {x: -33, y: 39}
+        - {x: -42, y: 44}
+        - {x: -48, y: 43}
+        - {x: -52, y: 40}
+        - {x: -57, y: 31}
+        - {x: -83, y: 14}
+        - {x: -83, y: 12}
+        - {x: -88, y: 7}
+        - {x: -91, y: -1}
+        - {x: -92, y: -14}
+        - {x: -82, y: -19}
+        - {x: -74, y: -31}
+        - {x: -62, y: -33}
+        - {x: -49, y: -42}
+        - {x: -35, y: -44}
+        - {x: -27, y: -51}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e0ea3fceca1fe46b38e66a90ba7584
+      internalID: 320740730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Center
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1047
+        width: 183
+        height: 105
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -18.5, y: -51.5}
+        - {x: 2.5, y: -49.5}
+        - {x: 9.5, y: -45.5}
+        - {x: 19.5, y: -46.5}
+        - {x: 32.5, y: -42.5}
+        - {x: 39.5, y: -42.5}
+        - {x: 50.5, y: -50.5}
+        - {x: 57.5, y: -50.5}
+        - {x: 74.5, y: -44.5}
+        - {x: 91.5, y: -50.5}
+        - {x: 91.5, y: 38.5}
+        - {x: 77.5, y: 38.5}
+        - {x: 72.5, y: 39.5}
+        - {x: 66.5, y: 43.5}
+        - {x: 59.5, y: 43.5}
+        - {x: 57.5, y: 41.5}
+        - {x: 49.5, y: 40.5}
+        - {x: 42.5, y: 48.5}
+        - {x: 30.5, y: 51.5}
+        - {x: 22.5, y: 47.5}
+        - {x: 19.5, y: 43.5}
+        - {x: 11.5, y: 46.5}
+        - {x: 5.5, y: 43.5}
+        - {x: 3.5, y: 40.5}
+        - {x: -3.5, y: 40.5}
+        - {x: -7.5, y: 38.5}
+        - {x: -22.5, y: 38.5}
+        - {x: -28.5, y: 39.5}
+        - {x: -32.5, y: 42.5}
+        - {x: -38.5, y: 42.5}
+        - {x: -43.5, y: 38.5}
+        - {x: -78.5, y: 39.5}
+        - {x: -90.5, y: 37.5}
+        - {x: -90.5, y: -49.5}
+        - {x: -81.5, y: -50.5}
+        - {x: -64.5, y: -44.5}
+        - {x: -43.5, y: -50.5}
+        - {x: -38.5, y: -48.5}
+        - {x: -34.5, y: -44.5}
+        - {x: -30.5, y: -44.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d715c86f376524ab55f7543f637bfc
+      internalID: 1926309346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Right
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1048
+        width: 163
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -78.5, y: -51}
+        - {x: -73.5, y: -51}
+        - {x: -63.5, y: -46}
+        - {x: -43.5, y: -47}
+        - {x: -38.5, y: -45}
+        - {x: -27.5, y: -48}
+        - {x: -17.5, y: -45}
+        - {x: -7.5, y: -38}
+        - {x: 26.5, y: -38}
+        - {x: 32.5, y: -35}
+        - {x: 42.5, y: -26}
+        - {x: 57.5, y: -25}
+        - {x: 64.5, y: -22}
+        - {x: 70.5, y: -12}
+        - {x: 75.5, y: -10}
+        - {x: 80.5, y: -5}
+        - {x: 77.5, y: 10}
+        - {x: 68.5, y: 22}
+        - {x: 57.5, y: 28}
+        - {x: 54.5, y: 28}
+        - {x: 47.5, y: 33}
+        - {x: 44.5, y: 33}
+        - {x: 38.5, y: 39}
+        - {x: 33.5, y: 39}
+        - {x: 26.5, y: 48}
+        - {x: 19.5, y: 51}
+        - {x: 13.5, y: 51}
+        - {x: 8.5, y: 49}
+        - {x: 6.5, y: 46}
+        - {x: -1.5, y: 46}
+        - {x: -3.5, y: 44}
+        - {x: -15.5, y: 41}
+        - {x: -22.5, y: 41}
+        - {x: -27.5, y: 44}
+        - {x: -32.5, y: 44}
+        - {x: -39.5, y: 39}
+        - {x: -49.5, y: 37}
+        - {x: -56.5, y: 37}
+        - {x: -58.5, y: 39}
+        - {x: -63.5, y: 39}
+        - {x: -66.5, y: 37}
+        - {x: -79.5, y: 38}
+        - {x: -80.5, y: -12}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cbae16627b6354c83bab82b5cdc000
+      internalID: -1984601160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Short
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1047
+        width: 161
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -23.5, y: -47}
+        - {x: -6.5, y: -46}
+        - {x: 3.5, y: -41}
+        - {x: 6.5, y: -35}
+        - {x: 11.5, y: -32}
+        - {x: 26.5, y: -30}
+        - {x: 34.5, y: -33}
+        - {x: 39.5, y: -33}
+        - {x: 46.5, y: -29}
+        - {x: 56.5, y: -9}
+        - {x: 61.5, y: -8}
+        - {x: 69.5, y: -2}
+        - {x: 70.5, y: 10}
+        - {x: 77.5, y: 16}
+        - {x: 79.5, y: 30}
+        - {x: 75.5, y: 39}
+        - {x: 67.5, y: 44}
+        - {x: 62.5, y: 45}
+        - {x: 29.5, y: 47}
+        - {x: 23.5, y: 46}
+        - {x: 19.5, y: 43}
+        - {x: -2.5, y: 45}
+        - {x: -54.5, y: 44}
+        - {x: -69.5, y: 41}
+        - {x: -75.5, y: 38}
+        - {x: -79.5, y: 32}
+        - {x: -78.5, y: 24}
+        - {x: -73.5, y: 13}
+        - {x: -67.5, y: 10}
+        - {x: -60.5, y: 0}
+        - {x: -61.5, y: -11}
+        - {x: -59.5, y: -16}
+        - {x: -44.5, y: -24}
+        - {x: -34.5, y: -44}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785ef51ba475fd14eb04245af1554980
+      internalID: 257231384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Long
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 1057
+        width: 206
+        height: 86
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 16, y: -42}
+        - {x: 35, y: -42}
+        - {x: 39, y: -40}
+        - {x: 40, y: -37}
+        - {x: 53, y: -39}
+        - {x: 68, y: -33}
+        - {x: 74, y: -33}
+        - {x: 82, y: -37}
+        - {x: 100, y: -36}
+        - {x: 103, y: -32}
+        - {x: 103, y: 40}
+        - {x: 94, y: 42}
+        - {x: 71, y: 42}
+        - {x: 66, y: 40}
+        - {x: 58, y: 42}
+        - {x: 43, y: 42}
+        - {x: 28, y: 39}
+        - {x: -66, y: 40}
+        - {x: -81, y: 38}
+        - {x: -84, y: 36}
+        - {x: -95, y: 36}
+        - {x: -102, y: 33}
+        - {x: -102, y: -1}
+        - {x: -94, y: -10}
+        - {x: -94, y: -26}
+        - {x: -90, y: -30}
+        - {x: -87, y: -38}
+        - {x: -83, y: -40}
+        - {x: -73, y: -40}
+        - {x: -55, y: -37}
+        - {x: -52, y: -39}
+        - {x: -43, y: -40}
+        - {x: -34, y: -37}
+        - {x: -23, y: -36}
+        - {x: -21, y: -38}
+        - {x: -1, y: -37}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8942e57d119bf4699c8719d4549139
+      internalID: 1462458304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Pillar
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1033
+        width: 101
+        height: 138
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -33.5, y: -68}
+        - {x: 38.5, y: -67}
+        - {x: 36.5, y: -58}
+        - {x: 36.5, y: -41}
+        - {x: 26.5, y: -35}
+        - {x: 26.5, y: -28}
+        - {x: 27.5, y: -17}
+        - {x: 33.5, y: -10}
+        - {x: 35.5, y: -4}
+        - {x: 32.5, y: 4}
+        - {x: 37.5, y: 9}
+        - {x: 41.5, y: 34}
+        - {x: 49.5, y: 41}
+        - {x: 49.5, y: 57}
+        - {x: 46.5, y: 59}
+        - {x: 44.5, y: 64}
+        - {x: 24.5, y: 68}
+        - {x: 11.5, y: 66}
+        - {x: -16.5, y: 67}
+        - {x: -35.5, y: 64}
+        - {x: -37.5, y: 62}
+        - {x: -40.5, y: 62}
+        - {x: -49.5, y: 54}
+        - {x: -47.5, y: 31}
+        - {x: -36.5, y: 24}
+        - {x: -34.5, y: 14}
+        - {x: -31.5, y: 11}
+        - {x: -29.5, y: -1}
+        - {x: -29.5, y: -6}
+        - {x: -36.5, y: -14}
+        - {x: -32.5, y: -33}
+        - {x: -28.5, y: -40}
+        - {x: -29.5, y: -54}
+        - {x: -32.5, y: -59}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1aefbeb68fd71f4088474bb7a695fed
+      internalID: 1188727526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_RampUp
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 804
+        width: 190
+        height: 110
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -39, y: -54}
+        - {x: -21, y: -53}
+        - {x: -12, y: -46}
+        - {x: 13, y: -47}
+        - {x: 17, y: -50}
+        - {x: 22, y: -51}
+        - {x: 31, y: -51}
+        - {x: 43, y: -48}
+        - {x: 69, y: -51}
+        - {x: 85, y: -46}
+        - {x: 95, y: -45}
+        - {x: 95, y: 54}
+        - {x: 70, y: 51}
+        - {x: 62, y: 47}
+        - {x: 57, y: 47}
+        - {x: 52, y: 43}
+        - {x: 49, y: 43}
+        - {x: 37, y: 37}
+        - {x: 26, y: 38}
+        - {x: 18, y: 29}
+        - {x: 5, y: 23}
+        - {x: -6, y: 21}
+        - {x: -9, y: 18}
+        - {x: -24, y: 13}
+        - {x: -28, y: 10}
+        - {x: -39, y: 8}
+        - {x: -45, y: 11}
+        - {x: -55, y: 11}
+        - {x: -61, y: 7}
+        - {x: -65, y: -1}
+        - {x: -70, y: 1}
+        - {x: -80, y: 0}
+        - {x: -85, y: -6}
+        - {x: -86, y: -10}
+        - {x: -93, y: -15}
+        - {x: -94, y: -39}
+        - {x: -91, y: -41}
+        - {x: -91, y: -49}
+        - {x: -82, y: -52}
+        - {x: -68, y: -52}
+        - {x: -59, y: -48}
+        - {x: -52, y: -48}
+        - {x: -47, y: -52}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3edf767b2e82894aa28769446488771
+      internalID: -535449202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_RampDown
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 804
+        width: 185
+        height: 108
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -9.5, y: -53}
+        - {x: 9.5, y: -50}
+        - {x: 18.5, y: -45}
+        - {x: 28.5, y: -45}
+        - {x: 37.5, y: -48}
+        - {x: 49.5, y: -48}
+        - {x: 57.5, y: -52}
+        - {x: 71.5, y: -52}
+        - {x: 89.5, y: -48}
+        - {x: 92.5, y: -46}
+        - {x: 92.5, y: -7}
+        - {x: 81.5, y: -5}
+        - {x: 79.5, y: -3}
+        - {x: 76.5, y: -3}
+        - {x: 75.5, y: -1}
+        - {x: 64.5, y: -1}
+        - {x: 49.5, y: 4}
+        - {x: 43.5, y: 7}
+        - {x: 41.5, y: 11}
+        - {x: 39.5, y: 11}
+        - {x: 39.5, y: 13}
+        - {x: 36.5, y: 15}
+        - {x: 29.5, y: 15}
+        - {x: 25.5, y: 12}
+        - {x: 15.5, y: 14}
+        - {x: 8.5, y: 24}
+        - {x: 3.5, y: 25}
+        - {x: -5.5, y: 23}
+        - {x: -16.5, y: 25}
+        - {x: -72.5, y: 49}
+        - {x: -90.5, y: 53}
+        - {x: -90.5, y: -49}
+        - {x: -81.5, y: -52}
+        - {x: -73.5, y: -52}
+        - {x: -60.5, y: -48}
+        - {x: -22.5, y: -46}
+        - {x: -21.5, y: -48}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8a6d502137bc248a928d8ce742463f
+      internalID: 543149850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_TallPillar
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 800
+        width: 180
+        height: 175
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -76, y: -86.5}
+        - {x: -54, y: -84.5}
+        - {x: -39, y: -86.5}
+        - {x: 61, y: -86.5}
+        - {x: 71, y: -85.5}
+        - {x: 74, y: -83.5}
+        - {x: 89, y: -82.5}
+        - {x: 86, y: -75.5}
+        - {x: 83, y: -74.5}
+        - {x: 79, y: -58.5}
+        - {x: 72, y: -52.5}
+        - {x: 70, y: -37.5}
+        - {x: 68, y: -35.5}
+        - {x: 62, y: -34.5}
+        - {x: 56, y: 10.5}
+        - {x: 54, y: 13.5}
+        - {x: 39, y: 17.5}
+        - {x: 36, y: 50.5}
+        - {x: 30, y: 54.5}
+        - {x: 28, y: 80.5}
+        - {x: 26, y: 82.5}
+        - {x: 19, y: 85.5}
+        - {x: 2, y: 86.5}
+        - {x: -16, y: 82.5}
+        - {x: -28, y: 74.5}
+        - {x: -30, y: 44.5}
+        - {x: -40, y: 39.5}
+        - {x: -41, y: 14.5}
+        - {x: -42, y: 11.5}
+        - {x: -51, y: 7.5}
+        - {x: -55, y: -25.5}
+        - {x: -62, y: -29.5}
+        - {x: -63, y: -37.5}
+        - {x: -65, y: -38.5}
+        - {x: -72, y: -54.5}
+        - {x: -74, y: -55.5}
+        - {x: -76, y: -64.5}
+        - {x: -82, y: -66.5}
+        - {x: -87, y: -73.5}
+        - {x: -89, y: -84.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d25478c4a456949a7db21afb106033
+      internalID: -1451433516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Ledge
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 798
+        width: 179
+        height: 97
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -9.5, y: -47.5}
+        - {x: 2.5, y: -45.5}
+        - {x: 14.5, y: -40.5}
+        - {x: 21.5, y: -41.5}
+        - {x: 27.5, y: -44.5}
+        - {x: 60.5, y: -41.5}
+        - {x: 72.5, y: -44.5}
+        - {x: 86.5, y: -45.5}
+        - {x: 88.5, y: -43.5}
+        - {x: 88.5, y: 15.5}
+        - {x: 85.5, y: 15.5}
+        - {x: 79.5, y: 19.5}
+        - {x: 79.5, y: 21.5}
+        - {x: 67.5, y: 37.5}
+        - {x: 48.5, y: 46.5}
+        - {x: 35.5, y: 47.5}
+        - {x: 27.5, y: 44.5}
+        - {x: 24.5, y: 41.5}
+        - {x: 17.5, y: 25.5}
+        - {x: 5.5, y: 29.5}
+        - {x: -6.5, y: 19.5}
+        - {x: -18.5, y: 19.5}
+        - {x: -34.5, y: 16.5}
+        - {x: -70.5, y: 13.5}
+        - {x: -79.5, y: 10.5}
+        - {x: -82.5, y: 5.5}
+        - {x: -86.5, y: 3.5}
+        - {x: -88.5, y: -7.5}
+        - {x: -87.5, y: -15.5}
+        - {x: -85.5, y: -15.5}
+        - {x: -78.5, y: -21.5}
+        - {x: -73.5, y: -43.5}
+        - {x: -65.5, y: -45.5}
+        - {x: -48.5, y: -42.5}
+        - {x: -32.5, y: -46.5}
+        - {x: -16.5, y: -45.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a55911ff7482149af22622c8dcf49a
+      internalID: 210483880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Special
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 797
+        width: 198
+        height: 79
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -39, y: -38.5}
+        - {x: -21, y: -32.5}
+        - {x: -11, y: -33.5}
+        - {x: -7, y: -35.5}
+        - {x: 16, y: -33.5}
+        - {x: 18, y: -35.5}
+        - {x: 26, y: -37.5}
+        - {x: 47, y: -37.5}
+        - {x: 59, y: -31.5}
+        - {x: 72, y: -31.5}
+        - {x: 83, y: -34.5}
+        - {x: 90, y: -33.5}
+        - {x: 92, y: -6.5}
+        - {x: 98, y: 1.5}
+        - {x: 98, y: 28.5}
+        - {x: 88, y: 35.5}
+        - {x: 79, y: 37.5}
+        - {x: 52, y: 37.5}
+        - {x: 49, y: 35.5}
+        - {x: 46, y: 37.5}
+        - {x: 37, y: 38.5}
+        - {x: 20, y: 35.5}
+        - {x: -15, y: 37.5}
+        - {x: -24, y: 36.5}
+        - {x: -27, y: 34.5}
+        - {x: -46, y: 37.5}
+        - {x: -66, y: 37.5}
+        - {x: -74, y: 36.5}
+        - {x: -78, y: 33.5}
+        - {x: -87, y: 33.5}
+        - {x: -97, y: 30.5}
+        - {x: -98, y: 1.5}
+        - {x: -97, y: -6.5}
+        - {x: -90, y: -9.5}
+        - {x: -88, y: -13.5}
+        - {x: -88, y: -19.5}
+        - {x: -90, y: -21.5}
+        - {x: -89, y: -34.5}
+        - {x: -81, y: -36.5}
+        - {x: -67, y: -32.5}
+        - {x: -56, y: -32.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47228fca3efd48149979de5955101713
+      internalID: 1953401871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ground_Bank
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 798
+        width: 178
+        height: 103
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -32, y: -50.5}
+        - {x: -23, y: -48.5}
+        - {x: -15, y: -44.5}
+        - {x: 7, y: -44.5}
+        - {x: 19, y: -48.5}
+        - {x: 26, y: -48.5}
+        - {x: 34, y: -45.5}
+        - {x: 53, y: -46.5}
+        - {x: 64, y: -43.5}
+        - {x: 75, y: -29.5}
+        - {x: 79, y: -20.5}
+        - {x: 87, y: -11.5}
+        - {x: 86, y: 9.5}
+        - {x: 88, y: 22.5}
+        - {x: 86, y: 28.5}
+        - {x: 80, y: 32.5}
+        - {x: 63, y: 35.5}
+        - {x: 55, y: 39.5}
+        - {x: 41, y: 40.5}
+        - {x: 15, y: 49.5}
+        - {x: 4, y: 50.5}
+        - {x: -44, y: 27.5}
+        - {x: -62, y: 22.5}
+        - {x: -64, y: 20.5}
+        - {x: -88, y: 17.5}
+        - {x: -88, y: -45.5}
+        - {x: -81, y: -45.5}
+        - {x: -78, y: -47.5}
+        - {x: -65, y: -49.5}
+        - {x: -47, y: -44.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2324769a1f6ed584aa496296dd568142
+      internalID: -1102883252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cactus_Tall
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 544
+        width: 132
+        height: 191
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -12, y: -94.5}
+        - {x: 9, y: -94.5}
+        - {x: 16, y: -93.5}
+        - {x: 17, y: -91.5}
+        - {x: 51, y: -90.5}
+        - {x: 57, y: -88.5}
+        - {x: 65, y: -88.5}
+        - {x: 64, y: -85.5}
+        - {x: 57, y: -82.5}
+        - {x: 54, y: -74.5}
+        - {x: 41, y: -64.5}
+        - {x: 27, y: -68.5}
+        - {x: 21, y: -74.5}
+        - {x: 21, y: -76.5}
+        - {x: 19, y: -76.5}
+        - {x: 19, y: -73.5}
+        - {x: 17, y: -72.5}
+        - {x: 18, y: -68.5}
+        - {x: 20, y: -68.5}
+        - {x: 18, y: -63.5}
+        - {x: 21, y: -60.5}
+        - {x: 21, y: -57.5}
+        - {x: 19, y: -59.5}
+        - {x: 19, y: -46.5}
+        - {x: 29, y: -43.5}
+        - {x: 33, y: -44.5}
+        - {x: 38, y: -39.5}
+        - {x: 43, y: -39.5}
+        - {x: 43, y: -35.5}
+        - {x: 47, y: -30.5}
+        - {x: 50, y: -29.5}
+        - {x: 52, y: -19.5}
+        - {x: 54, y: -19.5}
+        - {x: 53, y: -13.5}
+        - {x: 55, y: -9.5}
+        - {x: 55, y: -1.5}
+        - {x: 58, y: 2.5}
+        - {x: 56, y: 3.5}
+        - {x: 56, y: 8.5}
+        - {x: 58, y: 11.5}
+        - {x: 56, y: 20.5}
+        - {x: 58, y: 22.5}
+        - {x: 55, y: 22.5}
+        - {x: 55, y: 28.5}
+        - {x: 51, y: 29.5}
+        - {x: 50, y: 34.5}
+        - {x: 38, y: 34.5}
+        - {x: 38, y: 32.5}
+        - {x: 30, y: 27.5}
+        - {x: 31, y: 24.5}
+        - {x: 29, y: 17.5}
+        - {x: 28, y: -11.5}
+        - {x: 25, y: -15.5}
+        - {x: 25, y: -20.5}
+        - {x: 19, y: -22.5}
+        - {x: 19, y: -14.5}
+        - {x: 21, y: -14.5}
+        - {x: 21, y: -9.5}
+        - {x: 18, y: -9.5}
+        - {x: 18, y: 2.5}
+        - {x: 20, y: 3.5}
+        - {x: 19, y: 6.5}
+        - {x: 17, y: 6.5}
+        - {x: 17, y: 15.5}
+        - {x: 19, y: 17.5}
+        - {x: 19, y: 20.5}
+        - {x: 17, y: 20.5}
+        - {x: 17, y: 30.5}
+        - {x: 19, y: 30.5}
+        - {x: 17, y: 44.5}
+        - {x: 18, y: 46.5}
+        - {x: 20, y: 46.5}
+        - {x: 20, y: 48.5}
+        - {x: 19, y: 53.5}
+        - {x: 17, y: 54.5}
+        - {x: 17, y: 65.5}
+        - {x: 19, y: 66.5}
+        - {x: 20, y: 70.5}
+        - {x: 24, y: 71.5}
+        - {x: 20, y: 75.5}
+        - {x: 23, y: 81.5}
+        - {x: 19, y: 82.5}
+        - {x: 18, y: 88.5}
+        - {x: 14, y: 87.5}
+        - {x: 12, y: 92.5}
+        - {x: 7, y: 90.5}
+        - {x: 5, y: 94.5}
+        - {x: 2, y: 94.5}
+        - {x: -1, y: 90.5}
+        - {x: -3, y: 92.5}
+        - {x: -9, y: 92.5}
+        - {x: -11, y: 90.5}
+        - {x: -9, y: 84.5}
+        - {x: -15, y: 83.5}
+        - {x: -15, y: 81.5}
+        - {x: -12, y: 80.5}
+        - {x: -12, y: 75.5}
+        - {x: -10, y: 72.5}
+        - {x: -13, y: 69.5}
+        - {x: -15, y: 63.5}
+        - {x: -18, y: 63.5}
+        - {x: -17, y: 54.5}
+        - {x: -18, y: 48.5}
+        - {x: -20, y: 46.5}
+        - {x: -21, y: 14.5}
+        - {x: -23, y: 15.5}
+        - {x: -23, y: 13.5}
+        - {x: -21, y: 13.5}
+        - {x: -20, y: 4.5}
+        - {x: -20, y: -0.5}
+        - {x: -22, y: -0.5}
+        - {x: -22, y: -9.5}
+        - {x: -25, y: -9.5}
+        - {x: -29, y: -3.5}
+        - {x: -28, y: -1.5}
+        - {x: -31, y: 4.5}
+        - {x: -31, y: 6.5}
+        - {x: -29, y: 5.5}
+        - {x: -29, y: 7.5}
+        - {x: -31, y: 7.5}
+        - {x: -32, y: 9.5}
+        - {x: -30, y: 19.5}
+        - {x: -32, y: 19.5}
+        - {x: -32, y: 27.5}
+        - {x: -34, y: 27.5}
+        - {x: -32, y: 33.5}
+        - {x: -38, y: 34.5}
+        - {x: -38, y: 39.5}
+        - {x: -42, y: 38.5}
+        - {x: -42, y: 40.5}
+        - {x: -44, y: 41.5}
+        - {x: -46, y: 40.5}
+        - {x: -46, y: 38.5}
+        - {x: -49, y: 38.5}
+        - {x: -50, y: 40.5}
+        - {x: -53, y: 40.5}
+        - {x: -54, y: 36.5}
+        - {x: -60, y: 35.5}
+        - {x: -60, y: 30.5}
+        - {x: -65, y: 28.5}
+        - {x: -65, y: 26.5}
+        - {x: -61, y: 25.5}
+        - {x: -63, y: 19.5}
+        - {x: -59, y: 19.5}
+        - {x: -61, y: 4.5}
+        - {x: -58, y: -4.5}
+        - {x: -59, y: -14.5}
+        - {x: -55, y: -14.5}
+        - {x: -54, y: -19.5}
+        - {x: -46, y: -29.5}
+        - {x: -36, y: -32.5}
+        - {x: -35, y: -35.5}
+        - {x: -21, y: -34.5}
+        - {x: -21, y: -37.5}
+        - {x: -19, y: -39.5}
+        - {x: -21, y: -40.5}
+        - {x: -21, y: -42.5}
+        - {x: -19, y: -42.5}
+        - {x: -19, y: -62.5}
+        - {x: -23, y: -63.5}
+        - {x: -19, y: -71.5}
+        - {x: -25, y: -68.5}
+        - {x: -34, y: -69.5}
+        - {x: -44, y: -75.5}
+        - {x: -48, y: -83.5}
+        - {x: -54, y: -83.5}
+        - {x: -57, y: -87.5}
+        - {x: -59, y: -87.5}
+        - {x: -59, y: -89.5}
+        - {x: -48, y: -89.5}
+        - {x: -40, y: -92.5}
+        - {x: -26, y: -91.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038e2410737a74542b367b5363bab162
+      internalID: 861010211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cactus_Round
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 546
+        width: 129
+        height: 137
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -19.5, y: -67.5}
+        - {x: 22.5, y: -65.5}
+        - {x: 40.5, y: -62.5}
+        - {x: 43.5, y: -60.5}
+        - {x: 55.5, y: -60.5}
+        - {x: 60.5, y: -58.5}
+        - {x: 58.5, y: -56.5}
+        - {x: 58.5, y: -51.5}
+        - {x: 55.5, y: -44.5}
+        - {x: 52.5, y: -43.5}
+        - {x: 49.5, y: -39.5}
+        - {x: 42.5, y: -36.5}
+        - {x: 34.5, y: -36.5}
+        - {x: 32.5, y: -38.5}
+        - {x: 29.5, y: -38.5}
+        - {x: 20.5, y: -46.5}
+        - {x: 20.5, y: -48.5}
+        - {x: 12.5, y: -46.5}
+        - {x: 18.5, y: -44.5}
+        - {x: 20.5, y: -40.5}
+        - {x: 22.5, y: -40.5}
+        - {x: 22.5, y: -38.5}
+        - {x: 26.5, y: -35.5}
+        - {x: 28.5, y: -27.5}
+        - {x: 31.5, y: -23.5}
+        - {x: 31.5, y: -19.5}
+        - {x: 32.5, y: -17.5}
+        - {x: 34.5, y: -17.5}
+        - {x: 34.5, y: -15.5}
+        - {x: 32.5, y: -15.5}
+        - {x: 32.5, y: -12.5}
+        - {x: 41.5, y: -11.5}
+        - {x: 42.5, y: -13.5}
+        - {x: 43.5, y: -9.5}
+        - {x: 47.5, y: -8.5}
+        - {x: 56.5, y: -0.5}
+        - {x: 56.5, y: 5.5}
+        - {x: 59.5, y: 5.5}
+        - {x: 59.5, y: 9.5}
+        - {x: 62.5, y: 8.5}
+        - {x: 63.5, y: 12.5}
+        - {x: 63.5, y: 15.5}
+        - {x: 61.5, y: 16.5}
+        - {x: 61.5, y: 22.5}
+        - {x: 59.5, y: 22.5}
+        - {x: 57.5, y: 26.5}
+        - {x: 52.5, y: 27.5}
+        - {x: 51.5, y: 29.5}
+        - {x: 48.5, y: 27.5}
+        - {x: 47.5, y: 29.5}
+        - {x: 44.5, y: 29.5}
+        - {x: 44.5, y: 27.5}
+        - {x: 41.5, y: 26.5}
+        - {x: 40.5, y: 21.5}
+        - {x: 34.5, y: 21.5}
+        - {x: 33.5, y: 17.5}
+        - {x: 28.5, y: 14.5}
+        - {x: 23.5, y: 4.5}
+        - {x: 21.5, y: 4.5}
+        - {x: 22.5, y: 6.5}
+        - {x: 20.5, y: 7.5}
+        - {x: 16.5, y: 6.5}
+        - {x: 14.5, y: 9.5}
+        - {x: 10.5, y: 7.5}
+        - {x: 8.5, y: 9.5}
+        - {x: 9.5, y: 22.5}
+        - {x: 7.5, y: 31.5}
+        - {x: 2.5, y: 38.5}
+        - {x: 2.5, y: 44.5}
+        - {x: -0.5, y: 43.5}
+        - {x: -3.5, y: 45.5}
+        - {x: -3.5, y: 49.5}
+        - {x: 3.5, y: 56.5}
+        - {x: 3.5, y: 59.5}
+        - {x: -5.5, y: 59.5}
+        - {x: -6.5, y: 67.5}
+        - {x: -10.5, y: 67.5}
+        - {x: -13.5, y: 64.5}
+        - {x: -22.5, y: 67.5}
+        - {x: -25.5, y: 62.5}
+        - {x: -32.5, y: 63.5}
+        - {x: -34.5, y: 61.5}
+        - {x: -34.5, y: 58.5}
+        - {x: -39.5, y: 56.5}
+        - {x: -38.5, y: 53.5}
+        - {x: -43.5, y: 51.5}
+        - {x: -43.5, y: 49.5}
+        - {x: -39.5, y: 45.5}
+        - {x: -28.5, y: 42.5}
+        - {x: -32.5, y: 39.5}
+        - {x: -30.5, y: 38.5}
+        - {x: -30.5, y: 36.5}
+        - {x: -32.5, y: 36.5}
+        - {x: -30.5, y: 23.5}
+        - {x: -32.5, y: 22.5}
+        - {x: -29.5, y: 22.5}
+        - {x: -29.5, y: 18.5}
+        - {x: -25.5, y: 11.5}
+        - {x: -23.5, y: 11.5}
+        - {x: -18.5, y: 5.5}
+        - {x: -16.5, y: 5.5}
+        - {x: -15.5, y: 2.5}
+        - {x: -10.5, y: 2.5}
+        - {x: -8.5, y: 0.5}
+        - {x: -9.5, y: -2.5}
+        - {x: -11.5, y: -2.5}
+        - {x: -11.5, y: -4.5}
+        - {x: -13.5, y: -5.5}
+        - {x: -13.5, y: -8.5}
+        - {x: -16.5, y: -9.5}
+        - {x: -18.5, y: -6.5}
+        - {x: -20.5, y: -8.5}
+        - {x: -22.5, y: -8.5}
+        - {x: -23.5, y: -6.5}
+        - {x: -26.5, y: -8.5}
+        - {x: -26.5, y: -3.5}
+        - {x: -28.5, y: -0.5}
+        - {x: -27.5, y: 4.5}
+        - {x: -30.5, y: 4.5}
+        - {x: -32.5, y: 6.5}
+        - {x: -33.5, y: 12.5}
+        - {x: -35.5, y: 12.5}
+        - {x: -35.5, y: 14.5}
+        - {x: -39.5, y: 13.5}
+        - {x: -42.5, y: 14.5}
+        - {x: -42.5, y: 16.5}
+        - {x: -47.5, y: 15.5}
+        - {x: -49.5, y: 17.5}
+        - {x: -52.5, y: 17.5}
+        - {x: -52.5, y: 14.5}
+        - {x: -58.5, y: 13.5}
+        - {x: -59.5, y: 8.5}
+        - {x: -63.5, y: 4.5}
+        - {x: -62.5, y: -1.5}
+        - {x: -59.5, y: -4.5}
+        - {x: -59.5, y: -9.5}
+        - {x: -53.5, y: -12.5}
+        - {x: -50.5, y: -16.5}
+        - {x: -35.5, y: -18.5}
+        - {x: -35.5, y: -23.5}
+        - {x: -37.5, y: -25.5}
+        - {x: -35.5, y: -25.5}
+        - {x: -36.5, y: -29.5}
+        - {x: -34.5, y: -30.5}
+        - {x: -32.5, y: -37.5}
+        - {x: -30.5, y: -37.5}
+        - {x: -29.5, y: -40.5}
+        - {x: -24.5, y: -42.5}
+        - {x: -22.5, y: -45.5}
+        - {x: -18.5, y: -46.5}
+        - {x: -19.5, y: -47.5}
+        - {x: -25.5, y: -44.5}
+        - {x: -34.5, y: -45.5}
+        - {x: -38.5, y: -47.5}
+        - {x: -45.5, y: -56.5}
+        - {x: -52.5, y: -57.5}
+        - {x: -57.5, y: -64.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74414a2105d874646be670c678f2ec27
+      internalID: -1072441182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Palm_Dry
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 545
+        width: 178
+        height: 174
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -41, y: -86}
+        - {x: -7, y: -86}
+        - {x: 6, y: -83}
+        - {x: 23, y: -83}
+        - {x: 34, y: -81}
+        - {x: 34, y: -79}
+        - {x: 28, y: -76}
+        - {x: 27, y: -72}
+        - {x: 24, y: -69}
+        - {x: 18, y: -67}
+        - {x: 13, y: -63}
+        - {x: 9, y: -63}
+        - {x: -3, y: -69}
+        - {x: -5, y: -65}
+        - {x: -4, y: -56}
+        - {x: -7, y: -55}
+        - {x: -8, y: -57}
+        - {x: -10, y: -57}
+        - {x: -12, y: -52}
+        - {x: -12, y: -31}
+        - {x: -8, y: -28}
+        - {x: -8, y: -22}
+        - {x: -3, y: -18}
+        - {x: -3, y: -14}
+        - {x: 4, y: -7}
+        - {x: 4, y: -3}
+        - {x: 8, y: 4}
+        - {x: 13, y: 5}
+        - {x: 13, y: 1}
+        - {x: 15, y: 1}
+        - {x: 15, y: -8}
+        - {x: 17, y: -10}
+        - {x: 16, y: -21}
+        - {x: 20, y: -18}
+        - {x: 20, y: -16}
+        - {x: 28, y: -6}
+        - {x: 30, y: 3}
+        - {x: 33, y: 1}
+        - {x: 37, y: -9}
+        - {x: 40, y: -6}
+        - {x: 39, y: -15}
+        - {x: 43, y: -20}
+        - {x: 46, y: -42}
+        - {x: 53, y: -34}
+        - {x: 61, y: -13}
+        - {x: 59, y: 10}
+        - {x: 51, y: 23}
+        - {x: 56, y: 23}
+        - {x: 59, y: 20}
+        - {x: 62, y: 21}
+        - {x: 70, y: 11}
+        - {x: 71, y: 21}
+        - {x: 72, y: 18}
+        - {x: 81, y: 9}
+        - {x: 87, y: -5}
+        - {x: 88, y: 17}
+        - {x: 87, y: 21}
+        - {x: 85, y: 22}
+        - {x: 86, y: 27}
+        - {x: 83, y: 29}
+        - {x: 83, y: 34}
+        - {x: 78, y: 38}
+        - {x: 77, y: 44}
+        - {x: 64, y: 50}
+        - {x: 63, y: 53}
+        - {x: 57, y: 55}
+        - {x: 44, y: 56}
+        - {x: 34, y: 53}
+        - {x: 34, y: 55}
+        - {x: 37, y: 56}
+        - {x: 40, y: 61}
+        - {x: 50, y: 65}
+        - {x: 54, y: 62}
+        - {x: 59, y: 63}
+        - {x: 63, y: 61}
+        - {x: 74, y: 51}
+        - {x: 74, y: 55}
+        - {x: 70, y: 64}
+        - {x: 63, y: 71}
+        - {x: 52, y: 76}
+        - {x: 50, y: 79}
+        - {x: 37, y: 80}
+        - {x: 38, y: 84}
+        - {x: 29, y: 83}
+        - {x: 25, y: 80}
+        - {x: 25, y: 78}
+        - {x: 21, y: 79}
+        - {x: 15, y: 74}
+        - {x: 10, y: 65}
+        - {x: 9, y: 59}
+        - {x: 7, y: 59}
+        - {x: 7, y: 61}
+        - {x: 3, y: 65}
+        - {x: 1, y: 72}
+        - {x: -8, y: 81}
+        - {x: -21, y: 86}
+        - {x: -30, y: 86}
+        - {x: -33, y: 82}
+        - {x: -39, y: 82}
+        - {x: -47, y: 78}
+        - {x: -55, y: 69}
+        - {x: -42, y: 74}
+        - {x: -21, y: 71}
+        - {x: -20, y: 68}
+        - {x: -18, y: 68}
+        - {x: -19, y: 66}
+        - {x: -11, y: 56}
+        - {x: -14, y: 56}
+        - {x: -16, y: 59}
+        - {x: -23, y: 62}
+        - {x: -31, y: 62}
+        - {x: -34, y: 61}
+        - {x: -34, y: 59}
+        - {x: -41, y: 61}
+        - {x: -56, y: 59}
+        - {x: -61, y: 57}
+        - {x: -68, y: 50}
+        - {x: -69, y: 46}
+        - {x: -79, y: 38}
+        - {x: -80, y: 31}
+        - {x: -85, y: 21}
+        - {x: -88, y: 2}
+        - {x: -82, y: 13}
+        - {x: -72, y: 21}
+        - {x: -69, y: 27}
+        - {x: -67, y: 25}
+        - {x: -64, y: 29}
+        - {x: -60, y: 29}
+        - {x: -56, y: 34}
+        - {x: -52, y: 34}
+        - {x: -50, y: 36}
+        - {x: -53, y: 15}
+        - {x: -40, y: 29}
+        - {x: -40, y: 27}
+        - {x: -44, y: 23}
+        - {x: -44, y: 20}
+        - {x: -47, y: 16}
+        - {x: -46, y: 13}
+        - {x: -48, y: 11}
+        - {x: -47, y: -8}
+        - {x: -42, y: 2}
+        - {x: -38, y: 5}
+        - {x: -37, y: 10}
+        - {x: -35, y: 8}
+        - {x: -30, y: 13}
+        - {x: -29, y: 18}
+        - {x: -27, y: 15}
+        - {x: -25, y: 16}
+        - {x: -25, y: 18}
+        - {x: -21, y: 18}
+        - {x: -11, y: 26}
+        - {x: -6, y: 26}
+        - {x: -9, y: 22}
+        - {x: -8, y: 11}
+        - {x: -10, y: 10}
+        - {x: -10, y: 4}
+        - {x: -13, y: 6}
+        - {x: -13, y: 1}
+        - {x: -17, y: -3}
+        - {x: -17, y: -5}
+        - {x: -22, y: -5}
+        - {x: -22, y: -10}
+        - {x: -26, y: -14}
+        - {x: -30, y: -14}
+        - {x: -33, y: -21}
+        - {x: -36, y: -21}
+        - {x: -37, y: -29}
+        - {x: -39, y: -31}
+        - {x: -43, y: -30}
+        - {x: -42, y: -36}
+        - {x: -43, y: -41}
+        - {x: -47, y: -42}
+        - {x: -46, y: -50}
+        - {x: -48, y: -56}
+        - {x: -52, y: -55}
+        - {x: -51, y: -67}
+        - {x: -57, y: -63}
+        - {x: -65, y: -61}
+        - {x: -77, y: -68}
+        - {x: -82, y: -79}
+        - {x: -80, y: -81}
+        - {x: -60, y: -82}
+        - {x: -53, y: -85}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cea887e84a3e5847ae002faf607a308
+      internalID: 1769249018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shrub_Dry
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 549
+        width: 162
+        height: 113
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -16, y: -55.5}
+        - {x: -9, y: -55.5}
+        - {x: 2, y: -52.5}
+        - {x: 33, y: -51.5}
+        - {x: 38, y: -49.5}
+        - {x: 48, y: -49.5}
+        - {x: 49, y: -47.5}
+        - {x: 62, y: -46.5}
+        - {x: 54, y: -39.5}
+        - {x: 47, y: -40.5}
+        - {x: 43, y: -30.5}
+        - {x: 33, y: -23.5}
+        - {x: 29, y: -22.5}
+        - {x: 22, y: -24.5}
+        - {x: 14, y: -32.5}
+        - {x: 9, y: -32.5}
+        - {x: 10, y: -27.5}
+        - {x: 7, y: -29.5}
+        - {x: 7, y: -26.5}
+        - {x: 11, y: -20.5}
+        - {x: 15, y: -20.5}
+        - {x: 18, y: -16.5}
+        - {x: 31, y: -16.5}
+        - {x: 34, y: -18.5}
+        - {x: 40, y: -18.5}
+        - {x: 41, y: -16.5}
+        - {x: 36, y: -16.5}
+        - {x: 32, y: -13.5}
+        - {x: 43, y: -8.5}
+        - {x: 57, y: -10.5}
+        - {x: 61, y: -16.5}
+        - {x: 66, y: -17.5}
+        - {x: 62, y: -14.5}
+        - {x: 61, y: -8.5}
+        - {x: 75, y: -4.5}
+        - {x: 80, y: 0.5}
+        - {x: 73, y: -2.5}
+        - {x: 68, y: -1.5}
+        - {x: 67, y: -3.5}
+        - {x: 62, y: -5.5}
+        - {x: 56, y: -5.5}
+        - {x: 54, y: -4.5}
+        - {x: 54, y: -2.5}
+        - {x: 56, y: -1.5}
+        - {x: 60, y: 6.5}
+        - {x: 58, y: 7.5}
+        - {x: 55, y: 1.5}
+        - {x: 53, y: 1.5}
+        - {x: 49, y: -2.5}
+        - {x: 38, y: -3.5}
+        - {x: 38, y: -0.5}
+        - {x: 44, y: 9.5}
+        - {x: 50, y: 9.5}
+        - {x: 52, y: 13.5}
+        - {x: 59, y: 12.5}
+        - {x: 67, y: 15.5}
+        - {x: 56, y: 15.5}
+        - {x: 56, y: 18.5}
+        - {x: 59, y: 22.5}
+        - {x: 69, y: 23.5}
+        - {x: 77, y: 28.5}
+        - {x: 74, y: 29.5}
+        - {x: 72, y: 27.5}
+        - {x: 65, y: 27.5}
+        - {x: 65, y: 30.5}
+        - {x: 70, y: 37.5}
+        - {x: 70, y: 41.5}
+        - {x: 66, y: 37.5}
+        - {x: 62, y: 28.5}
+        - {x: 58, y: 25.5}
+        - {x: 58, y: 34.5}
+        - {x: 55, y: 33.5}
+        - {x: 54, y: 22.5}
+        - {x: 48, y: 15.5}
+        - {x: 46, y: 15.5}
+        - {x: 45, y: 17.5}
+        - {x: 41, y: 12.5}
+        - {x: 35, y: 9.5}
+        - {x: 33, y: 12.5}
+        - {x: 35, y: 20.5}
+        - {x: 29, y: 16.5}
+        - {x: 22, y: 16.5}
+        - {x: 28, y: 28.5}
+        - {x: 31, y: 28.5}
+        - {x: 38, y: 34.5}
+        - {x: 37, y: 36.5}
+        - {x: 31, y: 31.5}
+        - {x: 25, y: 30.5}
+        - {x: 25, y: 38.5}
+        - {x: 27, y: 41.5}
+        - {x: 26, y: 45.5}
+        - {x: 23, y: 38.5}
+        - {x: 19, y: 37.5}
+        - {x: 21, y: 27.5}
+        - {x: 15, y: 16.5}
+        - {x: 9, y: 15.5}
+        - {x: 5, y: 12.5}
+        - {x: 5, y: 18.5}
+        - {x: 2, y: 17.5}
+        - {x: 0, y: 24.5}
+        - {x: 0, y: 22.5}
+        - {x: -2, y: 21.5}
+        - {x: 0, y: 15.5}
+        - {x: 0, y: 6.5}
+        - {x: -3, y: 3.5}
+        - {x: -8, y: 1.5}
+        - {x: -9, y: 7.5}
+        - {x: -14, y: 7.5}
+        - {x: -13, y: 14.5}
+        - {x: -15, y: 14.5}
+        - {x: -16, y: 8.5}
+        - {x: -22, y: 11.5}
+        - {x: -22, y: 8.5}
+        - {x: -19, y: 7.5}
+        - {x: -17, y: 3.5}
+        - {x: -12, y: -0.5}
+        - {x: -12, y: -5.5}
+        - {x: -15, y: -8.5}
+        - {x: -15, y: -17.5}
+        - {x: -28, y: -8.5}
+        - {x: -29, y: 2.5}
+        - {x: -26, y: 6.5}
+        - {x: -24, y: 16.5}
+        - {x: -20, y: 19.5}
+        - {x: -16, y: 19.5}
+        - {x: -10, y: 22.5}
+        - {x: -9, y: 26.5}
+        - {x: -7, y: 27.5}
+        - {x: -10, y: 28.5}
+        - {x: -16, y: 22.5}
+        - {x: -22, y: 22.5}
+        - {x: -19, y: 30.5}
+        - {x: -6, y: 38.5}
+        - {x: 2, y: 38.5}
+        - {x: 3, y: 41.5}
+        - {x: 8, y: 44.5}
+        - {x: 7, y: 46.5}
+        - {x: 2, y: 42.5}
+        - {x: -3, y: 41.5}
+        - {x: -1, y: 54.5}
+        - {x: -3, y: 53.5}
+        - {x: -4, y: 46.5}
+        - {x: -8, y: 40.5}
+        - {x: -14, y: 39.5}
+        - {x: -13, y: 49.5}
+        - {x: -15, y: 49.5}
+        - {x: -15, y: 47.5}
+        - {x: -17, y: 46.5}
+        - {x: -18, y: 36.5}
+        - {x: -23, y: 33.5}
+        - {x: -23, y: 38.5}
+        - {x: -25, y: 37.5}
+        - {x: -27, y: 21.5}
+        - {x: -30, y: 18.5}
+        - {x: -36, y: 23.5}
+        - {x: -37, y: 26.5}
+        - {x: -36, y: 33.5}
+        - {x: -31, y: 38.5}
+        - {x: -30, y: 43.5}
+        - {x: -27, y: 47.5}
+        - {x: -27, y: 51.5}
+        - {x: -29, y: 50.5}
+        - {x: -30, y: 55.5}
+        - {x: -31, y: 45.5}
+        - {x: -34, y: 40.5}
+        - {x: -38, y: 37.5}
+        - {x: -41, y: 44.5}
+        - {x: -43, y: 42.5}
+        - {x: -43, y: 38.5}
+        - {x: -40, y: 35.5}
+        - {x: -42, y: 27.5}
+        - {x: -41, y: 25.5}
+        - {x: -47, y: 25.5}
+        - {x: -51, y: 30.5}
+        - {x: -55, y: 32.5}
+        - {x: -50, y: 23.5}
+        - {x: -42, y: 21.5}
+        - {x: -40, y: 16.5}
+        - {x: -38, y: 16.5}
+        - {x: -37, y: 14.5}
+        - {x: -39, y: -0.5}
+        - {x: -45, y: 0.5}
+        - {x: -45, y: 5.5}
+        - {x: -48, y: 4.5}
+        - {x: -50, y: 5.5}
+        - {x: -50, y: 7.5}
+        - {x: -52, y: 7.5}
+        - {x: -51, y: 16.5}
+        - {x: -54, y: 22.5}
+        - {x: -55, y: 9.5}
+        - {x: -61, y: 10.5}
+        - {x: -66, y: 17.5}
+        - {x: -65, y: 22.5}
+        - {x: -69, y: 27.5}
+        - {x: -68, y: 20.5}
+        - {x: -70, y: 20.5}
+        - {x: -70, y: 18.5}
+        - {x: -67, y: 12.5}
+        - {x: -76, y: 10.5}
+        - {x: -80, y: 6.5}
+        - {x: -66, y: 8.5}
+        - {x: -59, y: 3.5}
+        - {x: -55, y: 3.5}
+        - {x: -51, y: -0.5}
+        - {x: -51, y: -3.5}
+        - {x: -53, y: -3.5}
+        - {x: -53, y: -5.5}
+        - {x: -47, y: -8.5}
+        - {x: -41, y: -8.5}
+        - {x: -37, y: -15.5}
+        - {x: -42, y: -15.5}
+        - {x: -47, y: -18.5}
+        - {x: -51, y: -16.5}
+        - {x: -54, y: -11.5}
+        - {x: -58, y: -12.5}
+        - {x: -59, y: -9.5}
+        - {x: -64, y: -6.5}
+        - {x: -62, y: -11.5}
+        - {x: -59, y: -13.5}
+        - {x: -60, y: -16.5}
+        - {x: -55, y: -16.5}
+        - {x: -52, y: -21.5}
+        - {x: -57, y: -26.5}
+        - {x: -65, y: -26.5}
+        - {x: -68, y: -25.5}
+        - {x: -76, y: -17.5}
+        - {x: -74, y: -22.5}
+        - {x: -72, y: -22.5}
+        - {x: -72, y: -24.5}
+        - {x: -70, y: -25.5}
+        - {x: -71, y: -28.5}
+        - {x: -75, y: -29.5}
+        - {x: -61, y: -29.5}
+        - {x: -59, y: -30.5}
+        - {x: -61, y: -33.5}
+        - {x: -59, y: -33.5}
+        - {x: -49, y: -26.5}
+        - {x: -42, y: -26.5}
+        - {x: -39, y: -24.5}
+        - {x: -34, y: -24.5}
+        - {x: -33, y: -26.5}
+        - {x: -27, y: -27.5}
+        - {x: -22, y: -34.5}
+        - {x: -26, y: -32.5}
+        - {x: -32, y: -32.5}
+        - {x: -37, y: -35.5}
+        - {x: -43, y: -43.5}
+        - {x: -53, y: -42.5}
+        - {x: -56, y: -46.5}
+        - {x: -61, y: -48.5}
+        - {x: -61, y: -50.5}
+        - {x: -34, y: -51.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: def9fdd63fe2b5b43aa8b32dd33f88a9
+      internalID: -610351904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tumbleweed
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 547
+        width: 148
+        height: 123
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -10, y: -60.5}
+        - {x: -2, y: -57.5}
+        - {x: 9, y: -58.5}
+        - {x: 14, y: -56.5}
+        - {x: 36, y: -55.5}
+        - {x: 46, y: -50.5}
+        - {x: 46, y: -48.5}
+        - {x: 52, y: -42.5}
+        - {x: 52, y: -39.5}
+        - {x: 54, y: -39.5}
+        - {x: 62, y: -30.5}
+        - {x: 63, y: -21.5}
+        - {x: 61, y: -20.5}
+        - {x: 57, y: -33.5}
+        - {x: 55, y: -33.5}
+        - {x: 49, y: -39.5}
+        - {x: 43, y: -40.5}
+        - {x: 43, y: -38.5}
+        - {x: 53, y: -27.5}
+        - {x: 60, y: -15.5}
+        - {x: 63, y: -14.5}
+        - {x: 71, y: -4.5}
+        - {x: 73, y: -4.5}
+        - {x: 73, y: -2.5}
+        - {x: 67, y: -4.5}
+        - {x: 59, y: -12.5}
+        - {x: 60, y: -8.5}
+        - {x: 62, y: -8.5}
+        - {x: 64, y: -4.5}
+        - {x: 64, y: 1.5}
+        - {x: 61, y: 8.5}
+        - {x: 53, y: 13.5}
+        - {x: 51, y: 19.5}
+        - {x: 51, y: 28.5}
+        - {x: 55, y: 35.5}
+        - {x: 51, y: 33.5}
+        - {x: 48, y: 28.5}
+        - {x: 48, y: 23.5}
+        - {x: 46, y: 23.5}
+        - {x: 44, y: 26.5}
+        - {x: 36, y: 30.5}
+        - {x: 34, y: 39.5}
+        - {x: 31, y: 36.5}
+        - {x: 28, y: 40.5}
+        - {x: 18, y: 45.5}
+        - {x: 11, y: 46.5}
+        - {x: 10, y: 48.5}
+        - {x: 18, y: 50.5}
+        - {x: 18, y: 52.5}
+        - {x: 10, y: 50.5}
+        - {x: 9, y: 60.5}
+        - {x: 7, y: 60.5}
+        - {x: 8, y: 51.5}
+        - {x: 2, y: 46.5}
+        - {x: -9, y: 45.5}
+        - {x: -11, y: 43.5}
+        - {x: -17, y: 42.5}
+        - {x: -22, y: 36.5}
+        - {x: -30, y: 35.5}
+        - {x: -21, y: 49.5}
+        - {x: -16, y: 52.5}
+        - {x: -10, y: 53.5}
+        - {x: -10, y: 55.5}
+        - {x: -13, y: 55.5}
+        - {x: -20, y: 52.5}
+        - {x: -20, y: 57.5}
+        - {x: -22, y: 58.5}
+        - {x: -22, y: 51.5}
+        - {x: -24, y: 47.5}
+        - {x: -32, y: 39.5}
+        - {x: -35, y: 40.5}
+        - {x: -35, y: 34.5}
+        - {x: -45, y: 26.5}
+        - {x: -45, y: 23.5}
+        - {x: -47, y: 24.5}
+        - {x: -47, y: 31.5}
+        - {x: -51, y: 34.5}
+        - {x: -50, y: 19.5}
+        - {x: -56, y: 16.5}
+        - {x: -58, y: 13.5}
+        - {x: -60, y: 14.5}
+        - {x: -63, y: 7.5}
+        - {x: -66, y: 7.5}
+        - {x: -65, y: -3.5}
+        - {x: -62, y: -11.5}
+        - {x: -56, y: -21.5}
+        - {x: -54, y: -21.5}
+        - {x: -51, y: -29.5}
+        - {x: -63, y: -28.5}
+        - {x: -73, y: -21.5}
+        - {x: -73, y: -23.5}
+        - {x: -66, y: -29.5}
+        - {x: -60, y: -32.5}
+        - {x: -53, y: -33.5}
+        - {x: -51, y: -35.5}
+        - {x: -47, y: -35.5}
+        - {x: -32, y: -44.5}
+        - {x: -32, y: -46.5}
+        - {x: -42, y: -46.5}
+        - {x: -46, y: -44.5}
+        - {x: -50, y: -40.5}
+        - {x: -50, y: -38.5}
+        - {x: -52, y: -38.5}
+        - {x: -50, y: -43.5}
+        - {x: -47, y: -44.5}
+        - {x: -47, y: -47.5}
+        - {x: -39, y: -50.5}
+        - {x: -29, y: -50.5}
+        - {x: -26, y: -53.5}
+        - {x: -18, y: -54.5}
+        - {x: -15, y: -58.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be85f04e14a431e40a145c677781d785
+      internalID: 957952265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pebbles
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 554
+        width: 150
+        height: 67
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 25, y: -32.5}
+        - {x: 36, y: -31.5}
+        - {x: 42, y: -27.5}
+        - {x: 40, y: -21.5}
+        - {x: 38, y: -20.5}
+        - {x: 38, y: -18.5}
+        - {x: 36, y: -18.5}
+        - {x: 36, y: -16.5}
+        - {x: 39, y: -16.5}
+        - {x: 41, y: -14.5}
+        - {x: 44, y: -14.5}
+        - {x: 45, y: -16.5}
+        - {x: 51, y: -18.5}
+        - {x: 64, y: -18.5}
+        - {x: 72, y: -16.5}
+        - {x: 74, y: -13.5}
+        - {x: 71, y: -6.5}
+        - {x: 61, y: -0.5}
+        - {x: 52, y: -3.5}
+        - {x: 47, y: -9.5}
+        - {x: 45, y: 4.5}
+        - {x: 37, y: 19.5}
+        - {x: 27, y: 28.5}
+        - {x: 14, y: 32.5}
+        - {x: 3, y: 30.5}
+        - {x: -5, y: 26.5}
+        - {x: -7, y: 23.5}
+        - {x: -11, y: 22.5}
+        - {x: -18, y: 14.5}
+        - {x: -20, y: 14.5}
+        - {x: -24, y: 10.5}
+        - {x: -30, y: 0.5}
+        - {x: -32, y: -7.5}
+        - {x: -37, y: -6.5}
+        - {x: -43, y: 2.5}
+        - {x: -48, y: 4.5}
+        - {x: -55, y: 4.5}
+        - {x: -68, y: -2.5}
+        - {x: -74, y: -14.5}
+        - {x: -74, y: -18.5}
+        - {x: -57, y: -19.5}
+        - {x: -58, y: -23.5}
+        - {x: -50, y: -25.5}
+        - {x: -29, y: -24.5}
+        - {x: -22, y: -22.5}
+        - {x: -22, y: -18.5}
+        - {x: -3, y: -23.5}
+        - {x: 17, y: -20.5}
+        - {x: 13, y: -28.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91035b7e514667429f5e97166305124
+      internalID: -177708208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boulder
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 305
+        width: 195
+        height: 150
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -3.5, y: -74}
+        - {x: 33.5, y: -74}
+        - {x: 43.5, y: -72}
+        - {x: 42.5, y: -69}
+        - {x: 72.5, y: -67}
+        - {x: 74.5, y: -65}
+        - {x: 85.5, y: -64}
+        - {x: 87.5, y: -61}
+        - {x: 97.5, y: -61}
+        - {x: 96.5, y: -9}
+        - {x: 93.5, y: -2}
+        - {x: 84.5, y: 3}
+        - {x: 80.5, y: 33}
+        - {x: 76.5, y: 46}
+        - {x: 54.5, y: 68}
+        - {x: 31.5, y: 74}
+        - {x: 11.5, y: 72}
+        - {x: -12.5, y: 64}
+        - {x: -33.5, y: 49}
+        - {x: -38.5, y: 49}
+        - {x: -49.5, y: 44}
+        - {x: -63.5, y: 29}
+        - {x: -69.5, y: 13}
+        - {x: -73.5, y: -5}
+        - {x: -73.5, y: -18}
+        - {x: -71.5, y: -27}
+        - {x: -79.5, y: -26}
+        - {x: -92.5, y: -35}
+        - {x: -96.5, y: -48}
+        - {x: -95.5, y: -53}
+        - {x: -74.5, y: -56}
+        - {x: -73.5, y: -58}
+        - {x: -68.5, y: -59}
+        - {x: -30.5, y: -62}
+        - {x: -33.5, y: -65}
+        - {x: -37.5, y: -66}
+        - {x: -37.5, y: -68}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28171c69fdf2c3e49a3105b3f1cf2f44
+      internalID: 723879831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rock_Spire
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 305
+        width: 178
+        height: 189
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -4, y: -93.5}
+        - {x: 12, y: -92.5}
+        - {x: 12, y: -90.5}
+        - {x: 14, y: -89.5}
+        - {x: 27, y: -89.5}
+        - {x: 37, y: -87.5}
+        - {x: 64, y: -88.5}
+        - {x: 88, y: -83.5}
+        - {x: 83, y: -71.5}
+        - {x: 79, y: -67.5}
+        - {x: 68, y: -67.5}
+        - {x: 65, y: -51.5}
+        - {x: 59, y: -47.5}
+        - {x: 54, y: -47.5}
+        - {x: 50, y: -5.5}
+        - {x: 47, y: -2.5}
+        - {x: 39, y: 0.5}
+        - {x: 38, y: 30.5}
+        - {x: 35, y: 33.5}
+        - {x: 31, y: 34.5}
+        - {x: 29, y: 76.5}
+        - {x: 12, y: 93.5}
+        - {x: -6, y: 87.5}
+        - {x: -15, y: 79.5}
+        - {x: -20, y: 37.5}
+        - {x: -23, y: 33.5}
+        - {x: -31, y: 33.5}
+        - {x: -39, y: 26.5}
+        - {x: -41, y: -23.5}
+        - {x: -47, y: -25.5}
+        - {x: -48, y: -27.5}
+        - {x: -49, y: -42.5}
+        - {x: -52, y: -54.5}
+        - {x: -59, y: -50.5}
+        - {x: -63, y: -50.5}
+        - {x: -64, y: -52.5}
+        - {x: -69, y: -54.5}
+        - {x: -72, y: -58.5}
+        - {x: -75, y: -68.5}
+        - {x: -80, y: -69.5}
+        - {x: -83, y: -72.5}
+        - {x: -86, y: -80.5}
+        - {x: -88, y: -80.5}
+        - {x: -88, y: -82.5}
+        - {x: -82, y: -82.5}
+        - {x: -78, y: -83.5}
+        - {x: -77, y: -85.5}
+        - {x: -71, y: -86.5}
+        - {x: -57, y: -86.5}
+        - {x: -54, y: -88.5}
+        - {x: -38, y: -90.5}
+        - {x: -14, y: -90.5}
+        - {x: -12, y: -92.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b273e98fa36f29341895fea68248ac86
+      internalID: -1927162248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Small
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 307
+        width: 150
+        height: 115
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -1, y: -56.5}
+        - {x: 29, y: -50.5}
+        - {x: 51, y: -50.5}
+        - {x: 64, y: -48.5}
+        - {x: 62, y: -46.5}
+        - {x: 69, y: -46.5}
+        - {x: 74, y: -44.5}
+        - {x: 68, y: -38.5}
+        - {x: 62, y: -36.5}
+        - {x: 61, y: -28.5}
+        - {x: 54, y: -19.5}
+        - {x: 45, y: -20.5}
+        - {x: 37, y: -24.5}
+        - {x: 36, y: -26.5}
+        - {x: 33, y: -25.5}
+        - {x: 43, y: -9.5}
+        - {x: 44, y: 12.5}
+        - {x: 37, y: 12.5}
+        - {x: 18, y: 4.5}
+        - {x: 24, y: 23.5}
+        - {x: 24, y: 28.5}
+        - {x: 19, y: 45.5}
+        - {x: 13, y: 56.5}
+        - {x: 7, y: 55.5}
+        - {x: -5, y: 49.5}
+        - {x: -7, y: 46.5}
+        - {x: -9, y: 46.5}
+        - {x: -19, y: 38.5}
+        - {x: -28, y: -2.5}
+        - {x: -31, y: 2.5}
+        - {x: -38, y: 4.5}
+        - {x: -48, y: 10.5}
+        - {x: -54, y: 11.5}
+        - {x: -58, y: -1.5}
+        - {x: -60, y: -16.5}
+        - {x: -51, y: -31.5}
+        - {x: -53, y: -33.5}
+        - {x: -60, y: -31.5}
+        - {x: -65, y: -35.5}
+        - {x: -66, y: -39.5}
+        - {x: -69, y: -42.5}
+        - {x: -74, y: -44.5}
+        - {x: -71, y: -46.5}
+        - {x: -61, y: -46.5}
+        - {x: -62, y: -49.5}
+        - {x: -26, y: -51.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262ff4ab03851804d86ab34ec7872e58
+      internalID: -615456385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crystal_Large
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 304
+        width: 191
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -55.5, y: -95}
+        - {x: -31.5, y: -92}
+        - {x: 41.5, y: -95}
+        - {x: 52.5, y: -92}
+        - {x: 53.5, y: -88}
+        - {x: 83.5, y: -86}
+        - {x: 86.5, y: -85}
+        - {x: 86.5, y: -82}
+        - {x: 84.5, y: -80}
+        - {x: 93.5, y: -78}
+        - {x: 91.5, y: -71}
+        - {x: 87.5, y: -65}
+        - {x: 78.5, y: -60}
+        - {x: 69.5, y: -59}
+        - {x: 67.5, y: -57}
+        - {x: 87.5, y: -39}
+        - {x: 93.5, y: -19}
+        - {x: 94.5, y: -8}
+        - {x: 82.5, y: -9}
+        - {x: 67.5, y: -14}
+        - {x: 62.5, y: -17}
+        - {x: 54.5, y: -27}
+        - {x: 50.5, y: -29}
+        - {x: 51.5, y: -24}
+        - {x: 53.5, y: -23}
+        - {x: 58.5, y: -13}
+        - {x: 62.5, y: -9}
+        - {x: 64.5, y: -3}
+        - {x: 71.5, y: 6}
+        - {x: 71.5, y: 35}
+        - {x: 70.5, y: 37}
+        - {x: 61.5, y: 35}
+        - {x: 41.5, y: 27}
+        - {x: 26.5, y: 8}
+        - {x: 24.5, y: 10}
+        - {x: 26.5, y: 50}
+        - {x: 13.5, y: 77}
+        - {x: 11.5, y: 78}
+        - {x: 10.5, y: 82}
+        - {x: 1.5, y: 95}
+        - {x: -4.5, y: 93}
+        - {x: -25.5, y: 73}
+        - {x: -25.5, y: 71}
+        - {x: -32.5, y: 65}
+        - {x: -39.5, y: 52}
+        - {x: -43.5, y: 48}
+        - {x: -43.5, y: -2}
+        - {x: -63.5, y: 22}
+        - {x: -85.5, y: 31}
+        - {x: -89.5, y: 30}
+        - {x: -87.5, y: 1}
+        - {x: -82.5, y: -9}
+        - {x: -72.5, y: -22}
+        - {x: -70.5, y: -28}
+        - {x: -72.5, y: -28}
+        - {x: -76.5, y: -34}
+        - {x: -86.5, y: -24}
+        - {x: -95.5, y: -21}
+        - {x: -95.5, y: -59}
+        - {x: -92.5, y: -61}
+        - {x: -95.5, y: -63}
+        - {x: -95.5, y: -88}
+        - {x: -73.5, y: -90}
+        - {x: -72.5, y: -92}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471a0d8ad8a4266409ddc4dec4e3a32c
+      internalID: -183366067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ore_Amber
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 307
+        width: 186
+        height: 141
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 11, y: -69.5}
+        - {x: 27, y: -68.5}
+        - {x: 33, y: -65.5}
+        - {x: 46, y: -64.5}
+        - {x: 46, y: -62.5}
+        - {x: 65, y: -62.5}
+        - {x: 70, y: -61.5}
+        - {x: 70, y: -59.5}
+        - {x: 89, y: -56.5}
+        - {x: 83, y: -51.5}
+        - {x: 82, y: -48.5}
+        - {x: 82, y: -33.5}
+        - {x: 84, y: -32.5}
+        - {x: 89, y: -22.5}
+        - {x: 92, y: -11.5}
+        - {x: 83, y: 9.5}
+        - {x: 82, y: 15.5}
+        - {x: 64, y: 32.5}
+        - {x: 65, y: 60.5}
+        - {x: 61, y: 64.5}
+        - {x: 31, y: 69.5}
+        - {x: 18, y: 68.5}
+        - {x: 16, y: 66.5}
+        - {x: 0, y: 62.5}
+        - {x: -4, y: 59.5}
+        - {x: -18, y: 57.5}
+        - {x: -24, y: 54.5}
+        - {x: -29, y: 49.5}
+        - {x: -43, y: 47.5}
+        - {x: -44, y: 45.5}
+        - {x: -52, y: 42.5}
+        - {x: -63, y: 32.5}
+        - {x: -70, y: 9.5}
+        - {x: -71, y: 0.5}
+        - {x: -81, y: -8.5}
+        - {x: -84, y: -13.5}
+        - {x: -86, y: -27.5}
+        - {x: -85, y: -43.5}
+        - {x: -87, y: -44.5}
+        - {x: -90, y: -50.5}
+        - {x: -89, y: -52.5}
+        - {x: -92, y: -55.5}
+        - {x: -85, y: -56.5}
+        - {x: -84, y: -59.5}
+        - {x: -61, y: -61.5}
+        - {x: -60, y: -65.5}
+        - {x: -48, y: -67.5}
+        - {x: -22, y: -66.5}
+        - {x: 3, y: -67.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf049df75c934246bdd634058577825
+      internalID: 1549721856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mineral_Salt
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 314
+        width: 198
+        height: 118
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -36, y: -58}
+        - {x: -19, y: -58}
+        - {x: -9, y: -56}
+        - {x: -6, y: -53}
+        - {x: 23, y: -52}
+        - {x: 54, y: -55}
+        - {x: 64, y: -53}
+        - {x: 63, y: -49}
+        - {x: 87, y: -47}
+        - {x: 93, y: -43}
+        - {x: 98, y: -42}
+        - {x: 98, y: -40}
+        - {x: 93, y: -31}
+        - {x: 93, y: -28}
+        - {x: 90, y: -25}
+        - {x: 85, y: -22}
+        - {x: 74, y: -23}
+        - {x: 76, y: -18}
+        - {x: 76, y: -10}
+        - {x: 69, y: 0}
+        - {x: 55, y: -1}
+        - {x: 64, y: 13}
+        - {x: 67, y: 25}
+        - {x: 66, y: 30}
+        - {x: 52, y: 30}
+        - {x: 45, y: 28}
+        - {x: 41, y: 26}
+        - {x: 41, y: 24}
+        - {x: 34, y: 17}
+        - {x: 40, y: 35}
+        - {x: 40, y: 43}
+        - {x: 38, y: 52}
+        - {x: 32, y: 58}
+        - {x: 30, y: 58}
+        - {x: 3, y: 47}
+        - {x: -13, y: 14}
+        - {x: -19, y: 19}
+        - {x: -22, y: 24}
+        - {x: -26, y: 24}
+        - {x: -40, y: 31}
+        - {x: -47, y: 29}
+        - {x: -60, y: 13}
+        - {x: -60, y: 8}
+        - {x: -51, y: -16}
+        - {x: -54, y: -14}
+        - {x: -67, y: -14}
+        - {x: -78, y: -29}
+        - {x: -76, y: -39}
+        - {x: -81, y: -43}
+        - {x: -89, y: -43}
+        - {x: -98, y: -53}
+        - {x: -98, y: -56}
+        - {x: -93, y: -57}
+        - {x: -80, y: -57}
+        - {x: -76, y: -55}
+        - {x: -65, y: -54}
+        - {x: -56, y: -56}
+        - {x: -42, y: -56}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 364cd7741b5f67a4d98cde69b683a636
+      internalID: 1414972716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fossil_Skull
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 82
+        width: 186
+        height: 110
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 18, y: -54}
+        - {x: 33, y: -54}
+        - {x: 45, y: -52}
+        - {x: 80, y: -52}
+        - {x: 85, y: -50}
+        - {x: 85, y: -48}
+        - {x: 82, y: -48}
+        - {x: 83, y: -46}
+        - {x: 92, y: -45}
+        - {x: 92, y: -42}
+        - {x: 90, y: -41}
+        - {x: 89, y: -20}
+        - {x: 86, y: -7}
+        - {x: 75, y: -4}
+        - {x: 71, y: 1}
+        - {x: 68, y: 1}
+        - {x: 78, y: 11}
+        - {x: 81, y: 17}
+        - {x: 79, y: 19}
+        - {x: 72, y: 19}
+        - {x: 65, y: 16}
+        - {x: 57, y: 16}
+        - {x: 61, y: 21}
+        - {x: 63, y: 28}
+        - {x: 55, y: 28}
+        - {x: 47, y: 25}
+        - {x: 36, y: 25}
+        - {x: 33, y: 30}
+        - {x: 39, y: 37}
+        - {x: 39, y: 40}
+        - {x: 23, y: 39}
+        - {x: 22, y: 42}
+        - {x: 11, y: 42}
+        - {x: 4, y: 40}
+        - {x: -17, y: 41}
+        - {x: -52, y: 54}
+        - {x: -63, y: 54}
+        - {x: -75, y: 49}
+        - {x: -85, y: 38}
+        - {x: -88, y: 32}
+        - {x: -86, y: 12}
+        - {x: -84, y: 12}
+        - {x: -84, y: 15}
+        - {x: -81, y: 17}
+        - {x: -80, y: 9}
+        - {x: -78, y: 8}
+        - {x: -74, y: 16}
+        - {x: -70, y: 6}
+        - {x: -68, y: 6}
+        - {x: -67, y: 10}
+        - {x: -65, y: 11}
+        - {x: -64, y: 5}
+        - {x: -63, y: 3}
+        - {x: -61, y: 3}
+        - {x: -60, y: 8}
+        - {x: -57, y: 11}
+        - {x: -53, y: 2}
+        - {x: -51, y: 3}
+        - {x: -50, y: 7}
+        - {x: -48, y: 7}
+        - {x: -46, y: 2}
+        - {x: -44, y: 3}
+        - {x: -43, y: 0}
+        - {x: -40, y: 0}
+        - {x: -36, y: 4}
+        - {x: -35, y: -2}
+        - {x: -33, y: -2}
+        - {x: -30, y: 2}
+        - {x: -28, y: -5}
+        - {x: -30, y: -8}
+        - {x: -40, y: -8}
+        - {x: -42, y: -13}
+        - {x: -47, y: -10}
+        - {x: -48, y: -14}
+        - {x: -52, y: -14}
+        - {x: -55, y: -10}
+        - {x: -57, y: -16}
+        - {x: -60, y: -16}
+        - {x: -60, y: -12}
+        - {x: -62, y: -12}
+        - {x: -63, y: -15}
+        - {x: -67, y: -12}
+        - {x: -70, y: -21}
+        - {x: -75, y: -17}
+        - {x: -75, y: -15}
+        - {x: -77, y: -15}
+        - {x: -80, y: -24}
+        - {x: -83, y: -24}
+        - {x: -86, y: -21}
+        - {x: -88, y: -32}
+        - {x: -87, y: -40}
+        - {x: -92, y: -42}
+        - {x: -92, y: -44}
+        - {x: -84, y: -45}
+        - {x: -77, y: -51}
+        - {x: -70, y: -51}
+        - {x: -66, y: -49}
+        - {x: -50, y: -49}
+        - {x: -34, y: -52}
+        - {x: -1, y: -51}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a1695b9ed862934b8dd9ec166664d19
+      internalID: -21724199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fossil_Ribs
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 79
+        width: 187
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 2.5, y: -63}
+        - {x: 24.5, y: -62}
+        - {x: 26.5, y: -59}
+        - {x: 53.5, y: -60}
+        - {x: 57.5, y: -58}
+        - {x: 79.5, y: -56}
+        - {x: 86.5, y: -53}
+        - {x: 92.5, y: -53}
+        - {x: 92.5, y: -51}
+        - {x: 88.5, y: -47}
+        - {x: 88.5, y: -45}
+        - {x: 90.5, y: -45}
+        - {x: 90.5, y: -42}
+        - {x: 88.5, y: -42}
+        - {x: 84.5, y: -33}
+        - {x: 82.5, y: -32}
+        - {x: 80.5, y: -23}
+        - {x: 82.5, y: -6}
+        - {x: 87.5, y: 5}
+        - {x: 91.5, y: 9}
+        - {x: 91.5, y: 14}
+        - {x: 84.5, y: 15}
+        - {x: 77.5, y: 8}
+        - {x: 69.5, y: -8}
+        - {x: 66.5, y: -25}
+        - {x: 67.5, y: -28}
+        - {x: 63.5, y: -27}
+        - {x: 62.5, y: -15}
+        - {x: 66.5, y: 1}
+        - {x: 72.5, y: 13}
+        - {x: 80.5, y: 21}
+        - {x: 79.5, y: 25}
+        - {x: 77.5, y: 26}
+        - {x: 68.5, y: 24}
+        - {x: 57.5, y: 13}
+        - {x: 54.5, y: 5}
+        - {x: 52.5, y: 4}
+        - {x: 46.5, y: -13}
+        - {x: 45.5, y: -23}
+        - {x: 42.5, y: -22}
+        - {x: 42.5, y: -24}
+        - {x: 39.5, y: -24}
+        - {x: 40.5, y: -9}
+        - {x: 44.5, y: 4}
+        - {x: 51.5, y: 17}
+        - {x: 53.5, y: 17}
+        - {x: 56.5, y: 23}
+        - {x: 65.5, y: 30}
+        - {x: 65.5, y: 35}
+        - {x: 62.5, y: 37}
+        - {x: 52.5, y: 35}
+        - {x: 41.5, y: 26}
+        - {x: 41.5, y: 24}
+        - {x: 31.5, y: 13}
+        - {x: 23.5, y: -3}
+        - {x: 19.5, y: -23}
+        - {x: 17.5, y: -21}
+        - {x: 14.5, y: -21}
+        - {x: 13.5, y: -23}
+        - {x: 9.5, y: -24}
+        - {x: 10.5, y: -10}
+        - {x: 17.5, y: 10}
+        - {x: 19.5, y: 11}
+        - {x: 26.5, y: 24}
+        - {x: 47.5, y: 42}
+        - {x: 47.5, y: 45}
+        - {x: 44.5, y: 48}
+        - {x: 33.5, y: 47}
+        - {x: 19.5, y: 39}
+        - {x: 4.5, y: 24}
+        - {x: 4.5, y: 22}
+        - {x: -3.5, y: 12}
+        - {x: -4.5, y: 7}
+        - {x: -9.5, y: -1}
+        - {x: -13.5, y: -16}
+        - {x: -13.5, y: -22}
+        - {x: -17.5, y: -22}
+        - {x: -20.5, y: -26}
+        - {x: -24.5, y: -26}
+        - {x: -24.5, y: -14}
+        - {x: -22.5, y: -5}
+        - {x: -16.5, y: 11}
+        - {x: -11.5, y: 17}
+        - {x: -9.5, y: 23}
+        - {x: 9.5, y: 43}
+        - {x: 19.5, y: 49}
+        - {x: 22.5, y: 49}
+        - {x: 26.5, y: 54}
+        - {x: 22.5, y: 58}
+        - {x: 9.5, y: 57}
+        - {x: -7.5, y: 49}
+        - {x: -30.5, y: 27}
+        - {x: -44.5, y: 0}
+        - {x: -49.5, y: -25}
+        - {x: -52.5, y: -24}
+        - {x: -53.5, y: -26}
+        - {x: -60.5, y: -28}
+        - {x: -59.5, y: -5}
+        - {x: -54.5, y: 10}
+        - {x: -47.5, y: 24}
+        - {x: -31.5, y: 43}
+        - {x: -29.5, y: 43}
+        - {x: -21.5, y: 51}
+        - {x: -10.5, y: 56}
+        - {x: -8.5, y: 59}
+        - {x: -10.5, y: 63}
+        - {x: -23.5, y: 63}
+        - {x: -36.5, y: 59}
+        - {x: -54.5, y: 48}
+        - {x: -73.5, y: 27}
+        - {x: -82.5, y: 9}
+        - {x: -87.5, y: -6}
+        - {x: -89.5, y: -18}
+        - {x: -89.5, y: -44}
+        - {x: -92.5, y: -52}
+        - {x: -86.5, y: -53}
+        - {x: -87.5, y: -57}
+        - {x: -57.5, y: -61}
+        - {x: -44.5, y: -62}
+        - {x: -27.5, y: -60}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05fd1b1abc7c2f041a37fdb29c5c09df
+      internalID: -1245524497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arch_Sandstone
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 79
+        width: 202
+        height: 154
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -84, y: -76}
+        - {x: -14, y: -76}
+        - {x: 8, y: -73}
+        - {x: 8, y: -71}
+        - {x: 5, y: -70}
+        - {x: 2, y: -66}
+        - {x: -4, y: -65}
+        - {x: -7, y: -58}
+        - {x: -13, y: -53}
+        - {x: -17, y: -52}
+        - {x: -26, y: -56}
+        - {x: -28, y: -45}
+        - {x: -33, y: -42}
+        - {x: -33, y: -31}
+        - {x: -31, y: -26}
+        - {x: -30, y: -14}
+        - {x: -28, y: -13}
+        - {x: -23, y: 0}
+        - {x: -16, y: 7}
+        - {x: -11, y: 9}
+        - {x: -8, y: 14}
+        - {x: 5, y: 17}
+        - {x: 15, y: 17}
+        - {x: 15, y: 15}
+        - {x: 23, y: 13}
+        - {x: 30, y: 5}
+        - {x: 36, y: 2}
+        - {x: 36, y: -1}
+        - {x: 43, y: -13}
+        - {x: 43, y: -21}
+        - {x: 46, y: -30}
+        - {x: 44, y: -52}
+        - {x: 37, y: -53}
+        - {x: 34, y: -56}
+        - {x: 32, y: -62}
+        - {x: 24, y: -68}
+        - {x: 25, y: -70}
+        - {x: 34, y: -70}
+        - {x: 36, y: -72}
+        - {x: 44, y: -72}
+        - {x: 50, y: -75}
+        - {x: 58, y: -76}
+        - {x: 87, y: -76}
+        - {x: 100, y: -73}
+        - {x: 98, y: -64}
+        - {x: 93, y: -59}
+        - {x: 91, y: -44}
+        - {x: 88, y: -42}
+        - {x: 84, y: -17}
+        - {x: 81, y: -14}
+        - {x: 81, y: -1}
+        - {x: 79, y: 8}
+        - {x: 73, y: 11}
+        - {x: 73, y: 26}
+        - {x: 71, y: 36}
+        - {x: 52, y: 45}
+        - {x: 42, y: 43}
+        - {x: 40, y: 46}
+        - {x: 39, y: 54}
+        - {x: 30, y: 58}
+        - {x: 22, y: 59}
+        - {x: 18, y: 67}
+        - {x: 8, y: 73}
+        - {x: -4, y: 76}
+        - {x: -13, y: 76}
+        - {x: -35, y: 70}
+        - {x: -38, y: 67}
+        - {x: -39, y: 47}
+        - {x: -42, y: 44}
+        - {x: -42, y: 41}
+        - {x: -45, y: 39}
+        - {x: -54, y: 38}
+        - {x: -58, y: 35}
+        - {x: -62, y: 12}
+        - {x: -66, y: 12}
+        - {x: -72, y: 9}
+        - {x: -76, y: -10}
+        - {x: -84, y: -11}
+        - {x: -87, y: -15}
+        - {x: -89, y: -41}
+        - {x: -93, y: -42}
+        - {x: -94, y: -44}
+        - {x: -98, y: -71}
+        - {x: -100, y: -73}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f783c8bf5838f6d49964a23961d09adf
+      internalID: -1011519571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Oasis_Pool
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 81
+        width: 209
+        height: 101
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -19.5, y: -49.5}
+        - {x: -2.5, y: -49.5}
+        - {x: 5.5, y: -46.5}
+        - {x: 33.5, y: -47.5}
+        - {x: 56.5, y: -44.5}
+        - {x: 82.5, y: -44.5}
+        - {x: 92.5, y: -41.5}
+        - {x: 98.5, y: -41.5}
+        - {x: 104.5, y: -38.5}
+        - {x: 104.5, y: 7.5}
+        - {x: 100.5, y: 12.5}
+        - {x: 92.5, y: 13.5}
+        - {x: 87.5, y: 23.5}
+        - {x: 78.5, y: 27.5}
+        - {x: 72.5, y: 27.5}
+        - {x: 55.5, y: 19.5}
+        - {x: 50.5, y: 21.5}
+        - {x: 37.5, y: 22.5}
+        - {x: 31.5, y: 27.5}
+        - {x: 19.5, y: 25.5}
+        - {x: 12.5, y: 32.5}
+        - {x: 7.5, y: 34.5}
+        - {x: 0.5, y: 32.5}
+        - {x: -2.5, y: 28.5}
+        - {x: -8.5, y: 28.5}
+        - {x: -9.5, y: 33.5}
+        - {x: -16.5, y: 44.5}
+        - {x: -28.5, y: 49.5}
+        - {x: -39.5, y: 49.5}
+        - {x: -46.5, y: 47.5}
+        - {x: -56.5, y: 40.5}
+        - {x: -63.5, y: 28.5}
+        - {x: -63.5, y: 25.5}
+        - {x: -71.5, y: 25.5}
+        - {x: -85.5, y: 16.5}
+        - {x: -90.5, y: 7.5}
+        - {x: -90.5, y: 4.5}
+        - {x: -96.5, y: 2.5}
+        - {x: -101.5, y: -1.5}
+        - {x: -103.5, y: -6.5}
+        - {x: -103.5, y: -13.5}
+        - {x: -97.5, y: -20.5}
+        - {x: -92.5, y: -22.5}
+        - {x: -92.5, y: -29.5}
+        - {x: -87.5, y: -33.5}
+        - {x: -79.5, y: -35.5}
+        - {x: -77.5, y: -39.5}
+        - {x: -57.5, y: -46.5}
+        - {x: -37.5, y: -44.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e3abc0187000241bbf1b78c01c9fae
+      internalID: 1091800824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Succulent
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 81
+        width: 164
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 22, y: -61.5}
+        - {x: 39, y: -60.5}
+        - {x: 41, y: -59.5}
+        - {x: 41, y: -57.5}
+        - {x: 49, y: -57.5}
+        - {x: 69, y: -53.5}
+        - {x: 61, y: -40.5}
+        - {x: 53, y: -36.5}
+        - {x: 47, y: -38.5}
+        - {x: 47, y: -36.5}
+        - {x: 52, y: -34.5}
+        - {x: 62, y: -23.5}
+        - {x: 76, y: -22.5}
+        - {x: 79, y: -25.5}
+        - {x: 81, y: -25.5}
+        - {x: 81, y: -23.5}
+        - {x: 74, y: -16.5}
+        - {x: 68, y: -14.5}
+        - {x: 57, y: -13.5}
+        - {x: 47, y: -16.5}
+        - {x: 45, y: -16.5}
+        - {x: 45, y: -14.5}
+        - {x: 57, y: 7.5}
+        - {x: 67, y: 16.5}
+        - {x: 80, y: 20.5}
+        - {x: 74, y: 22.5}
+        - {x: 62, y: 22.5}
+        - {x: 48, y: 16.5}
+        - {x: 43, y: 12.5}
+        - {x: 49, y: 27.5}
+        - {x: 56, y: 34.5}
+        - {x: 56, y: 36.5}
+        - {x: 54, y: 36.5}
+        - {x: 47, y: 30.5}
+        - {x: 45, y: 30.5}
+        - {x: 41, y: 25.5}
+        - {x: 39, y: 25.5}
+        - {x: 29, y: 14.5}
+        - {x: 32, y: 34.5}
+        - {x: 40, y: 52.5}
+        - {x: 38, y: 52.5}
+        - {x: 32, y: 45.5}
+        - {x: 30, y: 45.5}
+        - {x: 25, y: 40.5}
+        - {x: 23, y: 35.5}
+        - {x: 17, y: 29.5}
+        - {x: 15, y: 29.5}
+        - {x: 10, y: 46.5}
+        - {x: 1, y: 61.5}
+        - {x: 1, y: 40.5}
+        - {x: -3, y: 22.5}
+        - {x: -5, y: 21.5}
+        - {x: -7, y: 14.5}
+        - {x: -10, y: 16.5}
+        - {x: -10, y: 18.5}
+        - {x: -12, y: 18.5}
+        - {x: -13, y: 23.5}
+        - {x: -20, y: 29.5}
+        - {x: -20, y: 31.5}
+        - {x: -35, y: 44.5}
+        - {x: -37, y: 43.5}
+        - {x: -34, y: 40.5}
+        - {x: -27, y: 24.5}
+        - {x: -27, y: 19.5}
+        - {x: -25, y: 16.5}
+        - {x: -25, y: 6.5}
+        - {x: -35, y: 15.5}
+        - {x: -50, y: 22.5}
+        - {x: -50, y: 20.5}
+        - {x: -47, y: 19.5}
+        - {x: -47, y: 17.5}
+        - {x: -40, y: 10.5}
+        - {x: -33, y: -5.5}
+        - {x: -41, y: 1.5}
+        - {x: -54, y: 7.5}
+        - {x: -62, y: 9.5}
+        - {x: -80, y: 7.5}
+        - {x: -80, y: 5.5}
+        - {x: -70, y: 4.5}
+        - {x: -61, y: -0.5}
+        - {x: -42, y: -22.5}
+        - {x: -44, y: -23.5}
+        - {x: -51, y: -20.5}
+        - {x: -57, y: -20.5}
+        - {x: -70, y: -23.5}
+        - {x: -77, y: -27.5}
+        - {x: -81, y: -33.5}
+        - {x: -76, y: -30.5}
+        - {x: -64, y: -30.5}
+        - {x: -62, y: -32.5}
+        - {x: -54, y: -34.5}
+        - {x: -48, y: -39.5}
+        - {x: -47, y: -42.5}
+        - {x: -43, y: -43.5}
+        - {x: -47, y: -43.5}
+        - {x: -57, y: -37.5}
+        - {x: -62, y: -37.5}
+        - {x: -63, y: -39.5}
+        - {x: -68, y: -41.5}
+        - {x: -72, y: -45.5}
+        - {x: -73, y: -49.5}
+        - {x: -80, y: -54.5}
+        - {x: -56, y: -56.5}
+        - {x: -53, y: -58.5}
+        - {x: -43, y: -58.5}
+        - {x: -37, y: -60.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d015735aaf0683b409e051579e89088a
+      internalID: -1140458478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sand_Wisp
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 87
+        width: 143
+        height: 114
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -70.5, y: -56}
+        - {x: -62.5, y: -52}
+        - {x: -60.5, y: -49}
+        - {x: -53.5, y: -48}
+        - {x: -45.5, y: -43}
+        - {x: -38.5, y: -41}
+        - {x: -35.5, y: -42}
+        - {x: -35.5, y: -40}
+        - {x: -23.5, y: -38}
+        - {x: -5.5, y: -38}
+        - {x: -5.5, y: -43}
+        - {x: -7.5, y: -43}
+        - {x: -7.5, y: -45}
+        - {x: 3.5, y: -45}
+        - {x: 11.5, y: -42}
+        - {x: 17.5, y: -42}
+        - {x: 32.5, y: -33}
+        - {x: 38.5, y: -26}
+        - {x: 51.5, y: -20}
+        - {x: 61.5, y: -10}
+        - {x: 69.5, y: 5}
+        - {x: 69.5, y: 23}
+        - {x: 61.5, y: 38}
+        - {x: 53.5, y: 46}
+        - {x: 38.5, y: 54}
+        - {x: 29.5, y: 56}
+        - {x: 17.5, y: 56}
+        - {x: 9.5, y: 54}
+        - {x: 25.5, y: 52}
+        - {x: 36.5, y: 47}
+        - {x: 43.5, y: 37}
+        - {x: 43.5, y: 27}
+        - {x: 41.5, y: 27}
+        - {x: 41.5, y: 29}
+        - {x: 36.5, y: 33}
+        - {x: 24.5, y: 38}
+        - {x: 6.5, y: 38}
+        - {x: -5.5, y: 33}
+        - {x: 11.5, y: 32}
+        - {x: 23.5, y: 26}
+        - {x: 28.5, y: 18}
+        - {x: 28.5, y: 10}
+        - {x: 24.5, y: 3}
+        - {x: 13.5, y: -3}
+        - {x: 1.5, y: -5}
+        - {x: -27.5, y: -14}
+        - {x: -33.5, y: -19}
+        - {x: -43.5, y: -23}
+        - {x: -59.5, y: -37}
+        - {x: -64.5, y: -46}
+        - {x: -67.5, y: -48}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fef4dbed3e6a8cb4a8a124f5b6e68c93
+      internalID: 1709987625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3617ac5cc66234241a23cbd7c46eb793
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Arch_Sandstone: -1011519571
+      Boulder: 723879831
+      Cactus_Round: -1072441182
+      Cactus_Tall: 861010211
+      Crystal_Large: -183366067
+      Crystal_Small: -615456385
+      Fossil_Ribs: -1245524497
+      Fossil_Skull: -21724199
+      Ground_Bank: -1102883252
+      Ground_Center: 1926309346
+      Ground_Ledge: 210483880
+      Ground_Left: 320740730
+      Ground_Long: 1462458304
+      Ground_Pillar: 1188727526
+      Ground_RampDown: 543149850
+      Ground_RampUp: -535449202
+      Ground_Right: -1984601160
+      Ground_Short: 257231384
+      Ground_Special: 1953401871
+      Ground_TallPillar: -1451433516
+      Mineral_Salt: 1414972716
+      Oasis_Pool: 1091800824
+      Ore_Amber: 1549721856
+      Palm_Dry: 1769249018
+      Pebbles: -177708208
+      Rock_Spire: -1927162248
+      Sand_Wisp: 1709987625
+      Shrub_Dry: -610351904
+      Succulent: -1140458478
+      Tumbleweed: 957952265
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

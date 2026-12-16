@@ -1,0 +1,864 @@
+fileFormatVersion: 2
+guid: 59f44aea418405e4e898fa5375f48fb0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5735984292343536926
+    second: dragon_nor_0
+  - first:
+      213: -2438864603389969250
+    second: dragon_nor_1
+  - first:
+      213: -8772019216021729104
+    second: dragon_nor_2
+  - first:
+      213: 6166010234925137166
+    second: dragon_nor_3
+  - first:
+      213: -40843649371390332
+    second: dragon_nor_4
+  - first:
+      213: -8891265644254443415
+    second: dragon_nor_5
+  - first:
+      213: -1225402858620322111
+    second: dragon_nor_6
+  - first:
+      213: -1643350936572366523
+    second: dragon_nor_7
+  - first:
+      213: -5888607568655833918
+    second: dragon_nor_8
+  - first:
+      213: 7271310447740233589
+    second: dragon_nor_9
+  - first:
+      213: -9151698292828886830
+    second: dragon_nor_10
+  - first:
+      213: 4456686247243091641
+    second: dragon_nor_11
+  - first:
+      213: 7924320966905342575
+    second: dragon_nor_12
+  - first:
+      213: -1031998609913221925
+    second: dragon_nor_13
+  - first:
+      213: 1550572518075918313
+    second: dragon_nor_14
+  - first:
+      213: 6022219883598210561
+    second: dragon_nor_15
+  - first:
+      213: 8756067258255642178
+    second: dragon_nor_16
+  - first:
+      213: 7597166675383504408
+    second: dragon_nor_17
+  - first:
+      213: 4071453586347584027
+    second: dragon_nor_18
+  - first:
+      213: 8171186509299543015
+    second: dragon_nor_19
+  - first:
+      213: -5032789967235716080
+    second: dragon_nor_20
+  - first:
+      213: 8132470710724240541
+    second: dragon_nor_21
+  - first:
+      213: 3669156446885622049
+    second: dragon_nor_22
+  - first:
+      213: -6800667834456965388
+    second: dragon_nor_23
+  - first:
+      213: 4896251323824743736
+    second: dragon_nor_24
+  - first:
+      213: 7625796700351359409
+    second: dragon_nor_25
+  - first:
+      213: -2225408311721820838
+    second: dragon_nor_26
+  - first:
+      213: -4417843194447173759
+    second: dragon_nor_27
+  - first:
+      213: -5724568328556733897
+    second: dragon_nor_28
+  - first:
+      213: -392771380890720514
+    second: dragon_nor_29
+  - first:
+      213: -5560406500054989233
+    second: dragon_nor_30
+  - first:
+      213: 3664693780941917214
+    second: dragon_nor_31
+  - first:
+      213: -2262596293870507471
+    second: dragon_nor_32
+  - first:
+      213: 3638726973546244083
+    second: dragon_nor_33
+  - first:
+      213: -6252699141087487043
+    second: dragon_nor_34
+  - first:
+      213: 6167271262088220034
+    second: dragon_nor_35
+  - first:
+      213: -2835261936092989035
+    second: dragon_nor_36
+  - first:
+      213: -562790159837258031
+    second: dragon_nor_37
+  - first:
+      213: -4604263046989898099
+    second: dragon_nor_38
+  - first:
+      213: 7382431073885056107
+    second: dragon_nor_39
+  - first:
+      213: -8576234308680258296
+    second: dragon_nor_40
+  - first:
+      213: 8890056315102038301
+    second: dragon_nor_41
+  - first:
+      213: 830765209298607906
+    second: dragon_nor_42
+  - first:
+      213: 7035829825000232471
+    second: dragon_nor_43
+  - first:
+      213: -2333232893557363335
+    second: dragon_nor_44
+  - first:
+      213: -3561959578849907319
+    second: dragon_nor_45
+  - first:
+      213: 6943629427139191381
+    second: dragon_nor_46
+  - first:
+      213: 1239287089815777853
+    second: dragon_nor_47
+  - first:
+      213: -6275046111455679132
+    second: dragon_nor_48
+  - first:
+      213: -575435839230865692
+    second: dragon_nor_49
+  - first:
+      213: -4808085351640149936
+    second: dragon_nor_50
+  - first:
+      213: -8882394402603227689
+    second: dragon_nor_51
+  - first:
+      213: -9158136787641969913
+    second: dragon_nor_52
+  - first:
+      213: -7165197435201543423
+    second: dragon_nor_53
+  - first:
+      213: -5531014456443005288
+    second: dragon_nor_54
+  - first:
+      213: -1594708802562151909
+    second: dragon_nor_55
+  - first:
+      213: 5733816774265648862
+    second: dragon_nor_56
+  - first:
+      213: -7030730876915343796
+    second: dragon_nor_57
+  - first:
+      213: 2495714677033671707
+    second: dragon_nor_58
+  - first:
+      213: -4817016168549784418
+    second: dragon_nor_59
+  - first:
+      213: 2018175978371820694
+    second: dragon_nor_60
+  - first:
+      213: -1353124713979623970
+    second: dragon_nor_61
+  - first:
+      213: 3487602038665408119
+    second: dragon_nor_62
+  - first:
+      213: 8116648281459687447
+    second: dragon_nor_63
+  - first:
+      213: -2808864552232506722
+    second: dragon_nor_64
+  - first:
+      213: 1419440805269151727
+    second: dragon_nor_65
+  - first:
+      213: -4799748174731851885
+    second: dragon_nor_66
+  - first:
+      213: -6152190980980180787
+    second: dragon_nor_67
+  - first:
+      213: 325463654152024232
+    second: dragon_nor_68
+  - first:
+      213: 7680373276198251921
+    second: dragon_nor_69
+  - first:
+      213: -5590688794039667700
+    second: dragon_nor_70
+  - first:
+      213: -7891610722097557757
+    second: dragon_nor_71
+  - first:
+      213: -6245836895654100457
+    second: dragon_nor_72
+  - first:
+      213: -8798184115526783788
+    second: dragon_nor_73
+  - first:
+      213: -6220921385056746832
+    second: dragon_nor_74
+  - first:
+      213: 5382359328377064770
+    second: dragon_nor_75
+  - first:
+      213: 3074170293836321399
+    second: dragon_nor_76
+  - first:
+      213: 5709390741069692287
+    second: dragon_nor_77
+  - first:
+      213: 6965204797069532376
+    second: dragon_nor_78
+  - first:
+      213: 3460833442215749434
+    second: dragon_nor_79
+  - first:
+      213: 4748975944622227163
+    second: dragon_nor_80
+  - first:
+      213: -4685248946323703720
+    second: dragon_nor_81
+  - first:
+      213: 3761118401498377609
+    second: dragon_nor_82
+  - first:
+      213: 1081012433878073803
+    second: dragon_nor_83
+  - first:
+      213: 5704899380897418387
+    second: dragon_nor_84
+  - first:
+      213: 820065724597620354
+    second: dragon_nor_85
+  - first:
+      213: 3081064597744584876
+    second: dragon_nor_86
+  - first:
+      213: -5808502386857607677
+    second: dragon_nor_87
+  - first:
+      213: -4931923157732479825
+    second: dragon_nor_88
+  - first:
+      213: -8940858216366247438
+    second: dragon_nor_89
+  - first:
+      213: -6272463585996257777
+    second: dragon_nor_90
+  - first:
+      213: -5093742532062977978
+    second: dragon_nor_91
+  - first:
+      213: -5441266620027169854
+    second: dragon_nor_92
+  - first:
+      213: 1893477086688013153
+    second: dragon_nor_93
+  - first:
+      213: -7667134658780689759
+    second: dragon_nor_94
+  - first:
+      213: -6025069552508312433
+    second: dragon_nor_95
+  - first:
+      213: 527981068056938790
+    second: dragon_nor_96
+  - first:
+      213: -8396590864147409615
+    second: dragon_nor_97
+  - first:
+      213: -442442058135708587
+    second: dragon_nor_98
+  - first:
+      213: 5316932651325564389
+    second: dragon_nor_99
+  - first:
+      213: 5079144483835709456
+    second: dragon_nor_100
+  - first:
+      213: -2282952862240229136
+    second: dragon_nor_101
+  - first:
+      213: -3643451453502436238
+    second: dragon_nor_102
+  - first:
+      213: -2499170943529433121
+    second: dragon_nor_103
+  - first:
+      213: 8014574493352632570
+    second: dragon_nor_104
+  - first:
+      213: -4613097748943067883
+    second: dragon_nor_105
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dragon_nor_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d5b56c25f4a9f40800000000000000
+      internalID: 5735984292343536926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_1
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 416
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9cbaab9099672ed0800000000000000
+      internalID: -2438864603389969250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_2
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 416
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0df1acff6834680800000000000000
+      internalID: -8772019216021729104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_3
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 416
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0db226c3a1129550800000000000000
+      internalID: 6166010234925137166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_4
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 416
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e33e3dae4ee6ff0800000000000000
+      internalID: -40843649371390332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96844962101eb9480800000000000000
+      internalID: -8891265644254443415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_6
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 312
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ceff21b79e7efee0800000000000000
+      internalID: -1225402858620322111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_7
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 312
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5417c40b705a139e0800000000000000
+      internalID: -1643350936572366523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_8
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 312
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4a7909d96774ea0800000000000000
+      internalID: -5888607568655833918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_9
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 312
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577a421c352e8e460800000000000000
+      internalID: 7271310447740233589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8a264f3e2aef080800000000000000
+      internalID: -9151698292828886830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_11
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 208
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be0b42878459dd30800000000000000
+      internalID: 4456686247243091641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_12
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 208
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6aa29e3fe7d8fd60800000000000000
+      internalID: 7924320966905342575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_13
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 208
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdcec676bba9da1f0800000000000000
+      internalID: -1031998609913221925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_14
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 208
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7e56a6d7db48510800000000000000
+      internalID: 1550572518075918313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1066a29b319339350800000000000000
+      internalID: 6022219883598210561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_16
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 104
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e81cd97ccc38970800000000000000
+      internalID: 8756067258255642178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_nor_17
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 104
+        width: 136
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e4ba9f6de8e6960800000000000000
+      internalID: 7597166675383504408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cf1bf58ffeb401f4ca190f95eefff14a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":136.0,"y":104.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      dragon_nor_0: 5735984292343536926
+      dragon_nor_1: -2438864603389969250
+      dragon_nor_10: -9151698292828886830
+      dragon_nor_11: 4456686247243091641
+      dragon_nor_12: 7924320966905342575
+      dragon_nor_13: -1031998609913221925
+      dragon_nor_14: 1550572518075918313
+      dragon_nor_15: 6022219883598210561
+      dragon_nor_16: 8756067258255642178
+      dragon_nor_17: 7597166675383504408
+      dragon_nor_2: -8772019216021729104
+      dragon_nor_3: 6166010234925137166
+      dragon_nor_4: -40843649371390332
+      dragon_nor_5: -8891265644254443415
+      dragon_nor_6: -1225402858620322111
+      dragon_nor_7: -1643350936572366523
+      dragon_nor_8: -5888607568655833918
+      dragon_nor_9: 7271310447740233589
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

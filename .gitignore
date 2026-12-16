@@ -12,6 +12,9 @@
 .vs/
 .idea/
 .vscode/
+node_modules
+.env
+*.log
 
 *.csproj
 *.sln
