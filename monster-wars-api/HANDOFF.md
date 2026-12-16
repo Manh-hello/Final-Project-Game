@@ -60,3 +60,12 @@ npm run db:seed
 - Play Mode từ LoadingScene khi API tắt: phiên đã lưu được giữ lại và tự vào MainMenu; ví hiện `--` khi chưa có cache, thay vì hiện số mẫu `1250/35`.
 - `node --check src/routes/me.js` qua. `npm test` không có script trong `package.json`. Cổng 3000 không lắng nghe nên chưa xác nhận được health check hoặc cập nhật số coin/gem trực tiếp từ API trong lượt này.
 - Khi API được bật lại, MainMenu đang mở sẽ thử lại `/api/me` mỗi 10 giây; sau đó kiểm tra claim reward và chuyển scene với tài khoản đang dùng.
+
+## Kiểm kê lỗi nền — 2026-12-16
+
+- Bắt đầu Play từ LoadingScene: form đăng nhập hiện ở giữa màn hình và đọc được. API health check thất bại (kết nối `127.0.0.1:3000` bị từ chối), nên không thể đăng nhập hoặc tiếp tục luồng runtime qua MainMenu/Profile/Player/Inventory/Quest/Achievement trong lượt audit này. Không thay đổi code.
+- Thử khởi động API theo yêu cầu: `npm run dev` in dòng khởi động nhưng tiến trình không còn sau khi lệnh trả quyền điều khiển; lần chạy `node src/server.js` tiếp theo báo `EADDRINUSE`, trong khi `GET /health` vẫn bị từ chối từ workspace. Dừng các lần khởi động tiếp theo theo quy tắc không chạy instance thứ hai khi cổng đã bận.
+- Unity Console tại thời điểm mở form không có Error/Exception mới. Log cũ có timeout khi thu hồi refresh token lúc API tắt và lỗi kết nối dịch vụ Account của Unity; phân biệt với lỗi API gameplay chưa chạy.
+- Các điểm cần kiểm chứng khi API hoạt động: `/api/me` cho ví và tiến độ cấp tài khoản; `GET /api/maps` cho dữ liệu/khóa map; `/api/pets` cho EXP/cấp thú. Source hiện vẫn hardcode tên/mô tả map, và DTO `ApiSceneController` chưa nhận `expIntoLevel`/`expToNext` của hồ sơ hoặc `expToNext` của thú.
+- Giai đoạn 1 chưa nối `GameManager`/`EnemyAI`/`EnemySpawner` với `/api/sessions/start` và `/api/sessions/:id/finish`; phần thắng/thua hiện chỉ đổi panel cục bộ. Chưa kiểm chứng thưởng, session, hồi quy scene hoặc dữ liệu server vì API không hoạt động.
+- Bước tiếp theo: bật API, hoàn tất bảng lỗi runtime và duyệt thứ tự ưu tiên trước khi sửa.
