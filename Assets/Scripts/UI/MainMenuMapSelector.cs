@@ -13,6 +13,7 @@ public sealed class MainMenuMapSelector : MonoBehaviour
     const string SelectedMapIndexKey = "mw.selectedMap";
     const string SelectedMapIdKey = "mw.selectedMapId";
     static readonly string[] GameplayScenes = { "GamePlayMap1", "GamePlayMap2", "GamePlayMap3" };
+    static readonly string[] LoadingScenes = { "LoadingMap1Scene", "LoadingMap2Scene", "LoadingMap3Scene" };
     static MainMenuMapSelector instance;
 
     [Serializable] class MapList { public MapData[] maps = Array.Empty<MapData>(); }
@@ -275,9 +276,14 @@ public sealed class MainMenuMapSelector : MonoBehaviour
             return;
         }
 
-        string scene = map.code;
-        string loadingScene = scene == "GamePlayMap1" ? "LoadingMap1Scene" : "LoadingScene";
-        SceneLoader.Load(scene, loadingScene);
+        int sceneIndex = SceneIndex(map.code);
+        if (sceneIndex < 0 || sceneIndex >= LoadingScenes.Length)
+        {
+            ShowMapStatus("Bản đồ này chưa có màn hình tải tương ứng.");
+            return;
+        }
+
+        SceneLoader.Load(map.code, LoadingScenes[sceneIndex]);
     }
 
     int FindMapIndexForScene(string sceneName)

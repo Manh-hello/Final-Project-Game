@@ -44,7 +44,7 @@ public class LoadingScreen : MonoBehaviour
     IEnumerator Start()
     {
         if (tipText && tips.Length > 0) tipText.text = tips[UnityEngine.Random.Range(0, tips.Length)];
-        ConfigureAuthPanel();
+        if (authPanel != null) ConfigureAuthPanel();
 
         string requestedTarget = SceneLoader.ConsumeTargetScene(fallbackScene);
         string savedToken = PlayerPrefs.GetString(MonsterWarsApiClient.TokenKey, "");
@@ -74,6 +74,14 @@ public class LoadingScreen : MonoBehaviour
                     Debug.LogWarning("API session check was unavailable; continuing with the saved session and local wallet cache.");
                 }
             }
+        }
+
+        // Map loading scenes do not contain the login form. If the saved session is
+        // missing or expired, send the player to the authentication LoadingScene.
+        if (!authenticated && authPanel == null)
+        {
+            SceneLoader.Load("LoadingScene");
+            yield break;
         }
 
         // A fresh login always lands in the main menu. A saved route is only honored for

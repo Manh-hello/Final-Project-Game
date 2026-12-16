@@ -93,3 +93,11 @@ npm run db:seed
 - Build `Assembly-CSharp.csproj` thành công, 0 lỗi và 119 cảnh báo có sẵn về DTO/serialization và API obsolete. `git diff --check` sạch, chỉ còn nhắc chuyển line ending LF/CRLF.
 - API đã chạy tại localhost:3000; health check trả `200 {"status":"ok"}`. Play test bắt đầu ở `LoadingScene`, đăng nhập bằng tài khoản kiểm thử được người dùng cung cấp, đi tới MainMenu → PlayerScene → quay lại MainMenu: số coin/gem giữ `0/0`, tên hồ sơ và thú Sói vẫn đúng. Chọn thẻ Sa mạc cập nhật `MapInfoGroup` thành Sa mạc tử địa, trạng thái CHƯA MỞ, Slime ×10 và thưởng 120 EXP/250 vàng.
 - Unity Console không có Error/Exception hoặc Warning mới trong lượt Play test. Đã dừng Play Mode; Editor đang ở `LoadingScene`. Chưa kiểm thử luồng session/thắng-thua trong trận hoặc xác minh PATCH map cho lựa chọn Sa mạc trên server.
+
+## Sửa nút Khám Phá và scene loading map — 2026-12-16
+
+- Tái hiện từ LoadingScene: bấm Khám Phá chuyển sang `LoadingMap1Scene` nhưng dừng tại đó; Console báo `NullReferenceException` trong `LoadingScreen.ApplyMode()` vì scene loading map không có `authPanel` và các field của form đăng nhập.
+- `LoadingScreen` nay chỉ cấu hình form khi scene có `authPanel`; nếu scene loading map không có phiên hợp lệ thì chuyển sang `LoadingScene` để đăng nhập. `MainMenuMapSelector` định tuyến map 1/2/3 lần lượt qua `LoadingMap1Scene`, `LoadingMap2Scene`, `LoadingMap3Scene`; hai scene mới đã được thêm vào Build Settings.
+- Build C#: 0 lỗi, 119 cảnh báo serialization/API obsolete hiện có. API `/health`: 200.
+- Play test từ LoadingScene: MainMenu → bấm Khám Phá map 1 → LoadingMap1Scene → GamePlayMap1; thành công. Console sau khi xóa lỗi tái hiện: 0 Error, 0 Warning. Editor đã dừng Play Mode và quay lại LoadingScene.
+- Chưa Play test map 2/3 vì chúng đang khóa trên tài khoản test; cần mở khóa qua trận map 1/session API trước. Giai đoạn 1 session start/finish vẫn chưa được nối.
