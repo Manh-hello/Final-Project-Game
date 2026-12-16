@@ -20,6 +20,12 @@ public class GameManager : MonoBehaviour
         if (player) player.OnDied += GameOver;
     }
 
+    void OnDisable()
+    {
+        if (player) player.OnDied -= GameOver;
+        Time.timeScale = 1f;
+    }
+
     void Update()
     {
         var k = Keyboard.current;
@@ -39,5 +45,11 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ReturnToHub()
+    {
+        Time.timeScale = 1f;
+        SceneLoader.Load("MainMenu");
     }
 }

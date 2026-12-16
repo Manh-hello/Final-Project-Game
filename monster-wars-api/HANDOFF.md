@@ -110,3 +110,12 @@ npm run db:seed
 - Play test sau chỉnh sửa, bắt đầu ở `LoadingScene`: vào MainMenu → Khám Phá Rừng nguyên sinh → `LoadingMap1Scene` → `GamePlayMap1`; Console không có Error/Warning mới. Editor đã dừng Play Mode và trở về `LoadingScene`.
 - Không thể xác minh route map 2/3 trong Play vì dữ liệu tiến trình hiện khóa chúng; không bỏ qua khóa để giả lập mở. API `/health` timeout; khi thử `npm run dev`, Node báo `EADDRINUSE` nên dừng nodemon do phiên này mở và không chạy thêm instance. Chưa xác định được tiến trình đang giữ cổng 3000.
 - Việc còn lại: khôi phục API cổng 3000, mở khóa map 2/3 qua trận/session thật rồi Play test từng cặp loading/gameplay. Giai đoạn nối session start/finish vẫn chưa hoàn thành.
+
+## Chuyển gameplay vào GamePlayMap1 — 2026-12-16
+
+- Nguyên nhân: `GamePlayMap1` trước đó chỉ có điều khiển và skill; `GameManager`, `EnemySpawner`, `Health`, `Mana`, tag `Player`, HUD máu/mana và màn kết quả nằm ở `GameLogicTest`. Map thật vì thế không có quái hay điều kiện thắng/thua.
+- Tạo lệnh Editor `Monster Wars > Gameplay > Set up GamePlayMap1` trong `Assets/Editor/GamePlayMap1GameplaySetup.cs`. Lệnh chép các HUD/màn kết quả hiện có sang `GameCanvas`, gắn `Health`/`Mana` và tag `Player`, cấu hình `GameplaySystems` với `Enemy_Slime` (10 con, tối đa 4 cùng lúc; khớp seed map 1), rồi nối `GameManager` với người chơi, spawner và panel. Giữ `GameLogicTest` nguyên vẹn.
+- `GameManager` bỏ đăng ký sự kiện chết khi bị tắt, luôn khôi phục `Time.timeScale` khi rời scene, và có `ReturnToHub()` để nút panel có thể về MainMenu.
+- Build `Assembly-CSharp.csproj --no-restore`: 0 lỗi, 119 cảnh báo cũ về serialization/API obsolete. Unity biên dịch Editor utility không còn lỗi.
+- Play test từ `LoadingScene`: đăng nhập thành công → MainMenu → LoadingMap1Scene → GamePlayMap1. HUD bắt đầu ở 100/100 HP và mana; Slime spawn, gây sát thương, HP xuống 0 và màn Game Over hiện. Console trong lượt gameplay không có Error/Exception mới. Dừng Play đưa Editor về `LoadingScene`.
+- Chưa xác nhận phím `R` bằng automation sau Game Over; server session start/finish, tính thưởng và kết quả win còn chưa nối. Bước tiếp theo là nối `GameManager`/`EnemyAI`/`EnemySpawner` với API session rồi kiểm tra thắng, thua, restart và dữ liệu thưởng trên server.
