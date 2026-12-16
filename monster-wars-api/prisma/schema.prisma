@@ -1,0 +1,541 @@
+// =====================================================================
+//  QUÁI THÚ ĐẠI CHIẾN - Prisma schema (MySQL 8)
+//  Quyết định thiết kế đã chốt:
+//   - KHÔNG sở hữu trùng thú  -> UserPet @@unique([userId, petId])
+//   - Vật phẩm XẾP CHỒNG      -> UserItem PK (userId, itemId) + quantity
+// =====================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------ ENUMS --------------------------------
+
+enum UserRole {
+  player
+  admin
+}
+
+enum Rarity {
+  common
+  rare
+  epic
+  legendary
+}
+
+enum ItemCategory {
+  consumable
+  equipment
+  evolution_stone
+  material
+}
+
+enum ItemEffect {
+  none
+  heal_hp
+  restore_mana
+  grant_exp
+  upgrade
+  evolve
+}
+
+enum SessionStatus {
+  playing
+  win
+  lose
+  abandoned
+}
+
+enum QuestPeriod {
+  once
+  daily
+  weekly
+}
+
+enum QuestObjective {
+  kill_monsters
+  win_matches
+  play_matches
+  collect_item
+  evolve_pet
+  reach_level
+}
+
+enum AchievementMetric {
+  total_kills
+  total_wins
+  total_matches
+  pets_owned
+  total_exp
+  playtime_sec
+  maps_cleared
+}
+
+enum Currency {
+  gold
+  gems
+}
+
+enum LedgerReason {
+  match_reward
+  quest
+  achievement
+  evolve
+  upgrade
+  shop
+  admin
+}
+
+// ------------------------- PHASE 1A: TÀI KHOẢN -----------------------
+
+model User {
+  id           Int       @id @default(autoincrement()) @db.UnsignedInt
+  username     String    @unique @db.VarChar(30)
+  email        String    @unique @db.VarChar(255)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  role         UserRole  @default(player)
+  isBanned     Boolean   @default(false) @map("is_banned")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.DateTime(0)
+  lastLoginAt  DateTime? @map("last_login_at") @db.DateTime(0)
+
+  refreshTokens RefreshToken[]
+  profile       PlayerProfile?
+  pets          UserPet[]
+  items         UserItem[]
+  maps          UserMap[]
+  sessions      GameSession[]
+  quests        UserQuest[]
+  achievements  UserAchievement[]
+  monsterKills  UserMonsterKill[]
+  ledger        CurrencyLedger[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  userId    Int      @map("user_id") @db.UnsignedInt
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime @map("expires_at") @db.DateTime(0)
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_rt_user")
+  @@map("refresh_tokens")
+}
+
+model PlayerProfile {
+  userId            Int      @id @map("user_id") @db.UnsignedInt
+  displayName       String   @map("display_name") @db.VarChar(30)
+  gold              BigInt   @default(0) @db.UnsignedBigInt
+  gems              Int      @default(0) @db.UnsignedInt
+  totalExp          BigInt   @default(0) @map("total_exp") @db.UnsignedBigInt
+  rankPoints        Int      @default(0) @map("rank_points") @db.UnsignedInt
+  totalMatches      Int      @default(0) @map("total_matches") @db.UnsignedInt
+  totalWins         Int      @default(0) @map("total_wins") @db.UnsignedInt
+  totalKills        Int      @default(0) @map("total_kills") @db.UnsignedInt
+  totalPlaytimeSec  Int      @default(0) @map("total_playtime_sec") @db.UnsignedInt
+  selectedUserPetId BigInt?  @map("selected_user_pet_id") @db.UnsignedBigInt
+  lastMapId         Int?     @map("last_map_id") @db.UnsignedInt
+  musicVolume       Int      @default(80) @map("music_volume") @db.UnsignedTinyInt
+  sfxVolume         Int      @default(80) @map("sfx_volume") @db.UnsignedTinyInt
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  selectedUserPet UserPet? @relation("SelectedPet", fields: [selectedUserPetId], references: [id], onDelete: SetNull)
+  lastMap         GameMap? @relation("LastMap", fields: [lastMapId], references: [id], onDelete: SetNull)
+
+  @@map("player_profiles")
+}
+
+// ------------------------- PHASE 2A: VẬT PHẨM ------------------------
+
+model Item {
+  id          Int          @id @default(autoincrement()) @db.UnsignedInt
+  code        String       @unique @db.VarChar(50)
+  nameVi      String       @map("name_vi") @db.VarChar(100)
+  description String?      @db.VarChar(255)
+  category    ItemCategory
+  effectType  ItemEffect   @default(none) @map("effect_type")
+  effectValue Int          @default(0) @map("effect_value")
+  rarity      Rarity       @default(common)
+  maxStack    Int          @default(999) @map("max_stack") @db.UnsignedInt
+  sellPrice   Int          @default(0) @map("sell_price") @db.UnsignedInt
+  isActive    Boolean      @default(true) @map("is_active")
+
+  evolutionsUsing PetEvolution[]
+  drops           MonsterDrop[]
+  userItems       UserItem[]
+  sessionDrops    GameSessionDrop[]
+  questRewards    Quest[]
+  achRewards      Achievement[]
+
+  @@map("items")
+}
+
+// ------------------- PHASE 1B: DANH MỤC THÚ / MAP / QUÁI -------------
+
+model Pet {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  code         String  @unique @db.VarChar(50)
+  nameVi       String  @map("name_vi") @db.VarChar(100)
+  element      String? @db.VarChar(20)
+  rarity       Rarity  @default(common)
+  baseHp       Int     @default(100) @map("base_hp") @db.UnsignedInt
+  baseMana     Int     @default(100) @map("base_mana") @db.UnsignedInt
+  manaRegen    Decimal @default(5.00) @map("mana_regen") @db.Decimal(5, 2)
+  moveSpeed    Decimal @default(6.00) @map("move_speed") @db.Decimal(5, 2)
+  hpPerLevel   Int     @default(10) @map("hp_per_level") @db.UnsignedInt
+  manaPerLevel Int     @default(5) @map("mana_per_level") @db.UnsignedInt
+  maxEvolution Int     @default(3) @map("max_evolution") @db.UnsignedTinyInt
+  isStarter    Boolean @default(false) @map("is_starter")
+  isActive     Boolean @default(true) @map("is_active")
+
+  evolutions PetEvolution[]
+  skills     PetSkill[]
+  userPets   UserPet[]
+
+  @@map("pets")
+}
+
+model PetEvolution {
+  petId          Int     @map("pet_id") @db.UnsignedInt
+  stage          Int     @db.UnsignedTinyInt
+  nameVi         String? @map("name_vi") @db.VarChar(100)
+  statMultiplier Decimal @default(1.00) @map("stat_multiplier") @db.Decimal(4, 2)
+  requiredLevel  Int     @default(1) @map("required_level") @db.UnsignedSmallInt
+  goldCost       Int     @default(0) @map("gold_cost") @db.UnsignedInt
+  stoneItemId    Int?    @map("stone_item_id") @db.UnsignedInt
+  stoneQty       Int     @default(0) @map("stone_qty") @db.UnsignedInt
+
+  pet   Pet   @relation(fields: [petId], references: [id], onDelete: Cascade)
+  stone Item? @relation(fields: [stoneItemId], references: [id])
+
+  @@id([petId, stage])
+  @@map("pet_evolutions")
+}
+
+model GameMap {
+  id               Int     @id @default(autoincrement()) @db.UnsignedInt
+  code             String  @unique @db.VarChar(50)
+  loadingScene     String? @map("loading_scene") @db.VarChar(50)
+  nameVi           String  @map("name_vi") @db.VarChar(100)
+  biome            String  @db.VarChar(30)
+  description      String? @db.VarChar(255)
+  dangerLevel      Int     @default(1) @map("danger_level") @db.UnsignedTinyInt
+  recommendedLevel Int     @default(1) @map("recommended_level") @db.UnsignedSmallInt
+  unlockMapId      Int?    @map("unlock_map_id") @db.UnsignedInt
+  rewardGold       Int     @default(0) @map("reward_gold") @db.UnsignedInt
+  rewardExp        Int     @default(0) @map("reward_exp") @db.UnsignedInt
+  sortOrder        Int     @default(0) @map("sort_order")
+  isActive         Boolean @default(true) @map("is_active")
+
+  unlockMap   GameMap?        @relation("MapUnlock", fields: [unlockMapId], references: [id])
+  unlocks     GameMap[]       @relation("MapUnlock")
+  mapMonsters MapMonster[]
+  userMaps    UserMap[]
+  sessions    GameSession[]
+  lastMapOf   PlayerProfile[] @relation("LastMap")
+
+  @@map("maps")
+}
+
+model Monster {
+  id             Int     @id @default(autoincrement()) @db.UnsignedInt
+  code           String  @unique @db.VarChar(50)
+  nameVi         String  @map("name_vi") @db.VarChar(100)
+  maxHp          Int     @default(100) @map("max_hp") @db.UnsignedInt
+  attackDamage   Int     @default(10) @map("attack_damage") @db.UnsignedInt
+  attackCooldown Decimal @default(1.00) @map("attack_cooldown") @db.Decimal(5, 2)
+  patrolSpeed    Decimal @default(1.50) @map("patrol_speed") @db.Decimal(5, 2)
+  chaseSpeed     Decimal @default(3.00) @map("chase_speed") @db.Decimal(5, 2)
+  detectRange    Decimal @default(6.00) @map("detect_range") @db.Decimal(5, 2)
+  expReward      Int     @default(5) @map("exp_reward") @db.UnsignedInt
+  goldReward     Int     @default(2) @map("gold_reward") @db.UnsignedInt
+  isActive       Boolean @default(true) @map("is_active")
+
+  mapMonsters MapMonster[]
+  drops       MonsterDrop[]
+  kills       UserMonsterKill[]
+
+  @@map("monsters")
+}
+
+model MapMonster {
+  mapId         Int     @map("map_id") @db.UnsignedInt
+  monsterId     Int     @map("monster_id") @db.UnsignedInt
+  totalToSpawn  Int     @default(10) @map("total_to_spawn") @db.UnsignedSmallInt
+  maxAlive      Int     @default(4) @map("max_alive") @db.UnsignedSmallInt
+  spawnInterval Decimal @default(2.00) @map("spawn_interval") @db.Decimal(5, 2)
+
+  map     GameMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  monster Monster @relation(fields: [monsterId], references: [id], onDelete: Cascade)
+
+  @@id([mapId, monsterId])
+  @@map("map_monsters")
+}
+
+model MonsterDrop {
+  id        Int     @id @default(autoincrement()) @db.UnsignedInt
+  monsterId Int     @map("monster_id") @db.UnsignedInt
+  itemId    Int     @map("item_id") @db.UnsignedInt
+  dropRate  Decimal @map("drop_rate") @db.Decimal(5, 4)
+  minQty    Int     @default(1) @map("min_qty") @db.UnsignedSmallInt
+  maxQty    Int     @default(1) @map("max_qty") @db.UnsignedSmallInt
+
+  monster Monster @relation(fields: [monsterId], references: [id], onDelete: Cascade)
+  item    Item    @relation(fields: [itemId], references: [id])
+
+  @@unique([monsterId, itemId], map: "uq_drop")
+  @@map("monster_drops")
+}
+
+// --------------------------- PHASE 2B: KỸ NĂNG ------------------------
+
+model Skill {
+  id           Int     @id @default(autoincrement()) @db.UnsignedInt
+  code         String  @unique @db.VarChar(50)
+  nameVi       String  @map("name_vi") @db.VarChar(100)
+  description  String? @db.VarChar(255)
+  damage       Int     @default(10) @db.UnsignedInt
+  manaCost     Int     @default(10) @map("mana_cost") @db.UnsignedInt
+  cooldown     Decimal @default(2.00) @db.Decimal(5, 2)
+  speed        Decimal @default(8.00) @db.Decimal(5, 2)
+  lifeTime     Decimal @default(1.00) @map("life_time") @db.Decimal(5, 2)
+  pierceEnemy  Boolean @default(false) @map("pierce_enemy")
+  effectPrefab String? @map("effect_prefab") @db.VarChar(100)
+
+  petSkills     PetSkill[]
+  userPetSkills UserPetSkill[]
+
+  @@map("skills")
+}
+
+model PetSkill {
+  petId       Int @map("pet_id") @db.UnsignedInt
+  skillId     Int @map("skill_id") @db.UnsignedInt
+  slotIndex   Int @map("slot_index") @db.UnsignedTinyInt
+  unlockStage Int @default(1) @map("unlock_stage") @db.UnsignedTinyInt
+
+  pet   Pet   @relation(fields: [petId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id])
+
+  @@id([petId, skillId])
+  @@unique([petId, slotIndex], map: "uq_pet_slot")
+  @@map("pet_skills")
+}
+
+// ------------------ PHASE 1C: DỮ LIỆU NGƯỜI CHƠI ----------------------
+
+model UserPet {
+  id             BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  userId         Int      @map("user_id") @db.UnsignedInt
+  petId          Int      @map("pet_id") @db.UnsignedInt
+  nickname       String?  @db.VarChar(30)
+  level          Int      @default(1) @db.UnsignedSmallInt
+  exp            Int      @default(0) @db.UnsignedInt
+  evolutionStage Int      @default(1) @map("evolution_stage") @db.UnsignedTinyInt
+  acquiredAt     DateTime @default(now()) @map("acquired_at") @db.DateTime(0)
+
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pet        Pet             @relation(fields: [petId], references: [id])
+  skills     UserPetSkill[]
+  sessions   GameSession[]
+  selectedBy PlayerProfile[] @relation("SelectedPet")
+
+  // KHÔNG sở hữu trùng: mỗi người chơi chỉ có 1 con cho mỗi loài thú
+  @@unique([userId, petId], map: "uq_user_pet")
+  @@map("user_pets")
+}
+
+model UserPetSkill {
+  userPetId BigInt @map("user_pet_id") @db.UnsignedBigInt
+  skillId   Int    @map("skill_id") @db.UnsignedInt
+  level     Int    @default(1) @db.UnsignedTinyInt
+
+  userPet UserPet @relation(fields: [userPetId], references: [id], onDelete: Cascade)
+  skill   Skill   @relation(fields: [skillId], references: [id])
+
+  @@id([userPetId, skillId])
+  @@map("user_pet_skills")
+}
+
+// Vật phẩm XẾP CHỒNG: 1 dòng / (người chơi, vật phẩm), số lượng trong `quantity`
+model UserItem {
+  userId   Int @map("user_id") @db.UnsignedInt
+  itemId   Int @map("item_id") @db.UnsignedInt
+  quantity Int @default(0) @db.UnsignedInt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@id([userId, itemId])
+  @@map("user_items")
+}
+
+model UserMap {
+  userId         Int       @map("user_id") @db.UnsignedInt
+  mapId          Int       @map("map_id") @db.UnsignedInt
+  isUnlocked     Boolean   @default(false) @map("is_unlocked")
+  bestTimeSec    Int?      @map("best_time_sec") @db.UnsignedInt
+  timesPlayed    Int       @default(0) @map("times_played") @db.UnsignedInt
+  timesWon       Int       @default(0) @map("times_won") @db.UnsignedInt
+  firstClearedAt DateTime? @map("first_cleared_at") @db.DateTime(0)
+
+  user User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  map  GameMap @relation(fields: [mapId], references: [id])
+
+  @@id([userId, mapId])
+  @@map("user_maps")
+}
+
+model GameSession {
+  id          BigInt        @id @default(autoincrement()) @db.UnsignedBigInt
+  userId      Int           @map("user_id") @db.UnsignedInt
+  mapId       Int           @map("map_id") @db.UnsignedInt
+  userPetId   BigInt        @map("user_pet_id") @db.UnsignedBigInt
+  status      SessionStatus @default(playing)
+  kills       Int           @default(0) @db.UnsignedInt
+  expGained   Int           @default(0) @map("exp_gained") @db.UnsignedInt
+  goldGained  Int           @default(0) @map("gold_gained") @db.UnsignedInt
+  durationSec Int           @default(0) @map("duration_sec") @db.UnsignedInt
+  startedAt   DateTime      @default(now()) @map("started_at") @db.DateTime(0)
+  endedAt     DateTime?     @map("ended_at") @db.DateTime(0)
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  map     GameMap           @relation(fields: [mapId], references: [id])
+  userPet UserPet           @relation(fields: [userPetId], references: [id])
+  drops   GameSessionDrop[]
+
+  @@index([userId, startedAt], map: "idx_gs_user")
+  @@index([mapId, status, durationSec], map: "idx_gs_speedrun")
+  @@map("game_sessions")
+}
+
+model GameSessionDrop {
+  sessionId BigInt @map("session_id") @db.UnsignedBigInt
+  itemId    Int    @map("item_id") @db.UnsignedInt
+  quantity  Int    @default(1) @db.UnsignedInt
+
+  session GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  item    Item        @relation(fields: [itemId], references: [id])
+
+  @@id([sessionId, itemId])
+  @@map("game_session_drops")
+}
+
+// ------------- PHASE 3: NHIỆM VỤ / THÀNH TỰU / SỔ QUÁI / SỔ CÁI -------
+
+model Quest {
+  id             Int            @id @default(autoincrement()) @db.UnsignedInt
+  code           String         @unique @db.VarChar(50)
+  title          String         @db.VarChar(150)
+  description    String?        @db.VarChar(255)
+  period         QuestPeriod    @default(daily)
+  objective      QuestObjective
+  objectiveRefId Int?           @map("objective_ref_id") @db.UnsignedInt
+  targetValue    Int            @map("target_value") @db.UnsignedInt
+  rewardGold     Int            @default(0) @map("reward_gold") @db.UnsignedInt
+  rewardGems     Int            @default(0) @map("reward_gems") @db.UnsignedInt
+  rewardExp      Int            @default(0) @map("reward_exp") @db.UnsignedInt
+  rewardItemId   Int?           @map("reward_item_id") @db.UnsignedInt
+  rewardItemQty  Int            @default(0) @map("reward_item_qty") @db.UnsignedInt
+  isActive       Boolean        @default(true) @map("is_active")
+
+  rewardItem Item?       @relation(fields: [rewardItemId], references: [id])
+  userQuests UserQuest[]
+
+  @@map("quests")
+}
+
+model UserQuest {
+  id        BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  userId    Int         @map("user_id") @db.UnsignedInt
+  questId   Int         @map("quest_id") @db.UnsignedInt
+  periodKey String      @map("period_key") @db.VarChar(12)
+  progress  Int         @default(0) @db.UnsignedInt
+  status    QuestStatus @default(in_progress)
+  claimedAt DateTime?   @map("claimed_at") @db.DateTime(0)
+  updatedAt DateTime    @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quest Quest @relation(fields: [questId], references: [id])
+
+  @@unique([userId, questId, periodKey], map: "uq_user_quest")
+  @@map("user_quests")
+}
+
+enum QuestStatus {
+  in_progress
+  completed
+  claimed
+}
+
+model Achievement {
+  id            Int               @id @default(autoincrement()) @db.UnsignedInt
+  code          String            @unique @db.VarChar(50)
+  nameVi        String            @map("name_vi") @db.VarChar(150)
+  description   String?           @db.VarChar(255)
+  metric        AchievementMetric
+  targetValue   Int               @map("target_value") @db.UnsignedInt
+  rewardGold    Int               @default(0) @map("reward_gold") @db.UnsignedInt
+  rewardGems    Int               @default(0) @map("reward_gems") @db.UnsignedInt
+  rewardItemId  Int?              @map("reward_item_id") @db.UnsignedInt
+  rewardItemQty Int               @default(0) @map("reward_item_qty") @db.UnsignedInt
+  sortOrder     Int               @default(0) @map("sort_order")
+
+  rewardItem Item?             @relation(fields: [rewardItemId], references: [id])
+  users      UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  userId        Int       @map("user_id") @db.UnsignedInt
+  achievementId Int       @map("achievement_id") @db.UnsignedInt
+  progress      Int       @default(0) @db.UnsignedInt
+  unlockedAt    DateTime? @map("unlocked_at") @db.DateTime(0)
+  claimedAt     DateTime? @map("claimed_at") @db.DateTime(0)
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@id([userId, achievementId])
+  @@map("user_achievements")
+}
+
+model UserMonsterKill {
+  userId        Int       @map("user_id") @db.UnsignedInt
+  monsterId     Int       @map("monster_id") @db.UnsignedInt
+  kills         Int       @default(0) @db.UnsignedInt
+  firstKilledAt DateTime? @map("first_killed_at") @db.DateTime(0)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monster Monster @relation(fields: [monsterId], references: [id])
+
+  @@id([userId, monsterId])
+  @@map("user_monster_kills")
+}
+
+model CurrencyLedger {
+  id           BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  userId       Int          @map("user_id") @db.UnsignedInt
+  currency     Currency
+  amount       Int
+  balanceAfter BigInt       @map("balance_after") @db.UnsignedBigInt
+  reason       LedgerReason
+  refId        BigInt?      @map("ref_id") @db.UnsignedBigInt
+  createdAt    DateTime     @default(now()) @map("created_at") @db.DateTime(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], map: "idx_cl_user")
+  @@map("currency_ledger")
+}

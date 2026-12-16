@@ -1,0 +1,540 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>Loads backend data into the text and hit areas already placed in each scene.</summary>
+public sealed class ApiSceneController : MonoBehaviour
+{
+    static ApiSceneController active;
+    MonsterWarsApiClient api;
+    string scene;
+    string category = "consumable";
+    string status = "";
+    readonly List<Quest> quests = new List<Quest>();
+    readonly List<Achievement> achievements = new List<Achievement>();
+    readonly List<Item> items = new List<Item>();
+    readonly List<Pet> pets = new List<Pet>();
+    long selectedPetId;
+    int selectedIndex;
+    int page;
+
+    [Serializable] class PetList { public string selectedUserPetId; public Pet[] pets; }
+    [Serializable] class Pet { public string id; public string code; public string nameVi; public string nickname; public int level; public int exp; public int evolutionStage; public string element; public PetStats stats; public PetSkill[] skills; public NextEvolution nextEvolution; }
+    [Serializable] class PetStats { public int maxHp; public int maxMana; public float manaRegen; public float moveSpeed; }
+    [Serializable] class PetSkill { public string nameVi; public string description; public bool unlocked; public int level; }
+    [Serializable] class NextEvolution { public int stage; public string nameVi; public int requiredLevel; public int goldCost; public int stoneQty; }
+    [Serializable] class QuestList { public Quest[] quests; }
+    [Serializable] class Quest { public int id; public string title; public string description; public int progress; public int target; public string status; public Reward reward; }
+    [Serializable] class AchievementList { public int unlocked; public int total; public Achievement[] achievements; }
+    [Serializable] class Achievement { public int id; public string nameVi; public string description; public int progress; public int target; public bool unlocked; public bool claimed; public Reward reward; }
+    [Serializable] class Reward { public int gold; public int gems; public int exp; }
+    [Serializable] class ItemList { public Item[] items; }
+    [Serializable] class Item { public string code; public string nameVi; public string description; public int quantity; public string category; public string effectType; }
+    [Serializable] class ProfileResult { public User user; public Profile profile; public Stats stats; }
+    [Serializable] class User { public string username; }
+    [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public int gold; public int gems; }
+    [Serializable] class Stats
+    {
+        public int petsOwned; public int achievementsUnlocked; public int achievementsTotal;
+        public int totalKills; public int totalWins; public int totalMatches; public int totalPlaytimeSec;
+        public string bestMapName; public int bestTimeSec; public string currentMapName;
+    }
+    [Serializable] class UseItem { public string itemCode; public int quantity; public long userPetId; }
+    [Serializable] class SelectPet { public long userPetId; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Install()
+    {
+        if (active != null) return;
+        var go = new GameObject("ApiSceneController");
+        active = go.AddComponent<ApiSceneController>();
+        DontDestroyOnLoad(go);
+    }
+
+    void OnEnable() => SceneManager.sceneLoaded += OnScene;
+    void OnDisable() => SceneManager.sceneLoaded -= OnScene;
+    void Start() { api = MonsterWarsApiClient.Ensure(); LoadScene(SceneManager.GetActiveScene().name); }
+    void OnScene(Scene loaded, LoadSceneMode mode) => LoadScene(loaded.name);
+
+    void LoadScene(string name)
+    {
+        scene = name;
+        status = "";
+        selectedIndex = 0;
+        page = 0;
+        api = MonsterWarsApiClient.Ensure();
+        if (scene == "MainMenu") return;
+        if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
+
+        if (scene == "ProfileScene") StartCoroutine(LoadProfile());
+        else if (scene == "PlayerScene") StartCoroutine(LoadPets());
+        else if (scene == "QuestScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadQuests()); }
+        else if (scene == "AchievementScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadAchievements()); }
+        else if (scene == "InventoryScene") { BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
+    }
+
+    IEnumerator Fetch(string path, Action<string> success)
+    {
+        yield return api.Request("GET", path, null, success, HandleApiError);
+    }
+
+    IEnumerator LoadProfile()
+    {
+        yield return Fetch("/api/me", raw =>
+        {
+            var x = JsonUtility.FromJson<ProfileResult>(raw);
+            if (x?.profile == null) { ShowStatus("Không đọc được hồ sơ."); return; }
+            long.TryParse(x.profile.totalExp, out var totalExp);
+            SetText("NameText", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
+            SetText("CharName", string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName);
+            SetText("LevelText", "Lv." + x.profile.level);
+            SetText("CoinText ", x.profile.gold.ToString("N0"));
+            SetText("GemText", x.profile.gems.ToString("N0"));
+            SetText("StatRank", "Hạng: " + (x.profile.rank ?? "Đồng III"));
+            SetText("StatPets", $"Thú sở hữu: {x.stats?.petsOwned ?? 0}");
+            SetText("StatAchievement", $"Thành tựu: {x.stats?.achievementsUnlocked ?? 0} / {x.stats?.achievementsTotal ?? 0}");
+            SetText("StatWins", $"Trận thắng: {x.stats?.totalWins ?? 0}");
+            SetText("StatKills", $"Quái đã hạ: {x.stats?.totalKills ?? 0}");
+            SetText("StatScore", $"Tổng EXP: {totalExp:N0}");
+            SetText("StatPlayTime", $"Thời gian chơi: {FormatPlayTime(x.stats?.totalPlaytimeSec ?? 0)}");
+            SetText("StatBestMap", "Map cao nhất: " + (x.stats?.bestMapName ?? "Chưa có"));
+            SetText("StatBestTime", (x.stats?.bestTimeSec ?? 0) > 0
+                ? "Kỷ lục: " + TimeSpan.FromSeconds(x.stats.bestTimeSec).ToString(@"mm\:ss")
+                : "Kỷ lục: --:--");
+            SetText("StatMap", "Khu vực: " + (x.stats?.currentMapName ?? "Chưa có"));
+        });
+    }
+
+    IEnumerator LoadPets()
+    {
+        yield return Fetch("/api/pets", raw =>
+        {
+            var x = JsonUtility.FromJson<PetList>(raw);
+            pets.Clear();
+            if (x?.pets != null) pets.AddRange(x.pets);
+            long.TryParse(x?.selectedUserPetId, out selectedPetId);
+            RenderPetList();
+        });
+    }
+
+    IEnumerator LoadQuests()
+    {
+        yield return Fetch("/api/quests", raw =>
+        {
+            var x = JsonUtility.FromJson<QuestList>(raw);
+            quests.Clear();
+            if (x?.quests != null) quests.AddRange(x.quests);
+            RenderQuestPage();
+        });
+    }
+
+    IEnumerator LoadAchievements()
+    {
+        yield return Fetch("/api/achievements", raw =>
+        {
+            var x = JsonUtility.FromJson<AchievementList>(raw);
+            achievements.Clear();
+            if (x?.achievements != null) achievements.AddRange(x.achievements);
+            RenderAchievementPage();
+        });
+    }
+
+    IEnumerator LoadItems()
+    {
+        yield return Fetch("/api/inventory?category=" + category, raw =>
+        {
+            var x = JsonUtility.FromJson<ItemList>(raw);
+            items.Clear();
+            if (x?.items != null) items.AddRange(x.items);
+            RenderInventory();
+        });
+    }
+
+    IEnumerator LoadInventoryWallet()
+    {
+        yield return Fetch("/api/me", raw =>
+        {
+            var x = JsonUtility.FromJson<ProfileResult>(raw);
+            if (x?.profile == null) return;
+            SetText("CoinText ", x.profile.gold.ToString("N0"));
+            SetText("GemText", x.profile.gems.ToString("N0"));
+        });
+    }
+
+    void RenderPetList()
+    {
+        var group = FindRect("ProfileBG");
+        if (group != null)
+        {
+            ClearGenerated(group, "ApiPet_");
+            int shown = Mathf.Min(pets.Count, 5);
+            for (int i = 0; i < shown; i++)
+            {
+                var pet = pets[i];
+                long.TryParse(pet.id, out var petId);
+                int index = i;
+                string label = $"{DisplayPetName(pet)}   Lv.{pet.level}   EXP {pet.exp}";
+                float top = 0.715f - i * 0.12f;
+                var button = CreateTextHitArea(group, "ApiPet_" + i, label, new Vector2(0.045f, top - 0.045f), new Vector2(0.29f, top + 0.045f), 22);
+                button.onClick.AddListener(() => SelectPetAt(index));
+                if (petId == selectedPetId) button.GetComponentInChildren<TMP_Text>().color = new Color(1f, 0.84f, 0.25f);
+            }
+        }
+        Pet selected = pets.Find(p => { long.TryParse(p.id, out var id); return id == selectedPetId; }) ?? (pets.Count > 0 ? pets[0] : null);
+        if (selected != null)
+        {
+            SetText("CharName", DisplayPetName(selected));
+            SetText("CharLevel", "Lv. " + selected.level);
+            SetText("TitleText", "THÚ CỦA TÔI");
+            var skill = selected.skills != null && selected.skills.Length > 0 ? selected.skills[0] : null;
+            SetText("SkillName", skill != null ? skill.nameVi : "Chưa có kỹ năng");
+            SetText("SkillDesc", skill != null
+                ? $"{skill.description}\nHP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}"
+                : $"HP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}");
+            Button equip = FindButton("EquipButton");
+            if (equip != null) { equip.onClick.RemoveAllListeners(); equip.onClick.AddListener(() => SelectPetAt(pets.IndexOf(selected))); }
+            Button evolve = FindButton("EvolveButton");
+            if (evolve != null)
+            {
+                evolve.onClick.RemoveAllListeners();
+                evolve.interactable = selected.nextEvolution != null && selected.level >= selected.nextEvolution.requiredLevel;
+                evolve.onClick.AddListener(() => StartCoroutine(EvolvePet(selected)));
+            }
+        }
+        else ShowStatus("Tài khoản chưa có thú.");
+    }
+
+    void SelectPetAt(int index)
+    {
+        if (index < 0 || index >= pets.Count) return;
+        long.TryParse(pets[index].id, out var id);
+        StartCoroutine(api.Request("PUT", "/api/pets/selected", JsonUtility.ToJson(new SelectPet { userPetId = id }),
+            _ => { selectedPetId = id; RenderPetList(); }, HandleApiError));
+    }
+
+    IEnumerator EvolvePet(Pet selected)
+    {
+        if (selected == null || selected.nextEvolution == null) yield break;
+        yield return api.Request("POST", "/api/pets/" + selected.id + "/evolve", "{}", _ => StartCoroutine(LoadPets()), HandleApiError);
+    }
+
+    void RenderQuestPage()
+    {
+        RenderRows("AchRow", quests.Count, i =>
+        {
+            var q = quests[i];
+            return ($"{q.title}\n{q.progress}/{q.target}", () => SelectQuest(i));
+        });
+        if (quests.Count == 0) { ClearDetail("Chưa có nhiệm vụ."); return; }
+        selectedIndex = Mathf.Clamp(selectedIndex, 0, quests.Count - 1);
+        SelectQuest(selectedIndex);
+        SetText("TitleText", "NHIỆM VỤ");
+        SetText("PageText", $"{page + 1}/{Mathf.Max(1, Mathf.CeilToInt(quests.Count / 5f))}");
+    }
+
+    void SelectQuest(int index)
+    {
+        if (index < 0 || index >= quests.Count) return;
+        selectedIndex = index;
+        var q = quests[index];
+        SetText("DetailName", q.title);
+        SetText("DetailDesc", q.description);
+        SetText("DetailProgress", $"{q.progress}/{q.target}");
+        SetText("DetailReward", $"Thưởng: {q.reward?.gold ?? 0} vàng  •  {q.reward?.gems ?? 0} đá");
+        SetProgress("DetailBar", q.target <= 0 ? 0 : (float)q.progress / q.target);
+        ConfigureClaim(q.status == "completed", "Nhận thưởng", () => StartCoroutine(ClaimQuest(q.id)));
+    }
+
+    void RenderAchievementPage()
+    {
+        RenderRows("AchRow", achievements.Count, i =>
+        {
+            var a = achievements[i];
+            return ($"{a.nameVi}\n{a.progress}/{a.target}", () => SelectAchievement(i));
+        });
+        if (achievements.Count == 0) { ClearDetail("Chưa có thành tựu."); return; }
+        selectedIndex = Mathf.Clamp(selectedIndex, 0, achievements.Count - 1);
+        SelectAchievement(selectedIndex);
+        SetText("TitleText", "THÀNH TỰU");
+        SetText("PageText", $"{page + 1}/{Mathf.Max(1, Mathf.CeilToInt(achievements.Count / 5f))}");
+    }
+
+    void SelectAchievement(int index)
+    {
+        if (index < 0 || index >= achievements.Count) return;
+        selectedIndex = index;
+        var a = achievements[index];
+        SetText("DetailName", a.nameVi);
+        SetText("DetailDesc", a.description);
+        SetText("DetailProgress", $"{a.progress}/{a.target}");
+        SetText("DetailReward", $"Thưởng: {a.reward?.gold ?? 0} vàng  •  {a.reward?.gems ?? 0} đá");
+        SetProgress("DetailBar", a.target <= 0 ? 0 : (float)a.progress / a.target);
+        ConfigureClaim(a.unlocked && !a.claimed, a.claimed ? "Đã nhận" : "Nhận thưởng", () => StartCoroutine(ClaimAchievement(a.id)));
+    }
+
+    void RenderRows(string prefix, int count, Func<int, (string label, Action click)> get)
+    {
+        int start = page * 5;
+        for (int slot = 0; slot < 5; slot++)
+        {
+            var row = GameObject.Find(prefix + (slot + 1));
+            if (row == null) continue;
+            var button = row.GetComponent<Button>();
+            if (button == null) continue;
+            button.onClick.RemoveAllListeners();
+            int index = start + slot;
+            if (index >= count)
+            {
+                SetRowText(row, "");
+                button.interactable = false;
+                continue;
+            }
+            button.interactable = true;
+            var data = get(index);
+            SetRowText(row, data.label);
+            button.onClick.AddListener(() => data.click());
+        }
+    }
+
+    void SetRowText(GameObject row, string value)
+    {
+        var label = row.GetComponentInChildren<TMP_Text>(true);
+        if (label == null)
+        {
+            var rect = row.GetComponent<RectTransform>();
+            var labelObject = new GameObject("ApiRowText", typeof(RectTransform), typeof(TextMeshProUGUI));
+            labelObject.transform.SetParent(row.transform, false);
+            var r = labelObject.GetComponent<RectTransform>();
+            r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = new Vector2(24, 8); r.offsetMax = new Vector2(-24, -8);
+            label = labelObject.GetComponent<TMP_Text>();
+            label.font = TMP_Settings.defaultFontAsset; label.fontSize = 28; label.color = Color.white;
+            label.alignment = TextAlignmentOptions.MidlineLeft; label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.enableAutoSizing = true; label.fontSizeMin = 18; label.fontSizeMax = 28;
+        }
+        label.text = value;
+    }
+
+    void BindClaimButton()
+    {
+        var button = FindButton("DetailClaimButton");
+        if (button != null) button.onClick.RemoveAllListeners();
+    }
+
+    void ConfigureClaim(bool enabled, string label, Action action)
+    {
+        var button = FindButton("DetailClaimButton");
+        if (button == null) return;
+        button.onClick.RemoveAllListeners();
+        button.interactable = enabled;
+        var text = button.GetComponentInChildren<TMP_Text>(true);
+        if (text != null) text.text = label;
+        if (enabled) button.onClick.AddListener(() => action());
+    }
+
+    void BindPager()
+    {
+        var prev = FindButton("PrePage");
+        var next = FindButton("NextPage");
+        if (prev != null) { prev.onClick.RemoveAllListeners(); prev.onClick.AddListener(() => ChangePage(-1)); }
+        if (next != null) { next.onClick.RemoveAllListeners(); next.onClick.AddListener(() => ChangePage(1)); }
+    }
+
+    void ChangePage(int delta)
+    {
+        int count = scene == "QuestScene" ? quests.Count : achievements.Count;
+        int pages = Mathf.Max(1, Mathf.CeilToInt(count / 5f));
+        page = (page + delta + pages) % pages;
+        selectedIndex = page * 5;
+        if (scene == "QuestScene") RenderQuestPage(); else RenderAchievementPage();
+    }
+
+    IEnumerator ClaimQuest(int id)
+    {
+        yield return api.Request("POST", "/api/quests/" + id + "/claim", "{}", _ => { status = "Đã nhận thưởng"; StartCoroutine(LoadQuests()); }, HandleApiError);
+    }
+
+    IEnumerator ClaimAchievement(int id)
+    {
+        yield return api.Request("POST", "/api/achievements/" + id + "/claim", "{}", _ => { status = "Đã nhận thưởng"; StartCoroutine(LoadAchievements()); }, HandleApiError);
+    }
+
+    void BindInventoryCategories()
+    {
+        BindCategory("CatAll", "");
+        BindCategory("CatConsume", "consumable");
+        BindCategory("CatEquip", "equipment");
+        BindCategory("CatStone", "evolution_stone");
+        BindCategory("CatMaterial", "material");
+    }
+
+    void BindCategory(string buttonName, string value)
+    {
+        var button = FindButton(buttonName);
+        if (button == null) return;
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() => { category = value; StartCoroutine(LoadItems()); });
+    }
+
+    void RenderInventory()
+    {
+        var background = FindRect("InventoryBG");
+        if (background == null) return;
+        Transform root = background.Find("ApiItemSlots");
+        if (root == null)
+        {
+            var holder = new GameObject("ApiItemSlots", typeof(RectTransform));
+            holder.transform.SetParent(background, false); root = holder.transform;
+            var holderRect = holder.GetComponent<RectTransform>();
+            holderRect.anchorMin = Vector2.zero; holderRect.anchorMax = Vector2.one; holderRect.offsetMin = Vector2.zero; holderRect.offsetMax = Vector2.zero;
+        }
+        for (int i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject);
+        int count = Mathf.Min(items.Count, 24);
+        for (int i = 0; i < count; i++)
+        {
+            var item = items[i];
+            int index = i;
+            int col = i % 6, row = i / 6;
+            // Coordinates match the six-by-four slots drawn in BGBag.png.
+            var slot = CreateTextHitArea(root, "ApiItem_" + i, $"{item.nameVi}\nx{item.quantity}",
+                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f),
+                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f), 17, new Vector2(120, 120));
+            slot.onClick.AddListener(() => SelectItem(index));
+        }
+        OverlayText(background, "ApiItemDetailName", new Vector2(0.77f, 0.48f), new Vector2(0.97f, 0.55f), "Chọn vật phẩm", 22);
+        OverlayText(background, "ApiItemDetailDesc", new Vector2(0.77f, 0.31f), new Vector2(0.97f, 0.45f), "Thông tin vật phẩm", 18);
+        var use = FindButton("UseButton");
+        if (use == null)
+        {
+            var useSlot = CreateTextHitArea(root, "UseButton", "DÙNG", new Vector2(0.775f, 0.17f), new Vector2(0.865f, 0.24f), 22);
+            useSlot.interactable = false;
+        }
+    }
+
+    void SelectItem(int index)
+    {
+        if (index < 0 || index >= items.Count) return;
+        selectedIndex = index;
+        var item = items[index];
+        SetOverlayText("ApiItemDetailName", item.nameVi);
+        SetOverlayText("ApiItemDetailDesc", item.description);
+        var use = FindButton("UseButton");
+        if (use != null)
+        {
+            use.onClick.RemoveAllListeners();
+            use.interactable = item.effectType == "grant_exp";
+            var label = use.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = item.effectType == "grant_exp" ? "DÙNG" : "TRONG TRẬN";
+            use.onClick.AddListener(() => StartCoroutine(UseItemAt(index)));
+        }
+    }
+
+    IEnumerator UseItemAt(int index)
+    {
+        if (index < 0 || index >= items.Count) yield break;
+        var item = items[index];
+        if (item.effectType != "grant_exp") { ShowStatus("Vật phẩm này chỉ dùng được trong trận."); yield break; }
+        if (pets.Count == 0) yield return LoadPets();
+        long petId = selectedPetId;
+        if (petId == 0 && pets.Count > 0) long.TryParse(pets[0].id, out petId);
+        if (petId == 0) { ShowStatus("Cần có thú để dùng vật phẩm."); yield break; }
+        yield return api.Request("POST", "/api/inventory/use", JsonUtility.ToJson(new UseItem { itemCode = item.code, quantity = 1, userPetId = petId }),
+            _ => StartCoroutine(LoadItems()), HandleApiError);
+    }
+
+    Button CreateTextHitArea(Transform parent, string objectName, string value, Vector2 anchorMin, Vector2 anchorMax, float fontSize, Vector2? size = null)
+    {
+        var go = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
+        var rect = go.GetComponent<RectTransform>();
+        rect.anchorMin = anchorMin; rect.anchorMax = anchorMax; rect.offsetMin = Vector2.zero; rect.offsetMax = Vector2.zero;
+        if (size.HasValue && anchorMin == anchorMax) rect.sizeDelta = size.Value;
+        var image = go.GetComponent<Image>(); image.color = new Color(1, 1, 1, 0); image.raycastTarget = true;
+        var labelObject = new GameObject("Content", typeof(RectTransform), typeof(TextMeshProUGUI));
+        labelObject.transform.SetParent(go.transform, false);
+        var textRect = labelObject.GetComponent<RectTransform>(); textRect.anchorMin = Vector2.zero; textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = new Vector2(3, 3); textRect.offsetMax = new Vector2(-3, -3);
+        var text = labelObject.GetComponent<TMP_Text>(); text.font = TMP_Settings.defaultFontAsset; text.text = value;
+        text.fontSize = fontSize; text.color = Color.white; text.alignment = TextAlignmentOptions.Center;
+        text.textWrappingMode = TextWrappingModes.Normal; text.enableAutoSizing = true; text.fontSizeMin = 12; text.fontSizeMax = fontSize;
+        var button = go.GetComponent<Button>(); button.transition = Selectable.Transition.None; button.targetGraphic = image;
+        return button;
+    }
+
+    void OverlayText(RectTransform parent, string objectName, Vector2 min, Vector2 max, string value, float fontSize)
+    {
+        var existing = parent.Find(objectName);
+        if (existing != null)
+        {
+            var existingText = existing.GetComponent<TMP_Text>();
+            if (existingText != null) { existingText.text = value; return; }
+        }
+        var go = new GameObject(objectName, typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent, false);
+        var rect = go.GetComponent<RectTransform>(); rect.anchorMin = min; rect.anchorMax = max;
+        rect.offsetMin = Vector2.zero; rect.offsetMax = Vector2.zero;
+        var text = go.GetComponent<TMP_Text>(); text.font = TMP_Settings.defaultFontAsset; text.text = value;
+        text.fontSize = fontSize; text.color = Color.white; text.alignment = TextAlignmentOptions.Center;
+        text.textWrappingMode = TextWrappingModes.Normal; text.enableAutoSizing = true; text.fontSizeMin = 12; text.fontSizeMax = fontSize;
+    }
+
+    void SetOverlayText(string objectName, string value)
+    {
+        var go = GameObject.Find(objectName);
+        var text = go != null ? go.GetComponent<TMP_Text>() : null;
+        if (text != null) text.text = value ?? "";
+    }
+
+    void ClearGenerated(Transform parent, string prefix)
+    {
+        for (int i = parent.childCount - 1; i >= 0; i--)
+            if (parent.GetChild(i).name.StartsWith(prefix, StringComparison.Ordinal)) Destroy(parent.GetChild(i).gameObject);
+    }
+
+    void ClearDetail(string message)
+    {
+        SetText("DetailName", message); SetText("DetailDesc", ""); SetText("DetailProgress", ""); SetText("DetailReward", "");
+        ConfigureClaim(false, "Nhận thưởng", null);
+    }
+
+    void SetProgress(string name, float progress)
+    {
+        var go = GameObject.Find(name);
+        var image = go != null ? go.GetComponent<Image>() : null;
+        if (image != null && image.type == Image.Type.Filled) image.fillAmount = Mathf.Clamp01(progress);
+    }
+
+    void ShowStatus(string message)
+    {
+        status = message ?? "";
+        if (!string.IsNullOrEmpty(status))
+        {
+            var description = FindText("DetailDesc");
+            if (description != null) description.text = string.IsNullOrEmpty(description.text) ? status : description.text + "\n" + status;
+            else SetText("TitleText", status);
+        }
+    }
+
+    void HandleApiError(string message)
+    {
+        ShowStatus(message);
+        if (!string.IsNullOrEmpty(message) && (message.StartsWith("401:", StringComparison.Ordinal) || message.IndexOf("token", StringComparison.OrdinalIgnoreCase) >= 0))
+        {
+            api.Logout();
+            SceneManager.LoadScene("LoadingScene");
+        }
+    }
+
+    static string DisplayPetName(Pet pet) => string.IsNullOrEmpty(pet.nickname) ? (string.IsNullOrEmpty(pet.nameVi) ? pet.code : pet.nameVi) : pet.nickname;
+    static string FormatPlayTime(int seconds) => seconds < 3600
+        ? TimeSpan.FromSeconds(seconds).ToString(@"m\m\ ss\s")
+        : TimeSpan.FromSeconds(seconds).ToString(@"h\h\ mm\m");
+    static GameObject FindObject(string name) => GameObject.Find(name);
+    static RectTransform FindRect(string name) { var go = FindObject(name); return go != null ? go.GetComponent<RectTransform>() : null; }
+    static Button FindButton(string name) { var go = FindObject(name); return go != null ? go.GetComponent<Button>() : null; }
+    static TMP_Text FindText(string name) { var go = FindObject(name); return go != null ? go.GetComponent<TMP_Text>() ?? go.GetComponentInChildren<TMP_Text>(true) : null; }
+    static void SetText(string name, string value) { var text = FindText(name); if (text != null && value != null) text.text = value; }
+}

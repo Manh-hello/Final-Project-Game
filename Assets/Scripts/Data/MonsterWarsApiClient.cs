@@ -1,0 +1,109 @@
+using System;
+using System.Collections;
+using System.Text;
+using UnityEngine;
+using UnityEngine.Networking;
+
+/// <summary>Small Unity client for the Monster Wars REST API. Tokens are kept between scenes.</summary>
+public sealed class MonsterWarsApiClient : MonoBehaviour
+{
+    public static MonsterWarsApiClient Instance { get; private set; }
+    public const string TokenKey = "accessToken";
+    public const string RefreshKey = "mw.refreshToken";
+    [SerializeField] string baseUrl = "http://localhost:3000";
+    public string AccessToken => PlayerPrefs.GetString(TokenKey, "");
+    public bool IsAuthenticated => !string.IsNullOrEmpty(AccessToken);
+
+    [Serializable] public class AuthResult { public string accessToken; public string refreshToken; public string tokenType; public string expiresIn; public User user; }
+    [Serializable] public class User { public string id; public string username; public string email; public string role; }
+    [Serializable] public class ErrorBody { public Error error; }
+    [Serializable] public class Error { public string code; public string message; }
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        Instance = this; DontDestroyOnLoad(gameObject);
+    }
+
+    public static MonsterWarsApiClient Ensure()
+    {
+        if (Instance != null) return Instance;
+        var go = new GameObject("MonsterWarsApiClient");
+        return go.AddComponent<MonsterWarsApiClient>();
+    }
+
+    public IEnumerator Request(string method, string path, string json, Action<string> success, Action<string> failure = null, bool authenticated = true)
+    {
+        using (var req = new UnityWebRequest(baseUrl + path, method))
+        {
+            if (!string.IsNullOrEmpty(json)) req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
+            req.downloadHandler = new DownloadHandlerBuffer();
+            req.SetRequestHeader("Accept", "application/json");
+            if (!string.IsNullOrEmpty(json)) req.SetRequestHeader("Content-Type", "application/json");
+            if (authenticated && IsAuthenticated) req.SetRequestHeader("Authorization", "Bearer " + AccessToken);
+            req.timeout = 12;
+            yield return req.SendWebRequest();
+            if (req.result == UnityWebRequest.Result.Success) success?.Invoke(req.downloadHandler.text);
+            else
+            {
+                var message = req.error;
+                try
+                {
+                    string apiMessage = JsonUtility.FromJson<ErrorBody>(req.downloadHandler.text)?.error?.message;
+                    if (!string.IsNullOrEmpty(apiMessage)) message = apiMessage;
+                }
+                catch { }
+                if (req.responseCode == 401) message = "401: " + (string.IsNullOrEmpty(message) ? "Phiên đăng nhập đã hết hạn hoặc không hợp lệ." : message);
+                failure?.Invoke(message);
+            }
+        }
+    }
+
+    public IEnumerator Login(string login, string password, Action<string> done)
+    {
+        string result = null;
+        yield return Request("POST", "/api/auth/login", JsonUtility.ToJson(new LoginBody { login = login, password = password }),
+            raw => { SaveTokens(JsonUtility.FromJson<AuthResult>(raw)); result = "Đăng nhập thành công"; }, e => result = e, false);
+        done?.Invoke(result);
+    }
+    [Serializable] class LoginBody { public string login; public string password; }
+    [Serializable] class RefreshTokenBody { public string refreshToken; }
+    [Serializable] class RegisterBody { public string username; public string email; public string password; public string displayName; public string starterPetCode; }
+    public IEnumerator Register(string username, string email, string password, string petCode, Action<string> done)
+    {
+        string result = null;
+        var body = new RegisterBody { username = username, email = email, password = password, displayName = username, starterPetCode = petCode };
+        yield return Request("POST", "/api/auth/register", JsonUtility.ToJson(body), raw => { SaveTokens(JsonUtility.FromJson<AuthResult>(raw)); result = "Đăng ký thành công"; }, e => result = e, false);
+        done?.Invoke(result);
+    }
+    void SaveTokens(AuthResult result)
+    {
+        if (result == null || string.IsNullOrEmpty(result.accessToken)) return;
+        PlayerPrefs.SetString(TokenKey, result.accessToken);
+        PlayerPrefs.SetString(RefreshKey, result.refreshToken ?? "");
+        PlayerPrefs.SetString("refreshToken", result.refreshToken ?? "");
+        if (result.user != null && !string.IsNullOrEmpty(result.user.username)) PlayerPrefs.SetString("username", result.user.username);
+        PlayerPrefs.Save();
+    }
+
+    public IEnumerator LogoutFromServer(Action<string> done = null)
+    {
+        string refreshToken = PlayerPrefs.GetString(RefreshKey, PlayerPrefs.GetString("refreshToken", ""));
+        Logout(); // End the local session immediately, even if the API is offline.
+        if (string.IsNullOrEmpty(refreshToken)) { done?.Invoke(null); yield break; }
+
+        string error = null;
+        string body = JsonUtility.ToJson(new RefreshTokenBody { refreshToken = refreshToken });
+        yield return Request("POST", "/api/auth/logout", body, _ => { }, e => error = e, false);
+        done?.Invoke(error);
+    }
+
+    public void Logout()
+    {
+        PlayerPrefs.DeleteKey(TokenKey);
+        PlayerPrefs.DeleteKey(RefreshKey);
+        PlayerPrefs.DeleteKey("refreshToken");
+        PlayerPrefs.DeleteKey("username");
+        PlayerPrefs.Save();
+    }
+}

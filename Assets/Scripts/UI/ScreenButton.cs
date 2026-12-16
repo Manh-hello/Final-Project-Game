@@ -23,6 +23,12 @@ public class ScreenButton : MonoBehaviour // chuyển scene khi nhấn nút
 
     void Go()
     {
+        if (target == ScreenId.Settings)
+        {
+            MainMenuSettingsPanel.Toggle();
+            return;
+        }
+
         string scene = SceneOf(target);
         if (scene == null) { Debug.LogWarning($"Chưa có scene cho {target}"); return; }
         if (SceneManager.GetActiveScene().name == scene) return; // đang ở scene đó rồi
