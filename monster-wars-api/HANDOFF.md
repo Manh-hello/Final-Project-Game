@@ -101,3 +101,12 @@ npm run db:seed
 - Build C#: 0 lỗi, 119 cảnh báo serialization/API obsolete hiện có. API `/health`: 200.
 - Play test từ LoadingScene: MainMenu → bấm Khám Phá map 1 → LoadingMap1Scene → GamePlayMap1; thành công. Console sau khi xóa lỗi tái hiện: 0 Error, 0 Warning. Editor đã dừng Play Mode và quay lại LoadingScene.
 - Chưa Play test map 2/3 vì chúng đang khóa trên tài khoản test; cần mở khóa qua trận map 1/session API trước. Giai đoạn 1 session start/finish vẫn chưa được nối.
+
+## Làm rõ định tuyến Khám Phá theo map — 2026-12-16
+
+- `MainMenuMapSelector.ExploreSelectedMap()` dùng `if/else` tường minh: `GamePlayMap1` → `LoadingMap1Scene` → `GamePlayMap1`, `GamePlayMap2` → `LoadingMap2Scene` → `GamePlayMap2`, `GamePlayMap3` → `LoadingMap3Scene` → `GamePlayMap3`. Không phụ thuộc trường `loadingScene` đang để `null` trong seed cho map 2/3.
+- Giữ kiểm tra `progress.isUnlocked` trước khi chuyển scene theo quy tắc khóa map; MapInfo báo cách mở map và nút Khám Phá bị vô hiệu hóa khi chưa mở. Bỏ tô màu trực tiếp lên ảnh nút để giữ hình nền của scene.
+- Build `Assembly-CSharp.csproj --no-restore -t:Rebuild`: 0 lỗi, 119 cảnh báo cũ (DTO serialization/API obsolete). `git diff --check` sạch, chỉ còn thông báo line ending LF/CRLF.
+- Play test sau chỉnh sửa, bắt đầu ở `LoadingScene`: vào MainMenu → Khám Phá Rừng nguyên sinh → `LoadingMap1Scene` → `GamePlayMap1`; Console không có Error/Warning mới. Editor đã dừng Play Mode và trở về `LoadingScene`.
+- Không thể xác minh route map 2/3 trong Play vì dữ liệu tiến trình hiện khóa chúng; không bỏ qua khóa để giả lập mở. API `/health` timeout; khi thử `npm run dev`, Node báo `EADDRINUSE` nên dừng nodemon do phiên này mở và không chạy thêm instance. Chưa xác định được tiến trình đang giữ cổng 3000.
+- Việc còn lại: khôi phục API cổng 3000, mở khóa map 2/3 qua trận/session thật rồi Play test từng cặp loading/gameplay. Giai đoạn nối session start/finish vẫn chưa hoàn thành.

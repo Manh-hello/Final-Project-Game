@@ -13,7 +13,6 @@ public sealed class MainMenuMapSelector : MonoBehaviour
     const string SelectedMapIndexKey = "mw.selectedMap";
     const string SelectedMapIdKey = "mw.selectedMapId";
     static readonly string[] GameplayScenes = { "GamePlayMap1", "GamePlayMap2", "GamePlayMap3" };
-    static readonly string[] LoadingScenes = { "LoadingMap1Scene", "LoadingMap2Scene", "LoadingMap3Scene" };
     static MainMenuMapSelector instance;
 
     [Serializable] class MapList { public MapData[] maps = Array.Empty<MapData>(); }
@@ -219,9 +218,14 @@ public sealed class MainMenuMapSelector : MonoBehaviour
         if (maps.Length == 0) return;
         selectedIndex = Mathf.Clamp(selectedIndex, 0, maps.Length - 1);
         MapData map = maps[selectedIndex];
+        bool unlocked = map.progress != null && map.progress.isUnlocked;
         if (selectedName != null) selectedName.text = string.IsNullOrEmpty(map.nameVi) ? map.code : map.nameVi;
-        if (selectedInfo != null) selectedInfo.text = BuildMapInfo(map);
-        SetExploreEnabled(map.progress != null && map.progress.isUnlocked);
+        if (selectedInfo != null)
+        {
+            selectedInfo.text = BuildMapInfo(map);
+            if (!unlocked) selectedInfo.text += "\nYêu cầu: thắng bản đồ trước để mở khóa.";
+        }
+        SetExploreEnabled(unlocked);
 
         for (int i = 0; i < GameplayScenes.Length; i++)
         {
@@ -262,7 +266,8 @@ public sealed class MainMenuMapSelector : MonoBehaviour
 
     void SetExploreEnabled(bool enabled)
     {
-        if (exploreButton != null) exploreButton.interactable = enabled;
+        if (exploreButton == null) return;
+        exploreButton.interactable = enabled;
     }
 
     void ExploreSelectedMap()
@@ -276,14 +281,14 @@ public sealed class MainMenuMapSelector : MonoBehaviour
             return;
         }
 
-        int sceneIndex = SceneIndex(map.code);
-        if (sceneIndex < 0 || sceneIndex >= LoadingScenes.Length)
-        {
+        if (map.code == "GamePlayMap1")
+            SceneLoader.Load("GamePlayMap1", "LoadingMap1Scene");
+        else if (map.code == "GamePlayMap2")
+            SceneLoader.Load("GamePlayMap2", "LoadingMap2Scene");
+        else if (map.code == "GamePlayMap3")
+            SceneLoader.Load("GamePlayMap3", "LoadingMap3Scene");
+        else
             ShowMapStatus("Bản đồ này chưa có màn hình tải tương ứng.");
-            return;
-        }
-
-        SceneLoader.Load(map.code, LoadingScenes[sceneIndex]);
     }
 
     int FindMapIndexForScene(string sceneName)
