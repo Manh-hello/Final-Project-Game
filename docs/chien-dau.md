@@ -16,7 +16,7 @@
 
 1. [SkillManager](../Assets/Scripts/Core/SkillManager.cs) đọc Keyboard.current. [BattleHud.Bind](../Assets/Scripts/Gameplay/BattleHud.cs) đặt phím theo vị trí. Nút HUD cũng gọi BattleSession.Cast với chỉ số ô.
 2. [BattleSession.Cast](../Assets/Scripts/Gameplay/BattleSession.cs) kiểm tra Ready, Ended, tạm dừng và hồi chiêu. PvP chuyển sang pendingCast. PvE kiểm tra mana, ghi castTime, phát âm thanh, xử lý lướt hoặc hồi máu nếu có.
-3. Release lấy hiệu ứng từ pool hoặc tạo bản sao, tắt script và collider của hiệu ứng. Vòng lặp kiểm tra vùng trúng và tập hit để mỗi mục tiêu không nhận cùng một đòn nhiều lần.
+3. [DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) đồng bộ tư thế, âm thanh và hiệu ứng theo thời gian ra đòn trong [fighter.js](../monster-wars-api/src/services/fighter.js). Cào và Phun lửa bắt đầu sau 0,16 giây, Cầu lửa sau 0,22 giây và Thét sau 0,18 giây. Phun lửa bám theo Rồng trong 0,9 giây. Mỗi mục tiêu chỉ nhận sát thương một lần mỗi lượt tung chiêu.
 4. [EnemyAI.Strike](../Assets/Scripts/Gameplay/EnemyAI.cs) xử lý trạng thái và gọi Health.TakeDamage. OnDied dẫn đến ẩn địch, CountKill và cập nhật HUD. Địch phun độc hoặc cháy có thể chết sau cú đánh ban đầu.
 
 | Thú | J | K | L | H |
@@ -40,7 +40,7 @@ Xem thứ tự tại [combat.js](../monster-wars-api/prisma/combat.js). Khung tu
 Ví dụ sát thương cơ bản Cào của Rồng trong seed là 32. API nhân 1,22 và làm tròn thành 39. Khi cấp thú 2, kỹ năng 3 và bậc 1, hệ số tăng là 1 + 0,04 + 0,24 = 1,28. Đòn PvE thông thường làm tròn 39 × 1,28 thành 50 trước các hiệu ứng phụ.
 
 - Hệ số chung tăng 4% mỗi cấp thú vượt 1, 12% mỗi cấp kỹ năng vượt 1 và 15% mỗi bậc tiến hóa vượt 1. Chí mạng nhân 1,6. PvP còn nhân 0,52 trong strike.
-- PvE có thêm nội tại theo bậc trong Release. Cây hồi theo nhịp 2 giây. PvP dùng luật riêng ở [zones.js](../monster-wars-api/src/routes/zones.js). Khi đổi một hiệu ứng, kiểm tra hai phía, ví dụ bỏng và hất lùi của PvE không tự chuyển sang PvP.
+- PvE có thêm nội tại theo bậc trong ApplySkillHit. Cây hồi theo nhịp 2 giây. PvP dùng luật riêng ở [zones.js](../monster-wars-api/src/routes/zones.js). Khi đổi một hiệu ứng, kiểm tra hai phía, ví dụ bỏng và hất lùi của PvE không tự chuyển sang PvP.
 
 ## Đường đi và quái
 

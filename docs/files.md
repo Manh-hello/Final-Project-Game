@@ -1,4 +1,4 @@
-# Chỉ mục 1046 tệp trong Git
+# Chỉ mục 1048 tệp trong Git
 
 [← Mục lục](README.md)
 
@@ -402,7 +402,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scenes/QuestScene.unity](../Assets/Scenes/QuestScene.unity) | Danh sách nhiệm vụ theo kỳ. Khi không thể nhận, so sánh progress, target và status từ /api/quests. | [meta](../Assets/Scenes/QuestScene.unity.meta) | [EditorBuildSettings](../ProjectSettings/EditorBuildSettings.asset) |
 | [Assets/Scenes/SampleScene.unity](../Assets/Scenes/SampleScene.unity) | Scene mẫu Unity. Xem hierarchy để so sánh với các scene đã cấu hình. | [meta](../Assets/Scenes/SampleScene.unity.meta) | — |
 
-## Assets/Scripts (48)
+## Assets/Scripts (49)
 
 | File | Vai trò | Import | Được tham chiếu bởi |
 | --- | --- | --- | --- |
@@ -454,6 +454,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scripts/UI/ScreenButton.cs](../Assets/Scripts/UI/ScreenButton.cs) | Ánh xạ ScreenId của Button sang scene. Kiểm tra target khi nút điều hướng sai. | [meta](../Assets/Scripts/UI/ScreenButton.cs.meta) | [AchievementScene](../Assets/Scenes/AchievementScene.unity), [InventoryScene](../Assets/Scenes/InventoryScene.unity) +4 |
 | [Assets/Scripts/UI/UIScreen.cs](../Assets/Scripts/UI/UIScreen.cs) | Đại diện một màn hình UI để trình quản lý điều khiển hiện và ẩn. | [meta](../Assets/Scripts/UI/UIScreen.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
 | [Assets/Scripts/UI/UIScreenManager.cs](../Assets/Scripts/UI/UIScreenManager.cs) | Quản lý màn hình ban đầu và chuyển UI. ApiSceneController đợi một khung hình trước khi nối dữ liệu vào các node. | [meta](../Assets/Scripts/UI/UIScreenManager.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
+| [Assets/Scripts/Gameplay/DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) | Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng. | [meta](../Assets/Scripts/Gameplay/DragonCast.cs.meta) | — |
 
 ## Assets/Settings (7)
 

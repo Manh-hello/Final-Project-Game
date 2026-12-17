@@ -338,7 +338,7 @@ Xác định mặt đất, vùng di chuyển, bẫy, mốc chặn và điểm sp
 
 Điều phối vòng đời PvE và chế độ đặc biệt. Nhận dữ liệu trận, chuẩn bị thú, phát chiêu, chạy đợt quái và gửi kết quả.
 
-- Phương thức — `Full`, `Awake`, `Start`, `LateUpdate`, `Remaining`, `Cast`, `Release`, `BuildFrames`, `MakeFrames`, `OnDestroy`, `Waves`, `End`, `Finish`, `Restart`, `Hub`, `Update`
+- Phương thức — `Full`, `Awake`, `Start`, `LateUpdate`, `Remaining`, `Cast`, `ApplySkillHit`, `Release`, `BuildFrames`, `MakeFrames`, `OnDestroy`, `Waves`, `End`, `Finish`, `Restart`, `Hub`, `Update`
 
 ### BattleSkin
 
@@ -370,7 +370,7 @@ Phần BattleSession quản lý rương dọc đường, trái dùng nhanh, comb
 
 Phần BattleSession xử lý rương có quái canh và PvP. Duel gửi lệnh, ShowRound dựng trạng thái trả về, DuelFx hiển thị chiêu.
 
-- Phương thức — `ItemName`, `Backdrop`, `Vaults`, `VaultResult`, `ShowBoss`, `SendLeave`, `Duel`, `ShowRound`, `FallPrize`, `DuelFx`
+- Phương thức — `ItemName`, `Backdrop`, `Vaults`, `VaultResult`, `ShowBoss`, `SendLeave`, `Duel`, `ShowRound`, `Vector3`, `FallPrize`, `DuelFx`
 
 ### CrystalField
 
@@ -483,6 +483,14 @@ Tạo thanh máu trong thế giới phía trên nhân vật, bù tỉ lệ cha. 
 - Trường riêng có SerializeField — `health`, `mana`, `width`, `height`, `gap`, `hideWhenFull`, `healthColor`, `manaColor`, `backColor`
 - Phương thức — `Pixel`, `Awake`, `Start`, `MakeBar`, `NewSr`, `OnHealth`, `OnMana`, `OnDestroy`
 - Tham chiếu trực tiếp — [Enemy_Slime](../Assets/Prefabs/Enemies/Enemy_Slime.prefab)
+
+### DragonCast
+
+[DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) · `BattleSession`
+
+Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng.
+
+- Phương thức — `DragonPose`, `MeteorFrame`, `FireCore`, `ClearDragonArt`, `DragonEffect`
 
 ## Assets/Scripts
 

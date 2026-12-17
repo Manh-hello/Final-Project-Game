@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 
 public sealed partial class BattleSession : MonoBehaviour
 {
-    [Serializable] public class Skill { public string code,nameVi; public int level,damage,manaCost; public float cooldown,speed,lifeTime; }
+    [Serializable] public class Skill { public string code,nameVi; public int level,damage,manaCost; public float cooldown,speed,lifeTime,windup,active,duration; }
     [Serializable] public class Pet { public string title,element;public int skin,auraStyle; public string code,stageName; public int maxHp,maxMana,level,evolutionStage; public float speed,regen,passiveHeal,crit; public Skill[] skills; }
     [Serializable] public class Spawn { public string element; public float affinity; public string monsterCode,nameVi,rarity,kind; public int level,count; public int maxHp,attackDamage,totalToSpawn,maxAlive; public float spawnInterval; }
     [Serializable] public class Match { public string room; public long sessionId; public Pet pet; public Spawn[] spawns; }
@@ -157,10 +157,10 @@ public sealed partial class BattleSession : MonoBehaviour
         if(!view)return;
         if(Ready && !Ended && !Arena)ConstrainPlayer();
         float age=Time.time-castTime;
-        bool casting=age<.4f;
-        int row=kit.code=="Dragon" && castIndex<2 ? 1-castIndex : castIndex;
+        bool casting=age<castDuration;
+        bool dragon=kit.code=="Dragon";
         bool moving=Arena?movingOnline:body.linearVelocity.sqrMagnitude>.1f;
-        view.sprite=casting ? kit.casts[4*row+Mathf.Min(3,(int)(age*10))] : kit.movement[(moving?6:0)+(int)(Time.time*(moving?11:6))%6];
+        view.sprite=casting ? (dragon?DragonPose(kit,castIndex,age,Data.pet.skills[castIndex].windup,castDuration):kit.casts[4*castIndex+Mathf.Min(3,(int)(age*10))]) : kit.movement[(moving?6:0)+(int)(Time.time*(moving?11:6))%6];
         if(!casting && !moving && Data.pet.evolutionStage>1)
             view.sprite=PetForms.Get(kit.code,Data.pet.evolutionStage);
         if(aura){
@@ -174,26 +174,49 @@ public sealed partial class BattleSession : MonoBehaviour
             aura.transform.localScale=new Vector3((casting?3.5f:2.6f)*Data.pet.evolutionStage/2f,.34f,1);
         }
         if(kit.code=="FrostCub")casting=false;
-        view.flipX=actor.flipX^(kit.code=="FrostCub");
+        view.flipX=casting&&dragon?castFace<0:actor.flipX^(kit.code=="FrostCub");
         float scale=1+.05f*(Data.pet.evolutionStage-1);
         view.transform.localScale=Vector3.one*scale*(casting?.55f:1);
-        view.transform.localPosition=casting?new Vector3(actor.flipX?-.17f:.17f,.08f,0):Vector3.zero;
+        view.transform.localPosition=casting?new Vector3(view.flipX?-.17f:.17f,.08f,0):Vector3.zero;
         view.color=Time.time<hurtUntil?new Color(1,.43f,.42f):PetForms.Tint(Data.pet.skin);
     }
     public float Remaining(int i)=>Mathf.Max(0,next[i]-Time.time);
     public void Cast(int i)
     {
-        if(!Ready||Ended||Time.timeScale==0||i<0||i>3||Remaining(i)>0||Time.time-castTime<.28f)return;
+        if(!Ready||Ended||Time.timeScale==0||i<0||i>3||Remaining(i)>0||Time.time-castTime<(kit.code=="Dragon"?castDuration:.28f))return;
         if(Arena){pendingCast=i;return;}
         var skill=Data.pet.skills[i];
         if(skill.code=="plant_heal" && hp.Current==hp.Max)return;
         if(!mana.TrySpend(skill.manaCost))return;
         castIndex=i;castTime=Time.time;next[i]=Time.time+skill.cooldown;
-        sound.PlayOneShot(kit.sounds[i],.36f);
         int facing=actor.flipX?-1:1;
+        if(kit.code=="Dragon"){
+            castFace=facing;
+            castDuration=skill.duration;
+            StartCoroutine(DragonEffect(kit,i,transform,facing,castTime,skill.windup,skill.active,skill.speed,false,transform.position));
+            return;
+        }
+        sound.PlayOneShot(kit.sounds[i],.36f);
         if(skill.code=="wolf_dash")motor.Dash(facing);
         if(skill.code=="plant_heal")hp.Heal(Mathf.RoundToInt(hp.Max*(.3f+.02f*(skill.level-1))));
         StartCoroutine(Release(skill,kit.effects[i],facing));
+    }
+    void ApplySkillHit(Skill s,EnemyAI enemy,int facing,HashSet<EnemyAI> hit)
+    {
+        float factor=(1+.04f*(Data.pet.level-1)+.12f*(s.level-1)+.15f*(Data.pet.evolutionStage-1));
+        int tier=Data.pet.evolutionStage-1;
+        bool crit=UnityEngine.Random.value<Data.pet.crit+(kit.code=="Dragon"?.05f*tier:0);
+        int amount=Mathf.RoundToInt(s.damage*factor*enemy.Affinity*(crit?1.6f:1));
+        enemy.Strike(s.code,amount,facing,crit);
+        if(tier>0 && kit.code=="Wolf" && hp.Current<hp.Max)hp.Heal(Mathf.Max(1,amount*tier/20));
+        if(tier>0 && kit.code=="CarnivorousPlant")mana.Restore(2*tier);
+        if(s.code=="wolf_fang")hp.Heal(Mathf.Max(1,amount/5));
+        if(crit||s.code=="ice_roar"||s.code=="plant_bite"||s.code=="dragon_echo")hud.Shake();
+        if(s.code=="fire_ball"){
+            foreach(var other in enemies)
+                if(other.ActiveTarget && Vector2.Distance(other.transform.position,enemy.transform.position)<2.2f&&hit.Add(other))
+                    other.Strike(s.code,amount/2,facing,false);
+        }
     }
     IEnumerator Release(Skill s, GameObject prefab,int facing)
     {
@@ -218,7 +241,6 @@ public sealed partial class BattleSession : MonoBehaviour
         foreach(var animator in fx.GetComponentsInChildren<Animator>())animator.Play(0,0,0);
         var hit=new HashSet<EnemyAI>();
         float elapsed=0;
-        float factor=(1+.04f*(Data.pet.level-1)+.12f*(s.level-1)+.15f*(Data.pet.evolutionStage-1));
         while(elapsed<s.lifeTime && !Ended){
             if(Time.timeScale==0){yield return null;continue;}
             fx.transform.position=heal||dash?transform.position:origin+dir*(s.speed*elapsed);
@@ -228,20 +250,8 @@ public sealed partial class BattleSession : MonoBehaviour
                     var delta=enemy.transform.position-fx.transform.position;
                     float radius=enemy.Radius;
                     if(Mathf.Abs(delta.x)>(beam?2.2f:1.15f)+radius||Mathf.Abs(delta.y)>1.1f+radius||!hit.Add(enemy))continue;
-                    int tier=Data.pet.evolutionStage-1;
-                    bool crit=UnityEngine.Random.value<Data.pet.crit+(kit.code=="Dragon"?.05f*tier:0);
-                    int amount=Mathf.RoundToInt(s.damage*factor*enemy.Affinity*(crit?1.6f:1));
-                    enemy.Strike(s.code,amount,facing,crit);
-                    if(tier>0 && kit.code=="Wolf" && hp.Current<hp.Max)hp.Heal(Mathf.Max(1,amount*tier/20));
-                    if(tier>0 && kit.code=="CarnivorousPlant")mana.Restore(2*tier);
-                    if(s.code=="wolf_fang")hp.Heal(Mathf.Max(1,amount/5));
-                    if(crit||s.code=="ice_roar"||s.code=="plant_bite"||s.code=="dragon_echo")hud.Shake();
-                    if(s.code=="fire_ball"){
-                        foreach(var other in enemies)
-                            if(other.ActiveTarget && Vector2.Distance(other.transform.position,enemy.transform.position)<2.2f&&hit.Add(other))
-                                other.Strike(s.code,amount/2,facing,false);
-                        elapsed=s.lifeTime;break;
-                    }
+                    ApplySkillHit(s,enemy,facing,hit);
+
                 }
             }
             elapsed+=Time.deltaTime;
@@ -276,6 +286,7 @@ public sealed partial class BattleSession : MonoBehaviour
         if(enemyFrames!=null)foreach(var row in enemyFrames)foreach(var frame in row)Destroy(frame);
         if(chestArt){Destroy(chestArt.texture);Destroy(chestArt);}
         if(panorama)Destroy(panorama);
+        ClearDragonArt();
         ReleaseArt();
         if(markSprite)Destroy(markSprite);
         Time.timeScale=1;

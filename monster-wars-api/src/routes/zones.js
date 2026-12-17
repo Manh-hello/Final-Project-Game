@@ -83,6 +83,20 @@ function advance(r,now){
       p.bag[d.kind]=(p.bag[d.kind]||0)+1;
     }
   }
+  for(const p of r.team){
+    const c=p.pending;
+    if(!c||end<c.at)continue;
+    if(p.left||p.hp<=0){p.pending=null;continue;}
+    if(c.s.speed>0){
+      const start=p.x+p.castFace*1.15;
+      p.castX=p.x;p.castY=p.y;
+      r.shots.push({p,s:c.s,at:c.at,start,x:start,y:p.y,face:p.castFace,hit:c.hit});
+      p.pending=null;
+    }else{
+      hitTargets(r,p,c.s,end,p.x,p.y,p.castFace,c.s.code==='fire_breath'?5:2.6,c.hit);
+      if(end>=c.at+c.s.active*1000)p.pending=null;
+    }
+  }
   r.shots=r.shots.filter(b=>{
     const x=b.start+b.face*b.s.speed*Math.min(b.s.lifeTime,(end-b.at)/1000);
     if(b.p.left)return false;
@@ -109,11 +123,16 @@ function strike(r,p,index,now){
   if(s.code==='plant_heal' && p.hp>=p.pet.maxHp)return;
   p.mp-=s.manaCost;
   p.next[index]=now+1000*s.cooldown;
-  p.lock=now+280;
+  p.castAt=now;
+  p.lock=now+(s.duration??.28)*1000;
   p.shield=0;
   p.cast=index;
   p.seq++;
   p.castX=p.x;p.castY=p.y;p.castFace=p.face;
+  if(s.windup){
+    p.pending={s,at:now+s.windup*1000,hit:new Set()};
+    return;
+  }
   if(s.code==='plant_heal'){
     p.hp=Math.min(p.pet.maxHp,p.hp+p.pet.maxHp*(.3+.02*(s.level-1)));
     return;
@@ -166,6 +185,8 @@ async function snapshot(r,p,now){
     cooldown:p.next.map(t=>Math.max(0,t-now)/1000),
     players:r.team.filter(a=>!a.left).map(a=>({id:String(a.id),me:a===p,name:a.name,skin:a.pet.skin,title:a.pet.title,code:a.pet.code,x:a.x,y:a.y,face:a.face,
       hp:Math.ceil(a.hp),maxHp:a.pet.maxHp,mp:Math.floor(a.mp),kills:a.kills,damage:a.damage,seq:a.seq,cast:a.cast,
+      castAge:a.seq?(now-a.castAt)/1000:0,windup:a.pet.skills[a.cast]?.windup,
+      duration:a.pet.skills[a.cast]?.duration,active:a.pet.skills[a.cast]?.active,
       shotSpeed:Number(a.pet.skills[a.cast]?.speed??0),shotLife:Number(a.pet.skills[a.cast]?.lifeTime??0),castX:a.castX,castY:a.castY,castFace:a.castFace,online:now-a.seen<3000,revive:Math.max(0,a.revive-now)/1000,shield:now<a.shield}))};
 }
 

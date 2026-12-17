@@ -108,7 +108,8 @@ try{
  await sync(a,1);await sync(b,-1);
  fake+=250;await sync(a,0,2);
  assert.equal((await sync(b,0)).players[1].hp,120);
- fake+=650;assert.ok((await sync(b,-1)).players[1].hp<120);
+ fake+=180;assert.equal((await sync(b,0)).players[1].hp,120);
+ fake+=630;assert.ok((await sync(b,-1)).players[1].hp<120);
  await sync(a,1);fake+=400;
  await sync(b,0,0);for(let i=0;i<7;i++){fake+=500;await sync(a,0,0);await sync(b,0)}
  fake+=90000;

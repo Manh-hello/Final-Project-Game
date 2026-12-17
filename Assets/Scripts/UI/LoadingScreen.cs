@@ -31,7 +31,10 @@ public class LoadingScreen : MonoBehaviour
     [SerializeField] TMP_InputField usernameInput, emailInput, displayNameInput, passwordInput;
     [SerializeField] TMP_Text messageText, titleText, submitText, petChoiceText;
     [SerializeField] Button submitButton, modeButton, petChoiceButton;
-    string starterPetCode = "Dragon";
+    static readonly string[] StarterCodes = { "Dragon", "Wolf", "CarnivorousPlant" };
+    static readonly string[] StarterNames = { "Rồng Địa Ngục", "Sói", "Hoa ăn thịt" };
+    readonly Button[] starterButtons = new Button[StarterCodes.Length];
+    int selectedStarter;
     bool registerMode, busy, authenticated;
 
     [Serializable] class LoginBody { public string login; public string password; }
@@ -113,7 +116,6 @@ public class LoadingScreen : MonoBehaviour
         if (authPanel) authPanel.SetActive(false);
         if (submitButton) { submitButton.onClick.RemoveAllListeners(); submitButton.onClick.AddListener(() => StartCoroutine(SubmitAuth())); }
         if (modeButton) { modeButton.onClick.RemoveAllListeners(); modeButton.onClick.AddListener(ToggleMode); }
-        if (petChoiceButton) { petChoiceButton.onClick.RemoveAllListeners(); petChoiceButton.onClick.AddListener(CycleStarterPet); }
         ApplyMode();
     }
 
@@ -125,12 +127,14 @@ public class LoadingScreen : MonoBehaviour
             var panelRect = authPanel.GetComponent<RectTransform>();
             if (panelRect != null)
             {
-                panelRect.anchorMin = new Vector2(0.27f, registerMode ? 0.16f : 0.22f);
-                panelRect.anchorMax = new Vector2(0.73f, registerMode ? 0.84f : 0.78f);
+                panelRect.anchorMin = new Vector2(0.27f, registerMode ? 0.075f : 0.22f);
+                panelRect.anchorMax = new Vector2(0.73f, registerMode ? 0.925f : 0.78f);
                 panelRect.offsetMin = Vector2.zero;
                 panelRect.offsetMax = Vector2.zero;
             }
         }
+        var subtitle = authPanel.transform.Find("Subtitle")?.GetComponent<TMP_Text>();
+        if (subtitle) subtitle.text = registerMode ? "Nhấn vào hình để chọn thú đồng hành" : "Đăng nhập để tiếp tục hành trình";
         if (titleText) titleText.text = registerMode ? "Tạo tài khoản" : "Chào mừng trở lại";
         if (submitText) submitText.text = registerMode ? "ĐĂNG KÝ" : "ĐĂNG NHẬP";
         if (modeButton)
@@ -142,13 +146,15 @@ public class LoadingScreen : MonoBehaviour
         SetAnchors(usernameInput.GetComponent<RectTransform>(), registerMode ? 0.765f : 0.643f, registerMode ? 0.838f : 0.75f);
         SetAnchors(emailInput.GetComponent<RectTransform>(), 0.676f, 0.75f); SetAnchors(displayNameInput.GetComponent<RectTransform>(), 0.588f, 0.662f);
         SetAnchors(passwordInput.GetComponent<RectTransform>(), registerMode ? 0.50f : 0.50f, registerMode ? 0.574f : 0.607f);
-        SetAnchors(petChoiceText.rectTransform, 0.412f, 0.485f);
-        SetAnchors(petChoiceButton.GetComponent<RectTransform>(), 0.338f, 0.412f);
-        SetVisible(petChoiceText, registerMode); SetVisible(petChoiceButton, registerMode);
-        if (petChoiceText) petChoiceText.text = "Thú khởi đầu: " + StarterPetName();
-        SetAnchors(submitButton.GetComponent<RectTransform>(), registerMode ? 0.235f : 0.357f, registerMode ? 0.309f : 0.464f);
-        SetAnchors(modeButton.GetComponent<RectTransform>(), registerMode ? 0.147f : 0.232f, registerMode ? 0.22f : 0.339f);
-        SetAnchors(messageText.rectTransform, registerMode ? 0.059f : 0.107f, registerMode ? 0.132f : 0.214f);
+        SetAnchors(petChoiceText.rectTransform, 0.435f, 0.495f);
+        SetVisible(petChoiceText, registerMode);
+        if (registerMode && !starterButtons[0]) BuildStarterChoices();
+        if (!starterButtons[0]) SetVisible(petChoiceButton, false);
+        foreach (var button in starterButtons) SetVisible(button, registerMode);
+        if (registerMode) SelectStarter(selectedStarter);
+        SetAnchors(submitButton.GetComponent<RectTransform>(), registerMode ? 0.174f : 0.357f, registerMode ? 0.244f : 0.464f);
+        SetAnchors(modeButton.GetComponent<RectTransform>(), registerMode ? 0.1f : 0.232f, registerMode ? 0.166f : 0.339f);
+        SetAnchors(messageText.rectTransform, registerMode ? 0.025f : 0.107f, registerMode ? 0.094f : 0.214f);
         if (messageText) messageText.text = "";
     }
 
@@ -164,7 +170,7 @@ public class LoadingScreen : MonoBehaviour
         if (registerMode)
         {
             path = "/api/auth/register";
-            json = JsonUtility.ToJson(new RegisterBody { username = usernameInput.text.Trim(), email = emailInput.text.Trim(), password = password, displayName = displayNameInput.text.Trim(), starterPetCode = starterPetCode });
+            json = JsonUtility.ToJson(new RegisterBody { username = usernameInput.text.Trim(), email = emailInput.text.Trim(), password = password, displayName = displayNameInput.text.Trim(), starterPetCode = StarterCodes[selectedStarter] });
         }
         else
         {
@@ -217,12 +223,57 @@ public class LoadingScreen : MonoBehaviour
     static void SetVisible(TMP_InputField input, bool visible) { if (input) input.gameObject.SetActive(visible); }
     static void SetVisible(TMP_Text text, bool visible) { if (text) text.gameObject.SetActive(visible); }
     static void SetVisible(Button button, bool visible) { if (button) button.gameObject.SetActive(visible); }
-    void CycleStarterPet()
+    void BuildStarterChoices()
     {
-        starterPetCode = starterPetCode == "Dragon" ? "Wolf" : starterPetCode == "Wolf" ? "CarnivorousPlant" : "Dragon";
-        if (petChoiceText) petChoiceText.text = "Thú khởi đầu: " + StarterPetName();
+        // Reuse the authored button style and font for all three portraits.
+        starterButtons[0] = petChoiceButton;
+        for (int i = 1; i < starterButtons.Length; i++)
+            starterButtons[i] = Instantiate(petChoiceButton, petChoiceButton.transform.parent);
+        for (int i = 0; i < starterButtons.Length; i++)
+        {
+            int index = i;
+            var button = starterButtons[i];
+            button.name = "Starter_" + StarterCodes[i];
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => SelectStarter(index));
+            var rect = (RectTransform)button.transform;
+            float left = .1f + i * .27f;
+            rect.anchorMin = new Vector2(left, .263f);
+            rect.anchorMax = new Vector2(left + .26f, .428f);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            label.text = StarterNames[i];
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 10;
+            label.fontSizeMax = 23;
+            label.alignment = TextAlignmentOptions.Center;
+            SetAnchors(label.rectTransform, .035f, .265f);
+
+            var portrait = new GameObject("Portrait", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            portrait.rectTransform.SetParent(rect, false);
+            portrait.rectTransform.anchorMin = new Vector2(.05f, .27f);
+            portrait.rectTransform.anchorMax = new Vector2(.95f, .97f);
+            portrait.rectTransform.offsetMin = portrait.rectTransform.offsetMax = Vector2.zero;
+            portrait.preserveAspect = true;
+            portrait.raycastTarget = false;
+            portrait.sprite = PetForms.Get(StarterCodes[i], 1);
+        }
     }
-    string StarterPetName() => starterPetCode == "Dragon" ? "Rồng Địa Ngục" : starterPetCode == "Wolf" ? "Sói" : "Hoa ăn thịt";
+
+    void SelectStarter(int index)
+    {
+        if (busy) return;
+        selectedStarter = index;
+        petChoiceText.text = "Thú khởi đầu: " + StarterNames[index];
+        for (int i = 0; i < starterButtons.Length; i++)
+        {
+            bool chosen = i == index;
+            var button = starterButtons[i];
+            button.image.color = chosen ? new Color(1f, .76f, .27f) : new Color(.03f, .19f, .39f);
+            button.GetComponentInChildren<TMP_Text>(true).color = chosen ? new Color(.08f, .12f, .2f) : Color.white;
+        }
+    }
 
     static void SetAnchors(RectTransform rect, float minY, float maxY)
     {

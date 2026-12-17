@@ -104,7 +104,7 @@ public sealed partial class BattleSession
     [Serializable] class Duelist {public int skin;public string title;
         public string id,name,code;
         public bool me,online,shield;
-        public float shotSpeed,shotLife,x,y,revive,castX,castY;
+        public float castAge,windup,active,duration,shotSpeed,shotLife,x,y,revive,castX,castY;
         public int hp,maxHp,mp,face,cast,castFace,seq,kills,damage;
     }
     [Serializable] class Prize {public string kind;public int id,count;public float x,y;}
@@ -124,7 +124,7 @@ public sealed partial class BattleSession
         public Prize[] nodes,loot;
         public float[] cooldown;
     }
-    class Rival { public SpriteRenderer art;public Text tag;public int seq,life;public float animation;public int row; }
+    class Rival { public SpriteRenderer art;public Text tag;public int seq,life;public float animation,windup,duration;public int row,face; }
     readonly Dictionary<string,Rival> rivals=new();
     readonly Dictionary<int,SpriteRenderer> lootIcons=new();
     int pendingCast=-1,collected;
@@ -225,10 +225,15 @@ public sealed partial class BattleSession
             hud.Track(a.tag,pos+Vector3.up*1.32f,(string.IsNullOrEmpty(p.title)?"":p.title+" • ")+(p.me?"Bạn":p.name)+"   "+p.hp+"/"+p.maxHp+(p.shield?"  ♦":""));
             if(p.seq!=a.seq){
                 a.seq=p.seq;
-                a.animation=Time.time+.4f;
-                a.row=p.code=="Dragon" && p.cast<2?1-p.cast:p.cast;
-                StartCoroutine(DuelFx(p,kitP));
-                if(p.me){castIndex=p.cast;castTime=Time.time;}
+                bool dragon=p.code=="Dragon";
+                float began=Time.time-(dragon?p.castAge:0);
+                a.duration=dragon?p.duration:.4f;
+                a.windup=p.windup;a.face=p.castFace;a.row=p.cast;
+                a.animation=began+a.duration;
+                if(dragon)StartCoroutine(DragonEffect(kitP,p.cast,p.me?transform:a.art.transform,p.castFace,began,p.windup,
+                    p.active,p.shotSpeed,true,new Vector3(p.castX,p.castY,0)));
+                else StartCoroutine(DuelFx(p,kitP));
+                if(p.me){castIndex=p.cast;castTime=began;castFace=p.castFace;castDuration=a.duration;}
             }
             if(p.me){
                 transform.position=pos;
@@ -247,7 +252,12 @@ public sealed partial class BattleSession
                 a.art.flipX=(p.face<0)^(p.code=="FrostCub");
                 a.art.transform.position=pos;
                 bool casting=Time.time<a.animation;
-                a.art.sprite=casting?kitP.casts[a.row*4+Mathf.Clamp((int)((Time.time-a.animation+.4f)*10),0,3)]:kitP.movement[(moving?6:0)+(int)(Time.time*10)%6];
+                float age=Time.time-a.animation+a.duration;
+                if(casting&&p.code=="Dragon"){
+                    a.art.flipX=a.face<0;
+                    a.art.sprite=DragonPose(kitP,a.row,age,a.windup,a.duration);
+                    a.art.transform.position+=new Vector3(a.face*.17f,.08f,0);
+                }else a.art.sprite=casting?kitP.casts[a.row*4+Mathf.Clamp((int)(age*10),0,3)]:kitP.movement[(moving?6:0)+(int)(Time.time*10)%6];
                 a.art.transform.localScale=transform.lossyScale*(casting&&p.code!="FrostCub"?.55f:1);
             }
         }
