@@ -1,3 +1,4 @@
+import { stats } from '../services/fighter.js';
 import { bonuses } from '../services/gear.js';
 import { Router } from 'express';
 import { z } from 'zod';
@@ -18,12 +19,9 @@ router.use(requireAuth);
 // Chi phí nâng cấp skill (chỉnh theo cân bằng game): đá cường hóa = level hiện tại, vàng = 100 * level
 const upgradeCost = (level) => ({ stones: level, gold: 100 * level });
 
-function shape(up) {
+function shape(up,bonus) {
   const stage = up.pet.evolutions.find((e) => e.stage === up.evolutionStage);
   const next = up.pet.evolutions.find((e) => e.stage === up.evolutionStage + 1) ?? null;
-  const mult = Number(stage?.statMultiplier ?? 1);
-  const hp = Math.round((up.pet.baseHp + up.pet.hpPerLevel * (up.level - 1)) * mult);
-  const mana = Math.round((up.pet.baseMana + up.pet.manaPerLevel * (up.level - 1)) * mult);
   const skillLevels = new Map(up.skills.map((s) => [s.skillId, s.level]));
 
   return {
@@ -39,7 +37,7 @@ function shape(up) {
     expToNext: up.level >= MAX_PET_LEVEL ? 0 : expToNext(up.level),
     evolutionStage: up.evolutionStage,
     stageName: stage?.nameVi ?? null,
-    stats: { maxHp: hp, maxMana: mana, manaRegen: Number(up.pet.manaRegen), moveSpeed: Number(up.pet.moveSpeed), statMultiplier: mult },
+    stats: stats(up,bonus),
     nextEvolution: next && up.evolutionStage < up.pet.maxEvolution
       ? { stage: next.stage, nameVi: next.nameVi, requiredLevel: next.requiredLevel, goldCost: next.goldCost, stoneItemId: next.stoneItemId, stoneQty: next.stoneQty }
       : null,
@@ -76,11 +74,11 @@ router.get('/', asyncHandler(async (req, res) => {
     prisma.userPet.findMany({ where: { userId: req.user.id }, include: petInclude, orderBy: { id: 'asc' } }),
     prisma.playerProfile.findUnique({ where: { userId: req.user.id }, select: { selectedUserPetId: true } }),
   ]);
-  res.json({ selectedUserPetId: profile.selectedUserPetId, pets: list.map(up=>{const p=shape(up);p.stats.maxHp+=bonus.hp;p.stats.maxMana+=bonus.mana;p.stats.moveSpeed+=bonus.speed;return p;}) });
+  res.json({ selectedUserPetId: profile.selectedUserPetId, pets: list.map(up=>shape(up,bonus)) });
 }));
 
 router.get('/:id', asyncHandler(async (req, res) => {
-  res.json({ pet: shape(await loadOwned(prisma, req.user.id, parseBigId(req.params.id))) });
+  res.json({ pet: shape(await loadOwned(prisma, req.user.id, parseBigId(req.params.id)),await bonuses(prisma,req.user.id)) });
 }));
 
 // Chọn thú ở PlayerScene
@@ -94,7 +92,7 @@ router.patch('/:id', validate(z.object({ nickname: z.string().trim().min(1).max(
   const id = parseBigId(req.params.id);
   await loadOwned(prisma, req.user.id, id);
   await prisma.userPet.update({ where: { id }, data: { nickname: req.body.nickname } });
-  res.json({ pet: shape(await loadOwned(prisma, req.user.id, id)) });
+  res.json({ pet: shape(await loadOwned(prisma, req.user.id, id),await bonuses(prisma,req.user.id)) });
 }));
 
 // Nút TIẾN HÓA
@@ -120,7 +118,7 @@ router.post('/:id/evolve', asyncHandler(async (req, res) => {
     return loadOwned(tx, userId, id);
   }, { timeout: 15000 });
 
-  res.json({ pet: shape(result) });
+  res.json({ pet: shape(result,await bonuses(prisma,req.user.id)) });
 }));
 
 // Nâng cấp kỹ năng bằng Đá cường hóa
@@ -151,7 +149,7 @@ router.post('/:id/skills/:skillId/upgrade', asyncHandler(async (req, res) => {
     return loadOwned(tx, userId, id);
   }, { timeout: 15000 });
 
-  res.json({ pet: shape(result) });
+  res.json({ pet: shape(result,await bonuses(prisma,req.user.id)) });
 }));
 
 export default router;

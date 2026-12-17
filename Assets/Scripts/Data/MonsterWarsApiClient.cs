@@ -8,8 +8,10 @@ using UnityEngine.Networking;
 public sealed class MonsterWarsApiClient : MonoBehaviour
 {
     public static MonsterWarsApiClient Instance { get; private set; }
-    public const string TokenKey = "accessToken";
-    public const string RefreshKey = "mw.refreshToken";
+    static readonly string ServerScope = ServerUrl("");
+    public static readonly string TokenKey = ServerScope + "accessToken";
+    public static readonly string RefreshKey = ServerScope + "mw.refreshToken";
+    public static readonly string LegacyRefreshKey = ServerScope + "refreshToken";
     static readonly string[] CachedApiPaths =
     {
         "/api/me", "/api/pets", "/api/maps", "/api/quests", "/api/achievements", "/api/inventory"
@@ -23,9 +25,20 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     [Serializable] public class ErrorBody { public Error error; }
     [Serializable] public class Error { public string code; public string message; }
 
+    public static string ServerUrl(string fallback)
+    {
+        var args = System.Environment.GetCommandLineArgs();
+        int i = System.Array.IndexOf(args, "-mwServer");
+        if (i >= 0 && i+1 < args.Length && System.Uri.TryCreate(args[i+1], System.UriKind.Absolute, out var uri)
+            && (uri.Scheme == "http" || uri.Scheme == "https") && string.IsNullOrEmpty(uri.UserInfo))
+            return uri.GetLeftPart(System.UriPartial.Authority);
+        return fallback;
+    }
+
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        baseUrl = ServerUrl(baseUrl);
         Instance = this; DontDestroyOnLoad(gameObject);
     }
 
@@ -100,7 +113,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         renewedFrom=renewedTo=null;
         try
         {
-            string token=PlayerPrefs.GetString(RefreshKey,PlayerPrefs.GetString("refreshToken",""));
+            string token=PlayerPrefs.GetString(RefreshKey,PlayerPrefs.GetString(LegacyRefreshKey,""));
             if(string.IsNullOrEmpty(token)) yield break;
             var body=JsonUtility.ToJson(new RefreshTokenBody { refreshToken=token });
             yield return Request("POST","/api/auth/refresh",body,raw=>{
@@ -109,7 +122,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
                 if(string.IsNullOrEmpty(pair?.accessToken)||string.IsNullOrEmpty(pair.refreshToken))return;
                 PlayerPrefs.SetString(TokenKey,pair.accessToken);
                 PlayerPrefs.SetString(RefreshKey,pair.refreshToken);
-                PlayerPrefs.SetString("refreshToken",pair.refreshToken);
+                PlayerPrefs.SetString(LegacyRefreshKey,pair.refreshToken);
                 PlayerPrefs.Save();
                 renewedFrom=previous;
                 renewedTo=pair.accessToken;
@@ -141,14 +154,14 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         ClearCachedAccountData();
         PlayerPrefs.SetString(TokenKey, result.accessToken);
         PlayerPrefs.SetString(RefreshKey, result.refreshToken ?? "");
-        PlayerPrefs.SetString("refreshToken", result.refreshToken ?? "");
+        PlayerPrefs.SetString(LegacyRefreshKey, result.refreshToken ?? "");
         if (result.user != null && !string.IsNullOrEmpty(result.user.username)) PlayerPrefs.SetString("username", result.user.username);
         PlayerPrefs.Save();
     }
 
     public IEnumerator LogoutFromServer(Action<string> done = null)
     {
-        string refreshToken = PlayerPrefs.GetString(RefreshKey, PlayerPrefs.GetString("refreshToken", ""));
+        string refreshToken = PlayerPrefs.GetString(RefreshKey, PlayerPrefs.GetString(LegacyRefreshKey, ""));
         Logout(); // End the local session immediately, even if the API is offline.
         if (string.IsNullOrEmpty(refreshToken)) { done?.Invoke(null); yield break; }
 
@@ -162,7 +175,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     {
         PlayerPrefs.DeleteKey(TokenKey);
         PlayerPrefs.DeleteKey(RefreshKey);
-        PlayerPrefs.DeleteKey("refreshToken");
+        PlayerPrefs.DeleteKey(LegacyRefreshKey);
         PlayerPrefs.DeleteKey("username");
         ClearCachedAccountData();
         PlayerPrefs.Save();

@@ -26,6 +26,11 @@ public class Health : MonoBehaviour
     }
     void Start() => OnChanged?.Invoke(Current, maxHealth);
 
+    public void Sync(int value)
+    {
+        Current = Mathf.Clamp(value,0,Max);
+        OnChanged?.Invoke(Current,Max);
+    }
     public void TakeDamage(int amount)
     {
         if (IsDead || amount <= 0) return;

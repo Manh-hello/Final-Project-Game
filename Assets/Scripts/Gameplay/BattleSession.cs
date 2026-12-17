@@ -10,9 +10,9 @@ using UnityEngine.InputSystem;
 public sealed partial class BattleSession : MonoBehaviour
 {
     [Serializable] public class Skill { public string code,nameVi; public int level,damage,manaCost; public float cooldown,speed,lifeTime; }
-    [Serializable] public class Pet { public string code,stageName; public int maxHp,maxMana,level,evolutionStage; public float speed,regen; public Skill[] skills; }
-    [Serializable] public class Spawn { public string monsterCode,nameVi; public int maxHp,attackDamage,totalToSpawn,maxAlive; public float spawnInterval; }
-    [Serializable] public class Match { public long sessionId; public Pet pet; public Spawn[] spawns; }
+    [Serializable] public class Pet { public string code,stageName; public int maxHp,maxMana,level,evolutionStage; public float speed,regen,passiveHeal,crit; public Skill[] skills; }
+    [Serializable] public class Spawn { public string monsterCode,nameVi,rarity,kind; public int level,count; public int maxHp,attackDamage,totalToSpawn,maxAlive; public float spawnInterval; }
+    [Serializable] public class Match { public string room; public long sessionId; public Pet pet; public Spawn[] spawns; }
     [Serializable] class Progress { public bool isUnlocked; }
     [Serializable] class Map { public Progress progress; public string code,nameVi; public int id; }
     [Serializable] class Maps { public Map[] maps; }
@@ -63,6 +63,7 @@ public sealed partial class BattleSession : MonoBehaviour
     void Awake()
     {
         map=gameObject.scene.name;
+        mode=CrystalField.TakeMode();
         region=map[^1]-'1';
         gameObject.tag="Player";
         foreach(var g in FindObjectsByType<GameManager>()) g.enabled=false;
@@ -87,15 +88,20 @@ public sealed partial class BattleSession : MonoBehaviour
         api=MonsterWarsApiClient.Ensure();
         if(!api.IsAuthenticated) { hud.Error("Đăng nhập để vào trận",Restart); yield break; }
         string error=null;
-        Maps list=null;
-        yield return api.Request("GET","/api/maps",null,s=>list=JsonUtility.FromJson<Maps>(s),e=>error=e);
-        var selected=list?.maps?.FirstOrDefault(m=>m.code==map);
-        if(selected==null){hud.Error(error??"Không tìm thấy bản đồ",Restart);yield break;}
-        RegionName=selected.nameVi;
-        nextUnlocked=list.maps.Any(m=>m.code=="GamePlayMap"+(region+2) && m.progress?.isUnlocked==true);
-        var request=new StartRequest{mapId=selected.id};
-        yield return api.Request("POST","/api/sessions/start",JsonUtility.ToJson(request),s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
-        if(Data?.pet?.skills?.Length!=4 || Data.spawns==null || Data.spawns.Length==0)
+        if(Mine || Arena){
+            RegionName=Arena?"Đấu trường Thiên Vân":"Hang Ngọc Bích";
+            yield return api.Request("POST","/api/zones/join",Arena?"{\"rank\":true}":"{\"rank\":false}",s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
+        }else{
+            Maps list=null;
+            yield return api.Request("GET","/api/maps",null,s=>list=JsonUtility.FromJson<Maps>(s),e=>error=e);
+            var selected=list?.maps?.FirstOrDefault(m=>m.code==map);
+            if(selected==null){hud.Error(error??"Không tìm thấy bản đồ",Restart);yield break;}
+            RegionName=selected.nameVi;
+            nextUnlocked=list.maps.Any(m=>m.code=="GamePlayMap"+(region+2) && m.progress?.isUnlocked==true);
+            var request=new StartRequest{mapId=selected.id};
+            yield return api.Request("POST","/api/sessions/start",JsonUtility.ToJson(request),s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
+        }
+        if(Data?.pet?.skills?.Length!=4 || Data.spawns==null || (!Arena && Data.spawns.Length==0))
         {hud.Error(error??"Thiếu dữ liệu trận đấu",Restart);yield break;}
         var pet=Data.pet;
         kit=catalog.Get(pet.code);
@@ -122,20 +128,22 @@ public sealed partial class BattleSession : MonoBehaviour
             aura.transform.SetParent(transform,false);
             aura.transform.localPosition=Vector3.down*.67f;
         }
-        Theme(themes[region]);
+        Theme(Arena?"boss":themes[region]);
         Ready=true;
         Debug.Log($"Battle ready {map} {pet.code} x{total}");
-        yield return Waves();
+        if(Arena)yield return Duel();
+        else if(Mine)yield return Vaults();
+        else yield return Waves();
     }
     SpriteRenderer view,aura;
     void LateUpdate()
     {
         if(!view)return;
-        if(Ready && !Ended)ConstrainPlayer();
+        if(Ready && !Ended && !Arena)ConstrainPlayer();
         float age=Time.time-castTime;
         bool casting=age<.4f;
         int row=kit.code=="Dragon" && castIndex<2 ? 1-castIndex : castIndex;
-        bool moving=body.linearVelocity.sqrMagnitude>.1f;
+        bool moving=Arena?movingOnline:body.linearVelocity.sqrMagnitude>.1f;
         view.sprite=casting ? kit.casts[4*row+Mathf.Min(3,(int)(age*10))] : kit.movement[(moving?6:0)+(int)(Time.time*(moving?11:6))%6];
         if(!casting && !moving && Data.pet.evolutionStage>1)
             view.sprite=PetForms.Get(kit.code,Data.pet.evolutionStage);
@@ -154,6 +162,7 @@ public sealed partial class BattleSession : MonoBehaviour
     public void Cast(int i)
     {
         if(!Ready||Ended||Time.timeScale==0||i<0||i>3||Remaining(i)>0||Time.time-castTime<.28f)return;
+        if(Arena){pendingCast=i;return;}
         var skill=Data.pet.skills[i];
         if(skill.code=="plant_heal" && hp.Current==hp.Max)return;
         if(!mana.TrySpend(skill.manaCost))return;
@@ -198,7 +207,7 @@ public sealed partial class BattleSession : MonoBehaviour
                     float radius=enemy.Radius;
                     if(Mathf.Abs(delta.x)>(beam?2.2f:1.15f)+radius||Mathf.Abs(delta.y)>1.1f+radius||!hit.Add(enemy))continue;
                     int tier=Data.pet.evolutionStage-1;
-                    bool crit=UnityEngine.Random.value<.15f+(kit.code=="Dragon"?.05f*tier:0);
+                    bool crit=UnityEngine.Random.value<Data.pet.crit+(kit.code=="Dragon"?.05f*tier:0);
                     int amount=Mathf.RoundToInt(s.damage*factor*(crit?1.6f:1));
                     enemy.Strike(s.code,amount,facing,crit);
                     if(tier>0 && kit.code=="Wolf" && hp.Current<hp.Max)hp.Heal(Mathf.Max(1,amount*tier/20));
@@ -244,6 +253,7 @@ public sealed partial class BattleSession : MonoBehaviour
     void OnDestroy(){
         if(enemyFrames!=null)foreach(var row in enemyFrames)foreach(var frame in row)Destroy(frame);
         if(chestArt){Destroy(chestArt.texture);Destroy(chestArt);}
+        if(panorama)Destroy(panorama);
         ReleaseArt();
         if(markSprite)Destroy(markSprite);
         Time.timeScale=1;
@@ -289,6 +299,7 @@ public sealed partial class BattleSession : MonoBehaviour
         music.Stop();
         Cue(win?"win":"loss");
         hud.Refresh(hp,mana,Wave,Kills,total);
+        if(Mine){VaultResult(win);return;}
         string counts=string.Join(",",kills.Select(k=>"\""+k.Key+"\":"+k.Value));
         payload="{\"result\":\""+(win?"win":"lose")+"\",\"kills\":{"+counts+"}}";
         StartCoroutine(Finish());
@@ -324,10 +335,15 @@ public sealed partial class BattleSession : MonoBehaviour
         hud.Result(!hp.IsDead,rewards,result.session.durationSec,Restart,advance?NextMap:null);
         Debug.Log("Battle saved "+rewards);
     }
-    public void Restart(){Time.timeScale=1;SceneManager.LoadScene(map);}
-    public void Hub(){Time.timeScale=1;SceneLoader.Load("MainMenu");}
+    public void Restart(){Time.timeScale=1;SceneManager.LoadScene(mode??map);}
+    public void Hub(){if(Arena && !Ended && Data!=null)SendLeave();Time.timeScale=1;SceneLoader.Load("MainMenu");}
     void Update(){
         if(!Ready||Ended||choosing)return;
+        if(!Arena && Data.pet.passiveHeal>0 && Time.time>=healAt){
+            healAt=Time.time+2;
+            if(hp.Current<hp.Max)hp.Heal(Mathf.CeilToInt(hp.Max*Data.pet.passiveHeal*2));
+        }
+        if(Keyboard.current?.bKey.wasPressedThisFrame==true)hud.ToggleBag();
         if(Keyboard.current?.qKey.wasPressedThisFrame==true)UseFruit();
         if(Keyboard.current?.escapeKey.wasPressedThisFrame==true)hud.Pause();
         if(Time.timeScale>0 && Time.unscaledTime>=nextHud){

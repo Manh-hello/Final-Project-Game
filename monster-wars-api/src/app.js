@@ -1,3 +1,5 @@
+import shopRoutes from './routes/shop.js';
+import zoneRoutes from './routes/zones.js';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -29,6 +31,8 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/me', meRoutes);
   app.use('/api/catalog', catalogRoutes);
+  app.use('/api/shop', shopRoutes);
+  app.use('/api/zones', zoneRoutes);
   app.use('/api/maps', mapRoutes);
   app.use('/api/pets', petRoutes);
   app.use('/api/inventory', inventoryRoutes);

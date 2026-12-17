@@ -13,7 +13,7 @@ public sealed partial class ApiSceneController : MonoBehaviour
     static ApiSceneController active;
     MonsterWarsApiClient api;
     string scene;
-    string category = "consumable";
+    string category = "";
     string status = "";
     readonly List<Quest> quests = new List<Quest>();
     readonly List<Achievement> achievements = new List<Achievement>();
@@ -27,7 +27,7 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
     [Serializable] class PetList { public long selectedUserPetId; public Pet[] pets; }
     [Serializable] class Pet { public string stageName; public long id; public string code; public string nameVi; public string nickname; public int level; public int exp; public int evolutionStage; public string element; public PetStats stats; public PetSkill[] skills; public NextEvolution nextEvolution; }
-    [Serializable] class PetStats { public int maxHp; public int maxMana; public float manaRegen; public float moveSpeed; }
+    [Serializable] class PetStats { public float damageMultiplier,passiveHeal,crit; public int maxHp; public int maxMana; public float manaRegen; public float moveSpeed; }
     [Serializable] class PetSkill { public int skillId; public string nameVi; public string description; public bool unlocked; public int level; public Upgrade nextUpgradeCost; }
     [Serializable] class Upgrade { public int gold; public int stones; }
     int skillPage;
@@ -105,7 +105,7 @@ public sealed partial class ApiSceneController : MonoBehaviour
         else if (scene == "PlayerScene") { MountBook(false); StartCoroutine(LoadPets()); }
         else if (scene == "QuestScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadQuests()); }
         else if (scene == "AchievementScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadAchievements()); }
-        else if (scene == "InventoryScene") { BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
+        else if (scene == "InventoryScene") { category=""; BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
     }
 
     IEnumerator Fetch(string path, Action<string> success)
@@ -163,7 +163,7 @@ public sealed partial class ApiSceneController : MonoBehaviour
         string displayName = string.IsNullOrEmpty(x.profile.displayName) ? x.user?.username : x.profile.displayName;
         SetText("NameText", displayName);
         ApplyWallet(x.profile);
-        SetText("CharLevel", "Lv." + x.profile.level);
+
         MainMenuMapSelector.RestoreServerSelection(x.profile.lastMapId);
         return true;
     }
@@ -231,8 +231,10 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
     IEnumerator LoadItems()
     {
-        yield return Fetch("/api/inventory?category=" + category, raw =>
+        string tabAtRequest=category;
+        yield return Fetch(category==""?"/api/inventory":"/api/inventory?category=" + category, raw =>
         {
+            if(tabAtRequest!=category || scene!="InventoryScene")return;
             var x = JsonUtility.FromJson<ItemList>(raw);
             items.Clear();
             if (x?.items != null) items.AddRange(x.items);
@@ -355,8 +357,9 @@ public sealed partial class ApiSceneController : MonoBehaviour
             SetText("TitleText", "THÚ CỦA TÔI");
             var skill = selected.skills != null && selected.skills.Length > 0 ? selected.skills[skillPage % selected.skills.Length] : null;
             SetText("SkillName", skill != null ? $"{skill.nameVi}  Lv.{skill.level}" : "Chưa có kỹ năng");
+            string trait=selected.code=="Dragon"?"Sát thương +22%":selected.code=="Wolf"?"Nhanh • Chí mạng 28%":"Hồi 1,2% HP/s • Chống chịu";
             SetText("SkillDesc", skill != null
-                ? $"{skill.description}\nHP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}"
+                ? $"{skill.description} • {trait}\nHP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}"
                 : $"HP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}");
             ApplyPetSprite(FindRect("Image"), selected);
             var icon = FindRect("SkillIcon");
@@ -412,6 +415,7 @@ public sealed partial class ApiSceneController : MonoBehaviour
         {
             SetText("CharName", DisplayPetName(selected));
             SetText("CharLevel", "Lv." + selected.level);
+            SetText("LevelText", $"Lv.{selected.level} · Tiến hóa {selected.evolutionStage}");
             ApplyPetSprite(FindRect("CharacterGroup"), selected);
             ApplyPetSprite(FindRect("ImageAvatar"), selected);
         }

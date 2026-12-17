@@ -41,7 +41,7 @@ router.get('/', asyncHandler(async (req, res) => {
 // Bảng xếp hạng thắng nhanh nhất (top 20, mỗi người 1 dòng)
 router.get('/ranking', asyncHandler(async (req,res)=>{
   const leaders=await prisma.playerProfile.findMany({
-    where:{totalMatches:{gt:0},user:{isBanned:false}},
+    where:{OR:[{totalMatches:{gt:0}},{rankPoints:{gt:0}}],user:{isBanned:false}},
     orderBy:[{rankPoints:'desc'},{totalWins:'desc'},{userId:'asc'}],take:20,
     select:{userId:true,displayName:true,rankPoints:true,totalWins:true},
   });

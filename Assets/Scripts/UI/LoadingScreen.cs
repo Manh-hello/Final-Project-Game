@@ -43,6 +43,7 @@ public class LoadingScreen : MonoBehaviour
 
     IEnumerator Start()
     {
+        apiBaseUrl = MonsterWarsApiClient.ServerUrl(apiBaseUrl);
         if (tipText && tips.Length > 0) tipText.text = tips[UnityEngine.Random.Range(0, tips.Length)];
         if (authPanel != null) ConfigureAuthPanel();
 
@@ -189,7 +190,7 @@ public class LoadingScreen : MonoBehaviour
                     MonsterWarsApiClient.Ensure().ClearCachedAccountData();
                     PlayerPrefs.SetString(MonsterWarsApiClient.TokenKey, reply.accessToken);
                     PlayerPrefs.SetString(MonsterWarsApiClient.RefreshKey,reply.refreshToken??"");
-                    PlayerPrefs.SetString("refreshToken", reply.refreshToken ?? "");
+                    PlayerPrefs.SetString(MonsterWarsApiClient.LegacyRefreshKey, reply.refreshToken ?? "");
                     PlayerPrefs.SetString("username", reply.user != null ? reply.user.username : usernameInput.text.Trim());
                     PlayerPrefs.Save();
                     authenticated = true;

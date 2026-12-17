@@ -106,6 +106,7 @@ public sealed partial class BattleSession
     public void UseFruit()
     {
         if(!Ready||Ended||Time.timeScale==0)return;
+        if(Arena || Mine){hud.ToggleBag();return;}
         if(Fruit==0){hud.Notify("Mở rương để nhận trái hồi máu");return;}
         if(hp.Current==hp.Max){hud.Notify("Máu đã đầy");return;}
         Fruit--;

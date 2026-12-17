@@ -22,7 +22,14 @@ router.get('/', asyncHandler(async (req, res) => {
     include: { item: true },
     orderBy: { itemId: 'asc' },
   });
-  res.json({ items: rows.map((r) => ({ quantity: r.quantity, equipped:r.equipped, slot:gear[r.item.code]?.slot, ...r.item })) });
+  res.json({ items: rows.map(({item,quantity,equipped})=>{
+    const bonus=gear[item.code];
+    let description=item.description;
+    if(bonus)description=bonus.hp?'+'+bonus.hp+' HP tối đa':bonus.mana?'+'+bonus.mana+' MP tối đa':'+'+bonus.speed+' tốc độ di chuyển';
+    if(item.code==='health_fruit')description='Trong trận: hồi 30 HP.';
+    if(item.code==='xp_crystal')description='Ngoài trận: +'+item.effectValue+' EXP. Trong trận: hồi 40 MP.';
+    return {...item,quantity,equipped,slot:bonus?.slot,description};
+  }) });
 }));
 
 const wear = z.object({itemCode:z.string().max(50), equipped:z.boolean()});

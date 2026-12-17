@@ -48,11 +48,35 @@ public class PlayerController2D : MonoBehaviour
         // if (attackPressed && anim) anim.SetTrigger("Attack");
     }
 
+    readonly RaycastHit2D[] terrainHits = new RaycastHit2D[16];
+    Collider2D hull;
+    Vector2 Sweep(Vector2 velocity)
+    {
+        if (!hull) hull = GetComponent<Collider2D>();
+        if (!hull || hull.isTrigger || velocity.x == 0) return velocity;
+        // Prevent the rounded capsule riding up a ledge on a horizontal dash.
+        var bounds = hull.bounds;
+        float sign = Mathf.Sign(velocity.x);
+        float step = Mathf.Abs(velocity.x) * Time.fixedDeltaTime;
+        var filter = new ContactFilter2D { useTriggers = false };
+        int count = Physics2D.BoxCast(bounds.center,
+            new Vector2(.02f, Mathf.Max(.02f,bounds.size.y-.06f)), 0,
+            Vector2.right*sign, filter, terrainHits, step + bounds.extents.x + .02f);
+        for(int i=0;i<count;i++){
+            var hit=terrainHits[i];
+            if(hit.rigidbody==rb || !hit.collider.name.StartsWith("Ground_"))continue;
+            if(sign*(hit.collider.bounds.center.x-bounds.center.x)<=0 || hit.distance<=0)continue;
+            step=Mathf.Min(step,Mathf.Max(0,hit.distance-bounds.extents.x-.015f));
+        }
+        velocity.x=sign*step/Time.fixedDeltaTime;
+        return velocity;
+    }
+
     void FixedUpdate()
     {
         if (Time.time < freezeUntil) { rb.linearVelocity = Vector2.zero; return; }
-        if (Time.time < dashUntil) { rb.linearVelocity = new Vector2(dashVelocity, 0); return; }
+        if (Time.time < dashUntil) { rb.linearVelocity = Sweep(new Vector2(dashVelocity, 0)); return; }
         Vector2 target = new Vector2(input.x * speed, input.y * verticalSpeed);
-        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, target, acceleration * Time.fixedDeltaTime);
+        rb.linearVelocity = Sweep(Vector2.MoveTowards(rb.linearVelocity, target, acceleration * Time.fixedDeltaTime));
     }
 }

@@ -1,0 +1,254 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public sealed partial class BattleSession
+{
+    string mode;
+    public bool Mine=>mode=="CrystalMine";
+    public bool Arena=>mode=="CrystalArena";
+    float healAt;
+    Sprite panorama;
+    readonly List<string> treasure=new();
+    static string ItemName(string code)=>code switch{
+        "health_fruit"=>"Quả hồi phục","xp_crystal"=>"Tinh thể EXP","upgrade_stone"=>"Đá cường hóa",_=>code
+    };
+
+    void Backdrop()
+    {
+        var cam=Camera.main;
+        var tex=Resources.Load<Texture2D>("ZoneFields");
+        panorama=Sprite.Create(tex,new Rect(0,Arena?2:tex.height/2+2,tex.width,tex.height/2-4),Vector2.one*.5f,100,0,SpriteMeshType.FullRect);
+        foreach(var sr in FindObjectsByType<SpriteRenderer>()){
+            if(sr.transform.IsChildOf(transform))continue;
+            if(!Arena && sr.GetComponent<Collider2D>()){
+                sr.color=new Color(.42f,.81f,.85f);
+                sr.sortingLayerID=actor.sortingLayerID;
+                sr.sortingOrder=actor.sortingOrder-2;
+            }else sr.enabled=false;
+        }
+        var bg=Mark(0,0,1,1,Color.white);
+        bg.sprite=panorama;
+        bg.sortingOrder=actor.sortingOrder-5;
+        bg.transform.SetParent(cam.transform,false);
+        bg.transform.localPosition=new Vector3(0,0,15);
+        float height=2*cam.orthographicSize;
+        bg.transform.localScale=new Vector3(height*cam.aspect/panorama.bounds.size.x,height/panorama.bounds.size.y,1);
+    }
+
+    IEnumerator Vaults()
+    {
+        Backdrop();
+        for(int i=0;i<3;i++){
+            var spec=Data.spawns[i];
+            float goal=i==0?8:i==1?finishX*.5f:finishX;
+            var chest=Chest(goal+4);
+            chest.transform.localScale=Vector3.one*1.4f;
+            chest.color=new Color(.55f,.55f,.65f);
+            yield return Approach(i);
+            Wave=i+1;
+            var guard=Instantiate(catalog.enemy,new Vector3(goal+3,Ground,0),Quaternion.identity).GetComponent<EnemyAI>();
+            guard.name=spec.monsterCode;
+            enemies.Add(guard);
+            var life=guard.GetComponent<Health>();
+            life.OnDied+=()=>CountKill(spec.monsterCode);
+            guard.Setup(spec,enemyFrames[i],i,this);
+            if(i==2)Theme("boss");
+            string caption=$"Lv.{spec.level}  •  {spec.rarity}";
+            var tag=hud.Tag(i==2?Color.magenta:Color.yellow);
+            hud.Boss(life,spec.nameVi+"  "+caption);
+            RouteHint="Hạ quái giữ rương   "+(i+1)+"/3";
+            while(!life.IsDead && !Ended){
+                hud.Track(tag,guard.transform.position+Vector3.up*(i==2?2.1f:1.55f),caption);
+                yield return null;
+            }
+            Destroy(tag.gameObject);
+            if(Ended)yield break;
+            chest.color=Color.white;
+            RouteHint="Đến gần bảo vật để mở";
+            while(Mathf.Abs(transform.position.x-chest.transform.position.x)>1.4f && !Ended)yield return null;
+            if(Ended)yield break;
+            bool saved=false;
+            for(int retry=0;!saved;retry++){
+                string error=null;
+                yield return api.Request("POST","/api/zones/chest",JsonUtility.ToJson(new Claim{room=Data.room,index=i,defeated=spec.monsterCode}),_=>saved=true,e=>error=e);
+                if(!saved){
+                    if(retry>=3){Ended=true;hud.Error(error??"Chưa mở được rương",Restart);yield break;}
+                    hud.Notify(error??"Đang thử lưu lại…");
+                    yield return new WaitForSecondsRealtime(2);
+                }
+            }
+            treasure.Add(ItemName(spec.kind)+" ×"+spec.count);
+            hud.Notify("Đã nhận "+treasure.Last());
+            Chests++;
+            checkpoint=new Vector2(goal+4,Ground);
+            Cue("chest");
+            Destroy(chest.gameObject);
+            ClearZone(i);
+            RouteHint=null;
+        }
+        End(true);
+    }
+    [Serializable] class Claim { public string room,defeated; public int index; }
+    void VaultResult(bool win)
+    {
+        Saved=true;
+        hud.ZoneResult(win?"ĐÃ MỞ HẾT KHO BÁU":"ĐÃ HẾT HP",$"{Chests}/3 rương",string.Join("\n",treasure));
+    }
+
+    [Serializable] class Order {public string room;public float dx,dy;public int cast=-1;public bool leave;}
+    [Serializable] class Duelist {
+        public string id,name,code;
+        public bool me,online,shield;
+        public float x,y,revive,castX,castY;
+        public int hp,maxHp,mp,face,cast,castFace,seq,kills,damage;
+    }
+    [Serializable] class Prize {public string kind;public int id,count;public float x,y;}
+    [Serializable] class Round {
+        public float wait,remaining;
+        public bool done;
+        public int points,place;
+        public Duelist[] players;
+        public Prize[] nodes,loot;
+        public float[] cooldown;
+    }
+    class Rival { public SpriteRenderer art;public Text tag;public int seq,life;public float animation;public int row; }
+    readonly Dictionary<string,Rival> rivals=new();
+    readonly Dictionary<int,SpriteRenderer> lootIcons=new();
+    int pendingCast=-1,collected;
+    bool movingOnline;
+    public string RankStatus{get;private set;}
+    void SendLeave(){
+        api.StartCoroutine(api.Request("POST","/api/zones/sync",JsonUtility.ToJson(new Order{room=Data.room,leave=true}),_=>{},_=>{}));
+    }
+    IEnumerator Duel()
+    {
+        motor.enabled=false;
+        body.simulated=false;
+        mana.enabled=false;
+        var cam=Camera.main;
+        var follow=cam.GetComponent<ForestCameraFollow>();
+        if(follow)follow.enabled=false;
+        cam.orthographicSize=Mathf.Max(5.6f,10f/cam.aspect);
+        cam.transform.position=new Vector3(0,2,-10);
+        Backdrop();
+        int failed=0;
+        while(!Ended){
+            var k=Keyboard.current;
+            var order=new Order{room=Data.room,cast=pendingCast};
+            pendingCast=-1;
+            if(k!=null){
+                if(k.aKey.isPressed||k.leftArrowKey.isPressed)order.dx--;
+                if(k.dKey.isPressed||k.rightArrowKey.isPressed)order.dx++;
+                if(k.sKey.isPressed||k.downArrowKey.isPressed)order.dy--;
+                if(k.wKey.isPressed||k.upArrowKey.isPressed||k.spaceKey.isPressed)order.dy++;
+            }
+            Round round=null;
+            string error=null;
+            yield return api.Request("POST","/api/zones/sync",JsonUtility.ToJson(order),s=>round=JsonUtility.FromJson<Round>(s),e=>error=e);
+            if(round==null){
+                if(++failed>=5){Ended=true;hud.Error(error??"Mất kết nối",Restart);yield break;}
+                RouteHint="Đang kết nối lại…";
+                yield return new WaitForSecondsRealtime(.5f);
+                continue;
+            }
+            failed=0;
+            ShowRound(round);
+            if(round.done){
+                RouteHint="Kết thúc";
+                hud.Refresh(hp,mana,Wave,Kills,total);
+                Ended=Saved=true;
+                var text=string.Join("\n",round.players.OrderByDescending(p=>p.kills).ThenByDescending(p=>p.damage)
+                    .Select(p=>(p.me?"Bạn":p.name)+"   "+p.kills+" mạng   "+p.damage+" DMG"));
+                text+="\n"+string.Join("  ",round.loot.Select(d=>ItemName(d.kind)+" ×"+d.count));
+                hud.ZoneResult(round.players.Length==1?"LUYỆN TẬP":"HẠNG "+round.place,"+"+round.points+" điểm hạng",text);
+                yield break;
+            }
+            yield return new WaitForSecondsRealtime(.055f);
+        }
+    }
+    void ShowRound(Round round){
+        for(int i=0;i<4;i++)next[i]=Time.time+round.cooldown[i];
+        foreach(var a in rivals.Values){a.art.enabled=false;a.tag.enabled=false;}
+        foreach(var p in round.players){
+            Vector3 pos=new Vector3(p.x,p.y,0);
+            var kitP=catalog.Get(p.code);
+            if(!rivals.TryGetValue(p.id,out var a)){
+                a=rivals[p.id]=new Rival{art=p.me?view:Mark(p.x,p.y,1,1,Color.white),tag=hud.Tag(p.me?Color.yellow:Color.white),life=p.hp};
+                a.art.sortingOrder=actor.sortingOrder+(p.me?2:1);
+            }
+            bool moving=(a.art.transform.position-pos).sqrMagnitude>.001f;
+            a.art.enabled=a.tag.enabled=p.online && p.hp>0;
+            if(a.life>p.hp)DamagePopup.Spawn(pos+Vector3.up,(a.life-p.hp).ToString(),Color.red);
+            a.life=p.hp;
+            hud.Track(a.tag,pos+Vector3.up*1.32f,(p.me?"Bạn":p.name)+"   "+p.hp+"/"+p.maxHp+(p.shield?"  ♦":""));
+            if(p.seq!=a.seq){
+                a.seq=p.seq;
+                a.animation=Time.time+.4f;
+                a.row=p.code=="Dragon" && p.cast<2?1-p.cast:p.cast;
+                StartCoroutine(DuelFx(p,kitP));
+                if(p.me){castIndex=p.cast;castTime=Time.time;}
+            }
+            if(p.me){
+                transform.position=pos;
+                actor.flipX=p.face<0;
+                movingOnline=moving;
+                hp.Sync(p.hp);
+                mana.ResetForBattle(Data.pet.maxMana,0);
+                mana.TrySpend(Data.pet.maxMana-p.mp);
+                Kills=p.kills;
+                RankStatus=$"{p.kills} mạng  •  {p.damage} DMG";
+                RouteHint=round.wait>0?$"Chờ {Mathf.CeilToInt(round.wait)}s   •   {round.players.Length}/6":
+                    p.hp==0?$"Hồi sinh {Mathf.CeilToInt(p.revive)}s":$"{Mathf.CeilToInt(round.remaining)}s   •   {(round.players.Length==1?"Luyện tập":round.players.Length+" đấu sĩ")}";
+            }else{
+                a.art.flipX=p.face<0;
+                a.art.transform.position=pos;
+                bool casting=Time.time<a.animation;
+                a.art.sprite=casting?kitP.casts[a.row*4+Mathf.Clamp((int)((Time.time-a.animation+.4f)*10),0,3)]:kitP.movement[(moving?6:0)+(int)(Time.time*10)%6];
+                a.art.transform.localScale=transform.lossyScale*(casting?.55f:1);
+            }
+        }
+        foreach(var key in lootIcons.Keys.Where(id=>!round.nodes.Any(d=>d.id==id)).ToArray()){
+            Destroy(lootIcons[key].gameObject);lootIcons.Remove(key);
+        }
+        foreach(var d in round.nodes){
+            if(lootIcons.ContainsKey(d.id))continue;
+            var drop=lootIcons[d.id]=Mark(d.x,d.y,1,1,Color.white);
+            drop.sprite=catalog.Icon(d.kind);
+            StartCoroutine(FallPrize(drop));
+            drop.transform.localScale=Vector3.one*.8f/drop.sprite.bounds.size.y;
+        }
+        int count=round.loot.Sum(d=>d.count);
+        if(count>collected){collected=count;Cue("chest");hud.Notify("Đã nhặt "+count+" vật phẩm • Lưu cuối trận");}
+    }
+    IEnumerator FallPrize(SpriteRenderer drop)
+    {
+        var end=drop.transform.position;
+        for(float t=0;t<.35f && drop;t+=Time.deltaTime){
+            drop.transform.position=end+Vector3.up*(1.5f*(1-t*t/.1225f));
+            yield return null;
+        }
+        if(drop)drop.transform.position=end;
+    }
+    IEnumerator DuelFx(Duelist p,BattleCatalog.Kit k)
+    {
+        var fx=Instantiate(k.effects[p.cast],new Vector3(p.castX,p.castY,0),Quaternion.identity);
+        foreach(var script in fx.GetComponentsInChildren<MonoBehaviour>())script.enabled=false;
+        foreach(var col in fx.GetComponentsInChildren<Collider2D>())col.enabled=false;
+        foreach(var sr in fx.GetComponentsInChildren<SpriteRenderer>()){sr.sortingLayerID=actor.sortingLayerID;sr.sortingOrder=actor.sortingOrder+5;}
+        sound.PlayOneShot(k.sounds[p.cast],.22f);
+        fx.transform.localScale=new Vector3(p.castFace,1,1);
+        bool bolt=p.code=="Dragon"?p.cast>=2:p.code=="Wolf"?p.cast==2:p.cast==1;
+        bool heal=p.code=="CarnivorousPlant" && p.cast==3;
+        fx.transform.position+=Vector3.right*((heal?0:1.15f)*p.castFace);
+        for(float t=0;t<.52f && fx;t+=Time.deltaTime){
+            if(bolt)fx.transform.position+=Vector3.right*(p.castFace*12*Time.deltaTime);
+            yield return null;
+        }
+        if(fx)Destroy(fx);
+    }
+}

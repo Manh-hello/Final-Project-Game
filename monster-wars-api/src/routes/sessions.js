@@ -1,4 +1,5 @@
-import { bonuses, gear } from '../services/gear.js';
+import { gear } from '../services/gear.js';
+import { fighter } from '../services/fighter.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -52,8 +53,6 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
       data: { status: 'abandoned', endedAt: new Date() },
     });
 
-    const mult = Number(pet.pet.evolutions.find(e => e.stage === pet.evolutionStage)?.statMultiplier ?? 1);
-    const bonus=await bonuses(tx,userId);
     const session = await tx.gameSession.create({ data: { userId, mapId: map.id, userPetId } });
     await tx.userMap.update({ where: { userId_mapId: { userId, mapId: map.id } }, data: { timesPlayed: { increment: 1 } } });
     await tx.playerProfile.update({ where: { userId }, data: { lastMapId: map.id, selectedUserPetId: userPetId } });
@@ -62,12 +61,7 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
     return {
       sessionId: session.id,
       map: { id: map.id, code: map.code, loadingScene: map.loadingScene },
-      pet: { userPetId, code: pet.pet.code, stageName:pet.pet.evolutions.find(e=>e.stage===pet.evolutionStage)?.nameVi, level: pet.level, evolutionStage: pet.evolutionStage,
-        maxHp: Math.round((pet.pet.baseHp + pet.pet.hpPerLevel*(pet.level-1))*mult) + bonus.hp,
-        maxMana: Math.round((pet.pet.baseMana + pet.pet.manaPerLevel*(pet.level-1))*mult) + bonus.mana,
-        speed: Number(pet.pet.moveSpeed)+bonus.speed, regen: pet.pet.manaRegen,
-        skills: pet.pet.skills.map(({skill})=>({...skill,level:pet.skills.find(x=>x.skillId===skill.id)?.level ?? 1})),
-      },
+      pet: await fighter(tx,pet),
       spawns: spawns.map((s) => ({
         monsterCode: s.monster.code, nameVi: s.monster.nameVi, totalToSpawn: s.totalToSpawn, maxAlive: s.maxAlive,
         spawnInterval: s.spawnInterval, maxHp: s.monster.maxHp, attackDamage: s.monster.attackDamage,

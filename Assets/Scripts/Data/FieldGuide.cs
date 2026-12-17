@@ -69,7 +69,18 @@ public sealed partial class ApiSceneController
         scale.referenceResolution=new Vector2(1280,720);scale.matchWidthOrHeight=Screen.width*9>Screen.height*16?1:0;
         sheet=(RectTransform)go.transform;
         if(menu){
-            var entry=Chip("Guide","SỔ TAY",0,-49,182,54,()=>ShowPage(0),true);
+            var entry=Chip("Guide","SỔ TAY",-78,-49,151,54,()=>ShowPage(0),true);
+            foreach (bool ranked in new[]{false,true}) {
+                string map=ranked?"CrystalArena":"CrystalMine";
+                var button=Chip(map,ranked?"ĐẤU HẠNG":"KHAI THÁC",ranked?80:-232,-49,150,54,
+                    ()=>UnityEngine.SceneManagement.SceneManager.LoadScene(map),true);
+                var rect=(RectTransform)button.transform;
+                rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);
+            }
+            var store=Chip("Shop","SHOP",232,-49,138,54,OpenShop,true);
+            var anchor=(RectTransform)store.transform;
+            anchor.anchorMin=anchor.anchorMax=new Vector2(.5f,1);
+            store.GetComponent<Image>().color=new Color(.65f,1,.84f);
             bookTitle=entry.GetComponentInChildren<Text>();
             StartCoroutine(api.Request("GET","/api/quests",null,raw=>Badge(JsonUtility.FromJson<QuestList>(raw).quests),_=>{}));
             var r=(RectTransform)entry.transform;r.anchorMin=r.anchorMax=new Vector2(.5f,1);
@@ -84,7 +95,7 @@ public sealed partial class ApiSceneController
         if(processing)return;
         revision++;overlay.gameObject.SetActive(false);
     }
-    void Header(string title)
+    void Header(string title,bool tabs=true)
     {
         revision++;
         overlay.gameObject.SetActive(true);
@@ -93,7 +104,7 @@ public sealed partial class ApiSceneController
         }
         Note(title,0,265,780,50,30,goldInk);
         Chip("CloseGuide","×",470,265,58,48,CloseBook);
-        if(scene!="MainMenu")return;
+        if(!tabs || scene!="MainMenu")return;
         for(int i=0;i<pages.Length;i++){
             int k=i;
             Chip("Page"+i,pages[i],-354+236*i,198,220,54,()=>ShowPage(k),k==tab);

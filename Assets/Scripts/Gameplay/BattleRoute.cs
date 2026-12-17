@@ -8,16 +8,23 @@ public sealed partial class BattleSession
     public float Left { get; private set; }
     public float Right { get; private set; }
     public string RouteHint { get; private set; }
-    float finishX;
+    float finishX,flightTop;
     Sprite markSprite;
     static readonly string[] Zones = {"Tiền tuyến", "Tinh anh", "Cổng Boss"};
 
     void PrepareRoute()
     {
         Ground = transform.position.y;
-        // Battle movement uses the bounded flight lane. Scenery colliders would
-        // otherwise push the character above the range of ground attacks.
-        GetComponent<Collider2D>().isTrigger = true;
+        var collider=GetComponent<Collider2D>();
+        collider.isTrigger=false;
+        body.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
+        body.freezeRotation=true;
+        body.gravityScale=0;
+        // Clear even the highest platform while keeping terrain solid during dash.
+        flightTop=Ground+3.8f;
+        foreach(var c in FindObjectsByType<Collider2D>())
+            if(!c.isTrigger && c.name.StartsWith("Ground_"))
+                flightTop=Mathf.Max(flightTop,c.bounds.max.y+collider.bounds.extents.y+.35f);
         var cam = Camera.main.GetComponent<ForestCameraFollow>();
         finishX = cam ? cam.mapMax.x - 12 : 94;
         Left = transform.position.x - 3;
@@ -29,7 +36,7 @@ public sealed partial class BattleSession
     void ConstrainPlayer()
     {
         var p = body.position;
-        var safe = new Vector2(Mathf.Clamp(p.x, Left, Right), Mathf.Clamp(p.y, Ground, Ground+2.6f));
+        var safe = new Vector2(Mathf.Clamp(p.x, Left, Right), Mathf.Clamp(p.y, Ground, flightTop));
         if (safe != p) body.position = safe;
     }
 
@@ -38,9 +45,9 @@ public sealed partial class BattleSession
         float goal = index == 0 ? 8 : index == 1 ? finishX*.5f : finishX;
         float supply = (transform.position.x + goal)*.5f;
         var marker = Mark(goal, Ground+1.9f, .55f, .55f, new Color(1,.75f,.18f),45);
-        var pickup = index == 0 ? null : Chest(supply);
+        var pickup = Mine || index == 0 ? null : Chest(supply);
         float trapX=goal-7;
-        var trap=index==0 ? null : Mark(trapX,Ground-.52f,3,.17f,Color.red);
+        var trap=Mine || index==0 ? null : Mark(trapX,Ground-.52f,3,.17f,Color.red);
         int lastDistance=-1;
         while (transform.position.x < goal)
         {
@@ -57,7 +64,7 @@ public sealed partial class BattleSession
                 }
             }
             if(trap && transform.position.x>=trapX-6){RouteHint="Bẫy!    Giữ W để bay lên";lastDistance=-1;}
-            else if(distance!=lastDistance){lastDistance=distance;RouteHint=$"{Zones[index]}    {distance} m  →";}
+            else if(distance!=lastDistance){lastDistance=distance;RouteHint=$"{(Mine?"Kho báu "+(index+1):Zones[index])}    {distance} m  →";}
             marker.transform.position = new Vector3(goal,Ground+1.9f+.16f*Mathf.Sin(Time.time*4),0);
             if (pickup && transform.position.x >= supply-.4f)
             {
@@ -84,7 +91,7 @@ public sealed partial class BattleSession
         foreach(var f in fences) Destroy(f.gameObject);
         fences.Clear();
         Right = finishX+10;
-        if(index<2) DamagePopup.Spawn(transform.position+Vector3.up*1.5f,"Đã mở đường",Color.green);
+        if(index<2 && !Mine) DamagePopup.Spawn(transform.position+Vector3.up*1.5f,"Đã mở đường",Color.green);
     }
 
     Vector3 SpawnPoint(int count)

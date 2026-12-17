@@ -84,8 +84,10 @@ public sealed partial class BattleHud : MonoBehaviour
         pause=ButtonAt(Box(root,"Pause",Vector2.one,-54,-46,68,60),"II",Pause);
         checkpointLabel=Label(Box(root,"Checkpoint",Vector2.one,-192,-44,196,36),"",0,0,196,32,18,Color.white);
         Panel((RectTransform)checkpointLabel.transform.parent);
+        ButtonAt(Box(root,"BattleBag",Vector2.zero,246,57,150,62),"TÚI ĐỒ  B",ToggleBag);
         var item=Box(root,"Fruit",Vector2.zero,89,57,142,80);
         ButtonAt(item,"",battle.UseFruit);
+        if(battle.Mine||battle.Arena)item.gameObject.SetActive(false);
         var fruit=Paint(Box(item,"Fruit icon",Vector2.one*.5f,-31,0,56,56),Color.white);
         fruit.sprite=battle.FruitIcon;fruit.preserveAspect=true;
         itemCount=Label(item,"Q  ×0",29,9,65,30,20,Gold);
@@ -132,7 +134,7 @@ public sealed partial class BattleHud : MonoBehaviour
     public void Refresh(Health hp,Mana mp,int wave,int kills,int total){
         condition.text=battle.Condition;
         itemCount.text="Q  ×"+battle.Fruit;
-        checkpointLabel.text=battle.CanRevive?"Hồi sinh  ×1":battle.Chests>0?"Đã hồi sinh":"Rương  0/2";
+        checkpointLabel.text=battle.Arena?battle.RankStatus:battle.Mine?$"Kho báu  {battle.Chests}/3":battle.CanRevive?"Hồi sinh  ×1":battle.Chests>0?"Đã hồi sinh":"Rương  0/2";
         if(Time.time>=hideAt)notification.gameObject.SetActive(false);
         hpText.text=$"HP   {hp.Current} / {hp.Max}";mpText.text=$"MP   {mp.Current} / {mp.Max}";
         hpFill.rectTransform.localScale=new Vector3((float)hp.Current/hp.Max,1,1);
@@ -168,6 +170,12 @@ public sealed partial class BattleHud : MonoBehaviour
     }
     public void Pause(){
         if(!battle.Ready||battle.Ended)return;
+        if(bag && bag.gameObject.activeSelf){ToggleBag();return;}
+        if(battle.Arena){
+            if(modal.gameObject.activeSelf){modal.gameObject.SetActive(false);return;}
+            Open("RỜI ĐẤU TRƯỜNG?","Trận vẫn tiếp diễn. Rời trận sẽ mất thưởng.","Tiếp tục",Pause);
+            return;
+        }
         if(Time.timeScale==0){Time.timeScale=1;battle.PauseMusic(false);modal.gameObject.SetActive(false);return;}
         Time.timeScale=0;battle.PauseMusic(true);
         Open("TẠM DỪNG","WASD / phím mũi tên để di chuyển\nJ • K • L • H để dùng kỹ năng\nQ dùng trái hồi máu   •   Esc tiếp tục","Tiếp tục",Pause);
