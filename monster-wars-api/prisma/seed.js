@@ -1,3 +1,5 @@
+import { progression } from './progression.js';
+import { combat } from './combat.js';
 // Seed dữ liệu tĩnh (idempotent: chạy nhiều lần không nhân đôi). Giá trị khởi đầu - chỉnh theo cân bằng game.
 import { PrismaClient } from '@prisma/client';
 
@@ -40,21 +42,6 @@ async function main() {
   }
 
   // ---- Kỹ năng: mỗi thú khởi đầu có ít nhất một kỹ năng hiển thị trong PlayerScene
-  const starterSkills = [
-    { petCode: 'Dragon', code: 'fire_ball', nameVi: 'Hỏa Cầu', description: 'Bắn quả cầu lửa về phía trước', damage: 10, manaCost: 10, cooldown: 2.0, speed: 8.0, lifeTime: 1.0, effectPrefab: 'dragon_nor' },
-    { petCode: 'Wolf', code: 'wind_slash', nameVi: 'Phong Trảm', description: 'Lao tới và chém mục tiêu bằng luồng gió', damage: 9, manaCost: 8, cooldown: 1.6, speed: 10.0, lifeTime: 0.8, effectPrefab: 'wolf_slash' },
-    { petCode: 'CarnivorousPlant', code: 'thorn_vine', nameVi: 'Dây Gai', description: 'Phóng dây leo gai làm chậm mục tiêu', damage: 8, manaCost: 12, cooldown: 2.2, speed: 7.0, lifeTime: 1.2, effectPrefab: 'plant_vine' },
-  ];
-  for (const { petCode, ...definition } of starterSkills) {
-    const skill = await prisma.skill.upsert({ where: { code: definition.code }, update: definition, create: definition });
-    await prisma.petSkill.upsert({
-      where: { petId_skillId: { petId: pet[petCode].id, skillId: skill.id } },
-      update: { slotIndex: 0, unlockStage: 1 },
-      create: { petId: pet[petCode].id, skillId: skill.id, slotIndex: 0, unlockStage: 1 },
-    });
-  }
-
-  // ---- Map (chuỗi mở khóa 1 -> 2 -> 3)
   const mapDefs = [
     { code: 'GamePlayMap1', loadingScene: 'LoadingMap1Scene', nameVi: 'Rừng nguyên sinh', biome: 'forest', dangerLevel: 1, recommendedLevel: 1, rewardGold: 100, rewardExp: 50, sortOrder: 1 },
     { code: 'GamePlayMap2', loadingScene: null, nameVi: 'Sa mạc tử địa', biome: 'desert', dangerLevel: 3, recommendedLevel: 10, rewardGold: 250, rewardExp: 120, sortOrder: 2 },
@@ -106,6 +93,8 @@ async function main() {
   ];
   for (const a of achs) await prisma.achievement.upsert({ where: { code: a.code }, update: a, create: a });
 
+  await prisma.$transaction(combat, { timeout: 30000 });
+  await prisma.$transaction(progression,{timeout:30000});
   console.log('Seed xong.');
 }
 

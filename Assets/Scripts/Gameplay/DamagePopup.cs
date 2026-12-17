@@ -30,6 +30,7 @@ public class DamagePopup : MonoBehaviour
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = color;
+        tmp.sortingLayerID = SortingLayer.NameToID("Foreground");
         tmp.sortingOrder = 200;
     }
 

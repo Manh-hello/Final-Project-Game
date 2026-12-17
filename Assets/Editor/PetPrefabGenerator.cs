@@ -23,7 +23,7 @@ public static class PetPrefabGenerator
         string[] codes = { "Dragon", "Wolf", "CarnivorousPlant" };
         foreach (var code in codes)
         {
-            var path = "Assets/Sprites/Players/" + code + ".png";
+            var path = "Assets/Art/Sprites/Characters/Players/" + code + ".png";
             var sprites = AssetDatabase.LoadAllAssetsAtPath(path);
             Sprite sprite = null;
             foreach (var asset in sprites) if (asset is Sprite s) { sprite = s; break; }

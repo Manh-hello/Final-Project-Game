@@ -15,6 +15,11 @@
 node_modules
 .env
 *.log
+.venv-doc-tools/
+.uv-cache/
+.uv-python/
+.docker-config/
+.anythingllm/
 
 *.csproj
 *.sln

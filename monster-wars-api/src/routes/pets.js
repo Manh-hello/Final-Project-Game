@@ -1,3 +1,4 @@
+import { bonuses } from '../services/gear.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -70,11 +71,12 @@ async function loadOwned(db, userId, userPetId) {
 
 // "Thú sở hữu: N"
 router.get('/', asyncHandler(async (req, res) => {
-  const [list, profile] = await Promise.all([
+  const [bonus, list, profile] = await Promise.all([
+    bonuses(prisma,req.user.id),
     prisma.userPet.findMany({ where: { userId: req.user.id }, include: petInclude, orderBy: { id: 'asc' } }),
     prisma.playerProfile.findUnique({ where: { userId: req.user.id }, select: { selectedUserPetId: true } }),
   ]);
-  res.json({ selectedUserPetId: profile.selectedUserPetId, pets: list.map(shape) });
+  res.json({ selectedUserPetId: profile.selectedUserPetId, pets: list.map(up=>{const p=shape(up);p.stats.maxHp+=bonus.hp;p.stats.maxMana+=bonus.mana;p.stats.moveSpeed+=bonus.speed;return p;}) });
 }));
 
 router.get('/:id', asyncHandler(async (req, res) => {

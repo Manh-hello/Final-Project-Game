@@ -1,0 +1,98 @@
+{
+  "dragon_nor": {
+    "duration": 0.22997732426303855,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.15893752581010923,
+    "clipping": 0,
+    "loop": false
+  },
+  "fire-breath": {
+    "duration": 0.4799773242630386,
+    "sampleRate": 44100,
+    "peak": 0.8899999999999999,
+    "rms": 0.12908798847068007,
+    "clipping": 0,
+    "loop": false
+  },
+  "dragon_meteor": {
+    "duration": 0.6399773242630385,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.12145380437084939,
+    "clipping": 0,
+    "loop": false
+  },
+  "dragon_echo": {
+    "duration": 0.7599773242630385,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.12081718441168092,
+    "clipping": 0,
+    "loop": false
+  },
+  "WolfClaw": {
+    "duration": 0.22997732426303855,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.1467876959245485,
+    "clipping": 0,
+    "loop": false
+  },
+  "WolfFang": {
+    "duration": 0.4799773242630386,
+    "sampleRate": 44100,
+    "peak": 0.8900000000000001,
+    "rms": 0.13175641739583646,
+    "clipping": 0,
+    "loop": false
+  },
+  "WolfHowl": {
+    "duration": 0.6399773242630385,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.1713051385308981,
+    "clipping": 0,
+    "loop": false
+  },
+  "WolfDash": {
+    "duration": 0.7599773242630385,
+    "sampleRate": 44100,
+    "peak": 0.8900000000000001,
+    "rms": 0.13840159225211254,
+    "clipping": 0,
+    "loop": false
+  },
+  "PlantThornWhip": {
+    "duration": 0.22997732426303855,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.12087834265106949,
+    "clipping": 0,
+    "loop": false
+  },
+  "PlantVenom": {
+    "duration": 0.4799773242630386,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.12071644788222416,
+    "clipping": 0,
+    "loop": false
+  },
+  "PlantBite": {
+    "duration": 0.6399773242630385,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.127608274736934,
+    "clipping": 0,
+    "loop": false
+  },
+  "PlantHeal": {
+    "duration": 0.7599773242630385,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.1713419988447884,
+    "clipping": 0,
+    "loop": false
+  }
+}

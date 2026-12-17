@@ -36,9 +36,9 @@ public static class BiomeMapBuilder
         var forest = source.GetRootGameObjects().First(g => g.name == "ForestMap_Designed").transform.Find("03_Ground_WithColliders");
         float forestWidth = forest.GetComponentsInChildren<Collider2D>().Max(c => c.bounds.max.x) - forest.GetComponentsInChildren<Collider2D>().Min(c => c.bounds.min.x);
         if (forestWidth > 136) throw new InvalidOperationException("Forest is wider than planned new maps; increase new map dimensions first.");
-        Folder("Assets/Sprites/Environment/Desert"); Folder("Assets/Sprites/Environment/Snow");
+        Folder("Assets/Art/Sprites/Environment/Desert"); Folder("Assets/Art/Sprites/Environment/Snow");
         Folder("Assets/Prefabs/Environment/Desert"); Folder("Assets/Prefabs/Environment/Snow");
-        material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Environment/Forest_Unlit.mat");
+        material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/Environment/Forest_Unlit.mat");
         if (!material) throw new InvalidOperationException("Shared unlit sprite material missing.");
         BuildAssets("Desert", false); BuildAssets("Snow", true);
         if (!EditorSceneManager.SaveScene(source, "Assets/Scenes/GamePlayMap2.unity", true) || !EditorSceneManager.SaveScene(source, "Assets/Scenes/GamePlayMap3.unity", true))
@@ -62,7 +62,7 @@ public static class BiomeMapBuilder
 
     static void CopyArt(string name, string suffix)
     {
-        string target = "Assets/Sprites/Environment/" + name + "/" + name + "_" + suffix + ".png";
+        string target = "Assets/Art/Sprites/Environment/" + name + "/" + name + "_" + suffix + ".png";
         if (File.Exists(target)) return;
         File.Copy("Art/MapPacks/" + name + "/" + name + "_" + suffix + ".png", target);
         AssetDatabase.ImportAsset(target);
@@ -71,7 +71,7 @@ public static class BiomeMapBuilder
     static void BuildAssets(string name, bool isSnow)
     {
         CopyArt(name, "Atlas"); CopyArt(name, "Background");
-        string path = "Assets/Sprites/Environment/" + name + "/" + name + "_Atlas.png";
+        string path = "Assets/Art/Sprites/Environment/" + name + "/" + name + "_Atlas.png";
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
         importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Multiple;
         importer.spritePixelsPerUnit = 100; importer.alphaIsTransparency = true; importer.mipmapEnabled = false;
@@ -104,8 +104,8 @@ public static class BiomeMapBuilder
         var outlineProvider = provider.GetDataProvider<ISpriteOutlineDataProvider>();
         foreach (var item in outlines) outlineProvider.SetOutlines(item.Key, item.Value);
         provider.Apply(); importer.SaveAndReimport(); importer.isReadable = false; importer.SaveAndReimport();
-        var ice = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Materials/Environment/Snow_Ice.physicsMaterial2D");
-        if (isSnow && !ice) { ice = new PhysicsMaterial2D("Snow_Ice") { friction = 0.02f, bounciness = 0 }; AssetDatabase.CreateAsset(ice, "Assets/Materials/Environment/Snow_Ice.physicsMaterial2D"); }
+        var ice = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Art/Materials/Environment/Snow_Ice.physicsMaterial2D");
+        if (isSnow && !ice) { ice = new PhysicsMaterial2D("Snow_Ice") { friction = 0.02f, bounciness = 0 }; AssetDatabase.CreateAsset(ice, "Assets/Art/Materials/Environment/Snow_Ice.physicsMaterial2D"); }
         foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>())
         {
             var go = new GameObject(sprite.name); var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = sprite; sr.sharedMaterial = material;
@@ -132,7 +132,7 @@ public static class BiomeMapBuilder
             }
             PrefabUtility.SaveAsPrefabAsset(go, "Assets/Prefabs/Environment/" + name + "/" + sprite.name + ".prefab"); UnityEngine.Object.DestroyImmediate(go);
         }
-        var bg = (TextureImporter)AssetImporter.GetAtPath("Assets/Sprites/Environment/" + name + "/" + name + "_Background.png");
+        var bg = (TextureImporter)AssetImporter.GetAtPath("Assets/Art/Sprites/Environment/" + name + "/" + name + "_Background.png");
         bg.textureType = TextureImporterType.Sprite; bg.spriteImportMode = SpriteImportMode.Single; bg.spritePixelsPerUnit = 100;
         bg.mipmapEnabled = false; bg.filterMode = FilterMode.Bilinear; bg.wrapMode = TextureWrapMode.Clamp; bg.maxTextureSize = 2048;
         bg.textureCompression = TextureImporterCompression.Uncompressed; bg.SaveAndReimport();
@@ -172,7 +172,7 @@ public static class BiomeMapBuilder
         detailGroup = Group(map.transform, "02_Decorations"); effectGroup = Group(map.transform, "03_AmbientEffects");
         var markers = Group(map.transform, "04_GameplayMarkers");
         var backdrop = new GameObject(name + "_DistantBackground"); backdrop.transform.SetParent(map.transform, false);
-        var backgroundRenderer = backdrop.AddComponent<SpriteRenderer>(); backgroundRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/" + name + "/" + name + "_Background.png");
+        var backgroundRenderer = backdrop.AddComponent<SpriteRenderer>(); backgroundRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Environment/" + name + "/" + name + "_Background.png");
         backgroundRenderer.sharedMaterial = material; backgroundRenderer.sortingLayerName = "Background"; backgroundRenderer.sortingOrder = -100;
         var background = backdrop.AddComponent<BiomeBackdrop>(); background.levelCenterX = (Left + right) * 0.5f;
         if (isSnow) SnowLayout(); else DesertLayout();

@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 6e53c56b9a2b9114a9ac1d988f89339c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2090589806632476358
+    second: PetForms_0
+  - first:
+      213: -3553417518961789334
+    second: PetForms_1
+  - first:
+      213: -6862132278861159480
+    second: PetForms_2
+  - first:
+      213: -146105942735131505
+    second: PetForms_3
+  - first:
+      213: -4866483735228217697
+    second: PetForms_4
+  - first:
+      213: 3256560318521878024
+    second: PetForms_5
+  - first:
+      213: -5766017825408495447
+    second: PetForms_6
+  - first:
+      213: -5138479834799481941
+    second: PetForms_7
+  - first:
+      213: -8278087164052322716
+    second: PetForms_8
+  - first:
+      213: -8986338763274374134
+    second: PetForms_9
+  - first:
+      213: 4691174589564066558
+    second: PetForms_10
+  - first:
+      213: 6864225966776565846
+    second: PetForms_11
+  - first:
+      213: -6148119468400953720
+    second: PetForms_12
+  - first:
+      213: 49980943897923299
+    second: PetForms_13
+  - first:
+      213: -4353888442937740014
+    second: PetForms_14
+  - first:
+      213: -2286368281652485418
+    second: PetForms_15
+  - first:
+      213: 7477713965299992903
+    second: PetForms_16
+  - first:
+      213: 5623373721828432141
+    second: PetForms_17
+  - first:
+      213: -6977589235123040892
+    second: PetForms_18
+  - first:
+      213: 5384975126363945454
+    second: PetForms_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PetForms_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 507
+        width: 479
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce916b4a54430d10800000000000000
+      internalID: 2090589806632476358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_1
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 462
+        width: 545
+        height: 560
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66f1a3e799bfaec0800000000000000
+      internalID: -3553417518961789334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_2
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 871
+        width: 37
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c32dbcac0fc4c0a0800000000000000
+      internalID: -6862132278861159480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_3
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 1008
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ce2bf4b6de8fdf0800000000000000
+      internalID: -146105942735131505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_4
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 501
+        width: 463
+        height: 507
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96818893d6c67cb0800000000000000
+      internalID: -4866483735228217697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_5
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 949
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806212f0b50a13d20800000000000000
+      internalID: 3256560318521878024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_6
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 943
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0d4f3665dfaffa0800000000000000
+      internalID: -5766017825408495447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_7
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 982
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babd449a0d370b8b0800000000000000
+      internalID: -5138479834799481941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 753
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466c0fe55935e1d80800000000000000
+      internalID: -8278087164052322716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_9
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 611
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0435b7a18c1a4380800000000000000
+      internalID: -8986338763274374134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_10
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 519
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa1e4e2f666a1140800000000000000
+      internalID: 4691174589564066558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_11
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 507
+        width: 61
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650cab70621a24f50800000000000000
+      internalID: 6864225966776565846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 483
+        height: 473
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8863c49eaed7daaa0800000000000000
+      internalID: -6148119468400953720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_13
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 0
+        width: 505
+        height: 498
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee0396576191b000800000000000000
+      internalID: 49980943897923299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_14
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 0
+        width: 519
+        height: 500
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215740f6781e393c0800000000000000
+      internalID: -4353888442937740014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_15
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 402
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2226a59203540e0800000000000000
+      internalID: -2286368281652485418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_16
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 408
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7490fa99b3d26c760800000000000000
+      internalID: 7477713965299992903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_17
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 357
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0999d82b9c3a0e40800000000000000
+      internalID: 5623373721828432141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_18
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 257
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dc6eb3f8f9a2f90800000000000000
+      internalID: -6977589235123040892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PetForms_19
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 29
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee9bc3bb8564bba40800000000000000
+      internalID: 5384975126363945454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PetForms_0: 2090589806632476358
+      PetForms_1: -3553417518961789334
+      PetForms_10: 4691174589564066558
+      PetForms_11: 6864225966776565846
+      PetForms_12: -6148119468400953720
+      PetForms_13: 49980943897923299
+      PetForms_14: -4353888442937740014
+      PetForms_15: -2286368281652485418
+      PetForms_16: 7477713965299992903
+      PetForms_17: 5623373721828432141
+      PetForms_18: -6977589235123040892
+      PetForms_19: 5384975126363945454
+      PetForms_2: -6862132278861159480
+      PetForms_3: -146105942735131505
+      PetForms_4: -4866483735228217697
+      PetForms_5: 3256560318521878024
+      PetForms_6: -5766017825408495447
+      PetForms_7: -5138479834799481941
+      PetForms_8: -8278087164052322716
+      PetForms_9: -8986338763274374134
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -60,7 +60,7 @@ public static class ForestMapIntegration
         var sprite = player.GetComponent<SpriteRenderer>();
         if (sprite) { Undo.RecordObject(sprite, "Sort player in front of terrain"); sprite.sortingLayerName = "Characters"; sprite.sortingOrder = 10; }
         var body = player.GetComponent<Rigidbody2D>();
-        var noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Materials/Environment/Player_NoFriction.physicsMaterial2D");
+        var noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>("Assets/Art/Materials/Environment/Player_NoFriction.physicsMaterial2D");
         if (body)
         {
             Undo.RecordObject(body, "Configure map flight collisions");

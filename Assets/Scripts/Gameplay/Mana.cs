@@ -15,6 +15,14 @@ public class Mana : MonoBehaviour
     public event Action<int, int> OnChanged;   // (hiện tại, tối đa)
 
     void Awake() { current = maxMana; lastShown = maxMana; }
+    public void ResetForBattle(int amount,float regen)
+    {
+        maxMana = Mathf.Max(1,amount);
+        current = maxMana;
+        regenPerSecond = regen;
+        lastShown = -1;
+        Notify();
+    }
     void Start() => OnChanged?.Invoke(Current, maxMana);
 
     void Update()

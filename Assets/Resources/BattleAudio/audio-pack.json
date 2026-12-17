@@ -1,0 +1,101 @@
+[
+  {
+    "id": "forest",
+    "duration": 20,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.22170226720388708,
+    "clipped": 0,
+    "loop": true
+  },
+  {
+    "id": "dunes",
+    "duration": 16,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.2422145384818505,
+    "clipped": 0,
+    "loop": true
+  },
+  {
+    "id": "snow",
+    "duration": 24,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.19526461949495444,
+    "clipped": 0,
+    "loop": true
+  },
+  {
+    "id": "boss",
+    "duration": 12.8,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.23096529685612538,
+    "clipped": 0,
+    "loop": true
+  },
+  {
+    "id": "chest",
+    "duration": 0.56,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.22906385897364998,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "fruit",
+    "duration": 0.4,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.20378787845609792,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "revive",
+    "duration": 0.99,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.23744542425642529,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "win",
+    "duration": 1.3,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.24736382290497183,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "loss",
+    "duration": 1.68,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.2357311247076063,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "tap",
+    "duration": 0.17501133786848072,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.23015920051912547,
+    "clipped": 0,
+    "loop": false
+  },
+  {
+    "id": "hit",
+    "duration": 0.24,
+    "sampleRate": 44100,
+    "peak": 0.89,
+    "rms": 0.1711671574033115,
+    "clipped": 0,
+    "loop": false
+  }
+]

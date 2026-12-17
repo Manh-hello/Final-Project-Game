@@ -52,35 +52,18 @@ public class LoadingScreen : MonoBehaviour
         if (!string.IsNullOrEmpty(savedToken))
         {
             if (loadingText) loadingText.text = "Đang kiểm tra phiên đăng nhập...";
-            using (var session = UnityWebRequest.Get(apiBaseUrl.TrimEnd('/') + "/api/me"))
-            {
-                session.SetRequestHeader("Authorization", "Bearer " + savedToken);
-                session.timeout = Mathf.CeilToInt(requestTimeoutSeconds);
-                yield return session.SendWebRequest();
-                authenticated = session.result == UnityWebRequest.Result.Success;
-                if (!authenticated && (session.responseCode == 401 || session.responseCode == 403))
-                {
-                    PlayerPrefs.DeleteKey(MonsterWarsApiClient.TokenKey);
-                    PlayerPrefs.DeleteKey("refreshToken");
-                    PlayerPrefs.DeleteKey("mw.refreshToken");
-                    PlayerPrefs.DeleteKey("mw.wallet.gold");
-                    PlayerPrefs.DeleteKey("mw.wallet.gems");
-                    PlayerPrefs.Save();
-                }
-                else if (!authenticated)
-                {
-                    // Keep a saved session and cached wallet during a temporary API outage.
-                    authenticated = true;
-                    Debug.LogWarning("API session check was unavailable; continuing with the saved session and local wallet cache.");
-                }
-            }
+            var api=MonsterWarsApiClient.Ensure();
+            yield return api.Request("GET","/api/me",null,_=>authenticated=true,e=>{
+                if(e.StartsWith("401:")||e.StartsWith("403:"))api.Logout();
+                else authenticated=api.IsAuthenticated;
+            });
         }
 
         // Map loading scenes do not contain the login form. If the saved session is
         // missing or expired, send the player to the authentication LoadingScene.
         if (!authenticated && authPanel == null)
         {
-            SceneLoader.Load("LoadingScene");
+            SceneManager.LoadScene("LoadingScene");
             yield break;
         }
 
@@ -205,6 +188,7 @@ public class LoadingScreen : MonoBehaviour
                 {
                     MonsterWarsApiClient.Ensure().ClearCachedAccountData();
                     PlayerPrefs.SetString(MonsterWarsApiClient.TokenKey, reply.accessToken);
+                    PlayerPrefs.SetString(MonsterWarsApiClient.RefreshKey,reply.refreshToken??"");
                     PlayerPrefs.SetString("refreshToken", reply.refreshToken ?? "");
                     PlayerPrefs.SetString("username", reply.user != null ? reply.user.username : usernameInput.text.Trim());
                     PlayerPrefs.Save();

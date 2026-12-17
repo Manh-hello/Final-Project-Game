@@ -9,6 +9,7 @@ public class GameplayDoctor : MonoBehaviour
 
     IEnumerator Start()
     {
+        if(!Debug.isDebugBuild)yield break;
         yield return new WaitForSeconds(1f);
         Check();
         InvokeRepeating(nameof(Report), 1f, 2f);
@@ -40,11 +41,11 @@ public class GameplayDoctor : MonoBehaviour
         if (sm != null && typeof(SkillSlot).GetField("manaCost") != null && !SkillManagerUsesMana())
             Debug.LogWarning("[Doctor] Nhớ kiểm tra hàm Cast có dòng: if (mana != null && !mana.TrySpend(s.manaCost)) return;");
 
-        foreach (var e in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
+        foreach (var e in FindObjectsByType<EnemyAI>())
             foreach (var mb in e.GetComponents<MonoBehaviour>())
                 if (mb && mb.GetType().Name == "EnemyPatrol")
                     Debug.LogWarning($"[Doctor] '{e.name}' VẪN còn EnemyPatrol cũ -> xóa khỏi prefab Enemy_Slime", e);
-        if (FindObjectsByType<EnemyAI>(FindObjectsSortMode.None).Length == 0)
+        if (FindObjectsByType<EnemyAI>().Length == 0)
             Debug.LogWarning("[Doctor] Chưa thấy enemy nào mang EnemyAI (nếu spawner chưa sinh thì bỏ qua; nếu đã sinh thì prefab chưa có EnemyAI)");
     }
 
@@ -53,7 +54,7 @@ public class GameplayDoctor : MonoBehaviour
     void Report()
     {
         if (!player) return;
-        foreach (var e in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
+        foreach (var e in FindObjectsByType<EnemyAI>())
         {
             var col = e.GetComponent<Collider2D>();
             float center = Vector2.Distance(e.transform.position, player.position);

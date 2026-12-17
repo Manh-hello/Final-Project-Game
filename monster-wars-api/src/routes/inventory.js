@@ -1,3 +1,4 @@
+import { gear } from '../services/gear.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -21,7 +22,24 @@ router.get('/', asyncHandler(async (req, res) => {
     include: { item: true },
     orderBy: { itemId: 'asc' },
   });
-  res.json({ items: rows.map((r) => ({ quantity: r.quantity, ...r.item })) });
+  res.json({ items: rows.map((r) => ({ quantity: r.quantity, equipped:r.equipped, slot:gear[r.item.code]?.slot, ...r.item })) });
+}));
+
+const wear = z.object({itemCode:z.string().max(50), equipped:z.boolean()});
+router.put('/equipment', validate(wear), asyncHandler(async (req,res)=>{
+  const userId=req.user.id;
+  const {itemCode,equipped}=req.body;
+  if(!Object.hasOwn(gear,itemCode))throw badRequest('INVALID_GEAR','Trang bị không hợp lệ');
+  const slot=gear[itemCode].slot;
+  const codes=Object.keys(gear).filter(code=>gear[code].slot===slot);
+  await prisma.$transaction(async tx=>{
+    await tx.$queryRaw`SELECT id FROM users WHERE id=${userId} FOR UPDATE`;
+    const owned=await tx.userItem.findFirst({where:{userId,quantity:{gt:0},item:{code:itemCode,category:'equipment',isActive:true}}});
+    if(!owned)throw notFound('NO_GEAR','Bạn chưa sở hữu trang bị này');
+    if(equipped)await tx.userItem.updateMany({where:{userId,equipped:true,item:{code:{in:codes}}},data:{equipped:false}});
+    await tx.userItem.update({where:{userId_itemId:{userId,itemId:owned.itemId}},data:{equipped}});
+  });
+  res.json({itemCode,equipped,slot});
 }));
 
 const useSchema = z.object({

@@ -45,10 +45,13 @@ public class SkillManager : MonoBehaviour
 
     Animator anim;
     Mana mana;
+    BattleSession battle;
     readonly Dictionary<string, SkillSlot> byId = new();
 
     void Awake()
     {
+        if (gameObject.scene.name.StartsWith("GamePlayMap"))
+            battle = gameObject.AddComponent<BattleSession>();
         anim = GetComponent<Animator>();
         mana = GetComponent<Mana>();
         if (!sprite) sprite = GetComponent<SpriteRenderer>();
@@ -91,6 +94,7 @@ public class SkillManager : MonoBehaviour
 
     void Cast(SkillSlot s)
     {
+        if (battle) { battle.Cast(System.Array.IndexOf(skills,s)); return; }
         if (s.effectPrefab == null || s.spawnPoint == null) return;
         if (Time.time < s.nextReadyTime) return;
         if (mana != null && !mana.TrySpend(s.manaCost)) return;

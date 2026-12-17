@@ -12,6 +12,11 @@ public class PlayerController2D : MonoBehaviour
 
     Rigidbody2D rb;
     Vector2 input;
+    float freezeUntil;
+    public void Freeze(float seconds) => freezeUntil = Time.time + seconds;
+    float dashUntil, dashVelocity;
+    public void SetSpeed(float value) => speed = verticalSpeed = value;
+    public void Dash(float facing) { dashUntil = Time.time + .18f; dashVelocity = facing * 18; }
     static readonly int IsMoving = Animator.StringToHash("IsMoving");
 
     void Awake()
@@ -35,7 +40,7 @@ public class PlayerController2D : MonoBehaviour
         input = new Vector2(x, y);
 
         if (sprite && x != 0f) sprite.flipX = x < 0f;
-        if (anim) anim.SetBool(IsMoving, input != Vector2.zero);
+        if (anim && anim.enabled) anim.SetBool(IsMoving, input != Vector2.zero);
 
         // bool attackPressed = k.jKey.wasPressedThisFrame
         //                 || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
@@ -45,6 +50,8 @@ public class PlayerController2D : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (Time.time < freezeUntil) { rb.linearVelocity = Vector2.zero; return; }
+        if (Time.time < dashUntil) { rb.linearVelocity = new Vector2(dashVelocity, 0); return; }
         Vector2 target = new Vector2(input.x * speed, input.y * verticalSpeed);
         rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, target, acceleration * Time.fixedDeltaTime);
     }

@@ -39,6 +39,15 @@ router.get('/', asyncHandler(async (req, res) => {
 }));
 
 // Bảng xếp hạng thắng nhanh nhất (top 20, mỗi người 1 dòng)
+router.get('/ranking', asyncHandler(async (req,res)=>{
+  const leaders=await prisma.playerProfile.findMany({
+    where:{totalMatches:{gt:0},user:{isBanned:false}},
+    orderBy:[{rankPoints:'desc'},{totalWins:'desc'},{userId:'asc'}],take:20,
+    select:{userId:true,displayName:true,rankPoints:true,totalWins:true},
+  });
+  res.json({entries:leaders.map((entry,i)=>({...entry,rank:i+1}))});
+}));
+
 router.get('/:id/leaderboard', asyncHandler(async (req, res) => {
   const mapId = parseIntId(req.params.id);
   const map = await prisma.gameMap.findUnique({ where: { id: mapId }, select: { id: true } });
@@ -46,9 +55,9 @@ router.get('/:id/leaderboard', asyncHandler(async (req, res) => {
 
   const best = await prisma.gameSession.groupBy({
     by: ['userId'],
-    where: { mapId, status: 'win' },
+    where: { mapId, status: 'win', user:{isBanned:false} },
     _min: { durationSec: true },
-    orderBy: { _min: { durationSec: 'asc' } },
+    orderBy: [{ _min: { durationSec: 'asc' } },{userId:'asc'}],
     take: 20,
   });
   const profiles = await prisma.playerProfile.findMany({
