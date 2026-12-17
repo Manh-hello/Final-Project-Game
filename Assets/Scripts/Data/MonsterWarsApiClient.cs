@@ -8,10 +8,12 @@ using UnityEngine.Networking;
 public sealed class MonsterWarsApiClient : MonoBehaviour
 {
     public static MonsterWarsApiClient Instance { get; private set; }
-    static readonly string ServerScope = ServerUrl("");
-    public static readonly string TokenKey = ServerScope + "accessToken";
-    public static readonly string RefreshKey = ServerScope + "mw.refreshToken";
-    public static readonly string LegacyRefreshKey = ServerScope + "refreshToken";
+    const string DefaultServer = "http://127.0.0.1:3000";
+    static string ServerScope => ServerUrl(DefaultServer) == DefaultServer ? "" : ServerUrl(DefaultServer) + "/";
+    public static string TokenKey => ServerScope + "accessToken";
+    public static string RefreshKey => ServerScope + "mw.refreshToken";
+    public static string LegacyRefreshKey => ServerScope + "refreshToken";
+    public string Endpoint => baseUrl;
     static readonly string[] CachedApiPaths =
     {
         "/api/me", "/api/pets", "/api/maps", "/api/quests", "/api/achievements", "/api/inventory"
@@ -25,14 +27,32 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     [Serializable] public class ErrorBody { public Error error; }
     [Serializable] public class Error { public string code; public string message; }
 
-    public static string ServerUrl(string fallback)
+    public static bool NormalizeServer(string value, out string url)
     {
-        var args = System.Environment.GetCommandLineArgs();
-        int i = System.Array.IndexOf(args, "-mwServer");
-        if (i >= 0 && i+1 < args.Length && System.Uri.TryCreate(args[i+1], System.UriKind.Absolute, out var uri)
-            && (uri.Scheme == "http" || uri.Scheme == "https") && string.IsNullOrEmpty(uri.UserInfo))
-            return uri.GetLeftPart(System.UriPartial.Authority);
-        return fallback;
+        url = null;
+        if (!Uri.TryCreate(value.Trim(), UriKind.Absolute, out var uri) ||
+            (uri.Scheme != "http" && uri.Scheme != "https") || uri.Port < 1 ||
+            uri.UserInfo.Length != 0 || uri.PathAndQuery != "/" || uri.Fragment.Length != 0) return false;
+        url = uri.GetLeftPart(UriPartial.Authority);
+        return true;
+    }
+
+    static string LaunchServer {
+        get {
+            var args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, "-mwServer");
+            return i >= 0 && i+1 < args.Length && NormalizeServer(args[i+1],out var url) ? url : null;
+        }
+    }
+    public static bool FixedServer => LaunchServer != null;
+    public static string ServerUrl(string fallback) => LaunchServer ?? PlayerPrefs.GetString("mw.server", fallback);
+    public static void SelectServer(string url)
+    {
+        if (!FixedServer) {
+            PlayerPrefs.SetString("mw.server", url);
+            PlayerPrefs.Save();
+        }
+        if (Instance) Instance.baseUrl = ServerUrl(url);
     }
 
     void Awake()
@@ -214,12 +234,12 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     {
         switch (path)
         {
-            case "/api/me": return "mw.cache.me";
-            case "/api/pets": return "mw.cache.pets";
-            case "/api/maps": return "mw.cache.maps";
-            case "/api/quests": return "mw.cache.quests";
-            case "/api/achievements": return "mw.cache.achievements";
-            case "/api/inventory": return "mw.cache.inventory";
+            case "/api/me": return ServerScope + "mw.cache.me";
+            case "/api/pets": return ServerScope + "mw.cache.pets";
+            case "/api/maps": return ServerScope + "mw.cache.maps";
+            case "/api/quests": return ServerScope + "mw.cache.quests";
+            case "/api/achievements": return ServerScope + "mw.cache.achievements";
+            case "/api/inventory": return ServerScope + "mw.cache.inventory";
             default: return null;
         }
     }

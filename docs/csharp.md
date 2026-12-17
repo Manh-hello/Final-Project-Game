@@ -225,7 +225,7 @@ Phần của ApiSceneController tạo Sổ tay, liên kết hai chế độ mớ
 Đối tượng dùng lại giữa scene. Ghép URL, đính kèm token, xử lý 401, làm mới phiên và cache GET theo đường dẫn.
 
 - Trường riêng có SerializeField — `baseUrl`
-- Phương thức — `ServerUrl`, `Awake`, `Ensure`, `Request`, `Renew`, `Login`, `Register`, `SaveTokens`, `LogoutFromServer`, `Logout`, `TryGetCachedResponse`, `ClearCachedAccountData`, `CacheResponse`, `GetCacheKey`
+- Phương thức — `NormalizeServer`, `ServerUrl`, `SelectServer`, `Awake`, `Ensure`, `Request`, `Renew`, `Login`, `Register`, `SaveTokens`, `LogoutFromServer`, `Logout`, `TryGetCachedResponse`, `ClearCachedAccountData`, `CacheResponse`, `GetCacheKey`
 
 ### PetDetails
 
@@ -322,7 +322,7 @@ ScriptableObject cung cấp bộ sprite, icon, âm thanh, hiệu ứng và prefa
 
 Tạo HUD bằng code, liên kết thanh HP/MP, phím kỹ năng, trạng thái boss và bảng tạm dừng. Tìm Battle HUD khi đang Play.
 
-- Phương thức — `OnDestroy`, `Box`, `Paint`, `Label`, `ButtonAt`, `Bar`, `Build`, `Bind`, `Boss`, `Refresh`, `Shake`, `LateUpdate`, `Status`, `Open`, `Pause`, `Error`
+- Phương thức — `OnDestroy`, `Box`, `Paint`, `Label`, `ButtonAt`, `Bar`, `Refresh`, `AttachBars`, `Build`, `Bind`, `Boss`, `Shake`, `LateUpdate`, `Status`, `Open`, `Pause`, `Error`
 
 ### BattleRoute
 
@@ -370,7 +370,7 @@ Phần BattleSession quản lý rương dọc đường, trái dùng nhanh, comb
 
 Phần BattleSession xử lý rương có quái canh và PvP. Duel gửi lệnh, ShowRound dựng trạng thái trả về, DuelFx hiển thị chiêu.
 
-- Phương thức — `ItemName`, `Backdrop`, `Vaults`, `VaultResult`, `ShowBoss`, `SendLeave`, `Duel`, `ShowRound`, `Vector3`, `FallPrize`, `DuelFx`
+- Phương thức — `ItemName`, `Backdrop`, `Vaults`, `VaultResult`, `ShowBoss`, `CloseArena`, `SendLeave`, `Duel`, `SeparateTag`, `ShowRound`, `Vector3`, `FallPrize`, `DuelFx`
 
 ### CrystalField
 
@@ -388,6 +388,14 @@ Ghi tên chế độ rồi chuyển sang GamePlayMap1. TakeMode lấy tên đún
 Hiện số sát thương, hồi máu và chữ nổi tại tọa độ thế giới. Số hiển thị xuất phát từ lời gọi Spawn.
 
 - Phương thức — `Spawn`, `Init`, `Update`
+
+### DragonCast
+
+[DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) · `BattleSession`
+
+Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng.
+
+- Phương thức — `DragonPose`, `MeteorFrame`, `FireCore`, `ClearDragonArt`, `DragonEffect`
 
 ### EnemyAI
 
@@ -484,13 +492,13 @@ Tạo thanh máu trong thế giới phía trên nhân vật, bù tỉ lệ cha. 
 - Phương thức — `Pixel`, `Awake`, `Start`, `MakeBar`, `NewSr`, `OnHealth`, `OnMana`, `OnDestroy`
 - Tham chiếu trực tiếp — [Enemy_Slime](../Assets/Prefabs/Enemies/Enemy_Slime.prefab)
 
-### DragonCast
+### ArenaConnection
 
-[DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) · `BattleSession`
+[ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs)
 
-Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng.
+Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ.
 
-- Phương thức — `DragonPose`, `MeteorFrame`, `FireCore`, `ClearDragonArt`, `DragonEffect`
+- Phương thức — `Take`, `ArenaConnection`, `Receive`, `Send`, `Dispose`
 
 ## Assets/Scripts
 
@@ -543,7 +551,7 @@ Chuyển scene qua nút. Kiểm tra tên đích trong Inspector và danh sách s
 Điểm vào xác thực, biểu mẫu đăng nhập hoặc đăng ký, tiến độ tải và chuyển đến đích do SceneLoader lưu.
 
 - Trường riêng có SerializeField — `fill`, `loadingText`, `tipText`, `minDuration`, `fillSpeed`, `fallbackScene`, `apiBaseUrl`, `requestTimeoutSeconds`, `tips`, `authPanel`, `usernameInput`, `messageText`, `submitButton`
-- Phương thức — `Start`, `ShowAuthPanel`, `ConfigureAuthPanel`, `ToggleMode`, `ApplyMode`, `SubmitAuth`, `ReadError`, `ShowMessage`, `ShowFatal`, `SetVisible`, `CycleStarterPet`, `StarterPetName`, `SetAnchors`
+- Phương thức — `Start`, `ShowAuthPanel`, `ConfigureAuthPanel`, `BuildServerPicker`, `ReadServer`, `CheckServer`, `ToggleMode`, `ApplyMode`, `SubmitAuth`, `ReadError`, `ShowMessage`, `ShowFatal`, `SetVisible`, `BuildStarterChoices`, `SelectStarter`, `SetAnchors`
 - Tham chiếu trực tiếp — [LoadingMap1Scene](../Assets/Scenes/LoadingMap1Scene.unity), [LoadingMap2Scene](../Assets/Scenes/LoadingMap2Scene.unity), [LoadingMap3Scene](../Assets/Scenes/LoadingMap3Scene.unity), [LoadingScene](../Assets/Scenes/LoadingScene.unity)
 
 ### MainMenuMapSelector

@@ -1,3 +1,6 @@
+import WebSocket from 'ws';
+import {once} from 'node:events';
+import {attachArena} from '../src/arenaSocket.js';
 import {season} from '../src/services/arena.js';
 import 'dotenv/config';
 import {prisma as p} from '../src/db.js';
@@ -9,6 +12,17 @@ if(process.env.MW_TEST_LOCAL!=='1'||!['127.0.0.1','localhost'].includes(new URL(
   throw Error('Requires a local development database and MW_TEST_LOCAL=1');
 const server=createApp().listen(0,'127.0.0.1');
 await new Promise(ok=>server.once('listening',ok));
+const sockets=attachArena(server);
+async function peer(token,room){
+ const ws=new WebSocket('ws://127.0.0.1:'+server.address().port+'/api/zones/ws',{headers:{Authorization:'Bearer '+token}});
+ await once(ws,'open',{signal:AbortSignal.timeout(4000)});
+ ws.send(JSON.stringify({room,dx:0,dy:0,cast:-1}));
+ return ws;
+}
+async function receive(ws){
+ const [raw]=await once(ws,'message',{signal:AbortSignal.timeout(4000)});
+ return JSON.parse(raw.toString());
+}
 const ids=[],clock=Date.now;
 let fake=clock();
 async function call(token,path,body,status,method=body?'POST':'GET'){
@@ -23,6 +37,24 @@ try{
  ids.push({id:user.id,email,username,accessToken});
  }
  const [a,b]=ids.map(u=>u.accessToken);
+ await assert.rejects(peer('invalid',''),/401/);
+ const {room}=await call(a,'zones/join',{rank:true,mode:'private',create:true});
+ const first=await peer(a,room);
+ const {invite}=await receive(first);
+ assert.equal((await call(b,'zones/join',{rank:true,mode:'private',invite})).room,room);
+ const second=await peer(b,room);
+ assert.equal((await receive(second)).players.length,2);
+ const others=(await receive(first)).players.filter(x=>!x.me&&x.online);
+ assert.equal(others.length,1);
+ assert.ok(others[0].maxHp>0 && others[0].maxMp>0);
+ assert.equal(others[0].hp,others[0].maxHp);
+ assert.equal(others[0].mp,others[0].maxMp);
+ second.terminate();
+ const again=await peer(b,room);
+ assert.equal((await receive(again)).room,room);
+ first.terminate();again.terminate();
+ for(const t of [a,b])await call(t,'zones/sync',{room,dx:0,dy:0,cast:-1,leave:true});
+ console.log('PASS: WS auth, two players, push without polling, reconnect, leave');
  const q=await call(a,'quests'); console.log(q.quests.map(q=>q.title),q.activity.day);
  const claim={kind:'daily',key:q.activity.day};
  const outcomes=await Promise.allSettled([call(a,'quests/activity',claim),call(a,'quests/activity',claim)]);
@@ -172,7 +204,7 @@ try{
  assert.notEqual(season(boundary-1).label,season(boundary).label);
  console.log('PASS: level gate, jump, flight, private match, boss rewards and monthly seasons');
 }finally{
- Date.now=clock;server.close();
+ Date.now=clock;sockets.close();server.close();
  for(const {id,username,email} of ids)console.log('cleanup',await p.user.deleteMany({where:{id,email,username}}));
  await p.$disconnect();
 }

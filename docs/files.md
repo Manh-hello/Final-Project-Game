@@ -1,4 +1,4 @@
-# Chỉ mục 1048 tệp trong Git
+# Chỉ mục 1051 tệp trong Git
 
 [← Mục lục](README.md)
 
@@ -402,7 +402,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scenes/QuestScene.unity](../Assets/Scenes/QuestScene.unity) | Danh sách nhiệm vụ theo kỳ. Khi không thể nhận, so sánh progress, target và status từ /api/quests. | [meta](../Assets/Scenes/QuestScene.unity.meta) | [EditorBuildSettings](../ProjectSettings/EditorBuildSettings.asset) |
 | [Assets/Scenes/SampleScene.unity](../Assets/Scenes/SampleScene.unity) | Scene mẫu Unity. Xem hierarchy để so sánh với các scene đã cấu hình. | [meta](../Assets/Scenes/SampleScene.unity.meta) | — |
 
-## Assets/Scripts (49)
+## Assets/Scripts (50)
 
 | File | Vai trò | Import | Được tham chiếu bởi |
 | --- | --- | --- | --- |
@@ -433,6 +433,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scripts/Gameplay/BattleZones.cs](../Assets/Scripts/Gameplay/BattleZones.cs) | Phần BattleSession xử lý rương có quái canh và PvP. Duel gửi lệnh, ShowRound dựng trạng thái trả về, DuelFx hiển thị chiêu. | [meta](../Assets/Scripts/Gameplay/BattleZones.cs.meta) | — |
 | [Assets/Scripts/Gameplay/CrystalField.cs](../Assets/Scripts/Gameplay/CrystalField.cs) | Ghi tên chế độ rồi chuyển sang GamePlayMap1. TakeMode lấy tên đúng một lần để tránh áp dụng sang trận thường. | [meta](../Assets/Scripts/Gameplay/CrystalField.cs.meta) | [CrystalArena](../Assets/Scenes/CrystalArena.unity), [CrystalMine](../Assets/Scenes/CrystalMine.unity) |
 | [Assets/Scripts/Gameplay/DamagePopup.cs](../Assets/Scripts/Gameplay/DamagePopup.cs) | Hiện số sát thương, hồi máu và chữ nổi tại tọa độ thế giới. Số hiển thị xuất phát từ lời gọi Spawn. | [meta](../Assets/Scripts/Gameplay/DamagePopup.cs.meta) | — |
+| [Assets/Scripts/Gameplay/DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) | Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng. | [meta](../Assets/Scripts/Gameplay/DragonCast.cs.meta) | — |
 | [Assets/Scripts/Gameplay/EnemyAI.cs](../Assets/Scripts/Gameplay/EnemyAI.cs) | Khởi tạo địch từ Spawn, nhận Strike, xử lý choáng, chậm và sát thương theo thời gian. Địch chết được ẩn để tái sử dụng. | [meta](../Assets/Scripts/Gameplay/EnemyAI.cs.meta) | [Enemy_Slime](../Assets/Prefabs/Enemies/Enemy_Slime.prefab) |
 | [Assets/Scripts/Gameplay/EnemyPatterns.cs](../Assets/Scripts/Gameplay/EnemyPatterns.cs) | Phần EnemyAI chọn đòn theo loài, báo vùng nguy hiểm, tấn công rồi nghỉ. Kiểm tra Pattern và TickPattern khi sửa boss. | [meta](../Assets/Scripts/Gameplay/EnemyPatterns.cs.meta) | — |
 | [Assets/Scripts/Gameplay/EnemySpawner.cs](../Assets/Scripts/Gameplay/EnemySpawner.cs) | Bộ sinh địch độc lập. BattleSession.Awake vô hiệu hóa bộ này để tránh sinh trùng với Waves. | [meta](../Assets/Scripts/Gameplay/EnemySpawner.cs.meta) | [GameLogicTest](../Assets/Scenes/GameLogicTest.unity), [GamePlayMap1](../Assets/Scenes/GamePlayMap1.unity) |
@@ -454,14 +455,14 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scripts/UI/ScreenButton.cs](../Assets/Scripts/UI/ScreenButton.cs) | Ánh xạ ScreenId của Button sang scene. Kiểm tra target khi nút điều hướng sai. | [meta](../Assets/Scripts/UI/ScreenButton.cs.meta) | [AchievementScene](../Assets/Scenes/AchievementScene.unity), [InventoryScene](../Assets/Scenes/InventoryScene.unity) +4 |
 | [Assets/Scripts/UI/UIScreen.cs](../Assets/Scripts/UI/UIScreen.cs) | Đại diện một màn hình UI để trình quản lý điều khiển hiện và ẩn. | [meta](../Assets/Scripts/UI/UIScreen.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
 | [Assets/Scripts/UI/UIScreenManager.cs](../Assets/Scripts/UI/UIScreenManager.cs) | Quản lý màn hình ban đầu và chuyển UI. ApiSceneController đợi một khung hình trước khi nối dữ liệu vào các node. | [meta](../Assets/Scripts/UI/UIScreenManager.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
-| [Assets/Scripts/Gameplay/DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) | Đồng bộ khung hình, hướng đòn, âm thanh và thời điểm gây sát thương cho bốn chiêu Rồng. | [meta](../Assets/Scripts/Gameplay/DragonCast.cs.meta) | — |
+| [Assets/Scripts/Gameplay/ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs) | Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ. | [meta](../Assets/Scripts/Gameplay/ArenaConnection.cs.meta) | — |
 
 ## Assets/Settings (7)
 
 | File | Vai trò | Import | Được tham chiếu bởi |
 | --- | --- | --- | --- |
 | [Assets/Settings/DefaultVolumeProfile.asset](../Assets/Settings/DefaultVolumeProfile.asset) | Cấu hình volume mặc định | [meta](../Assets/Settings/DefaultVolumeProfile.asset.meta) | [UniversalRenderPipelineGlobalSettings](../Assets/Settings/UniversalRenderPipelineGlobalSettings.asset) |
-| [Assets/Settings/InputSystem_Actions.inputactions](../Assets/Settings/InputSystem_Actions.inputactions) | Action map và ánh xạ thiết bị đầu vào · InputSystem_Actions | [meta](../Assets/Settings/InputSystem_Actions.inputactions.meta) | [EditorBuildSettings](../ProjectSettings/EditorBuildSettings.asset) |
+| [Assets/Settings/InputSystem_Actions.inputactions](../Assets/Settings/InputSystem_Actions.inputactions) | Action map và ánh xạ thiết bị đầu vào · InputSystem_Actions | [meta](../Assets/Settings/InputSystem_Actions.inputactions.meta) | [EditorBuildSettings](../ProjectSettings/EditorBuildSettings.asset), [ProjectSettings](../ProjectSettings/ProjectSettings.asset) |
 | [Assets/Settings/Lit2DSceneTemplate.scenetemplate](../Assets/Settings/Lit2DSceneTemplate.scenetemplate) | Mẫu tạo scene · Lit2DSceneTemplate | [meta](../Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta) | — |
 | [Assets/Settings/Renderer2D.asset](../Assets/Settings/Renderer2D.asset) | Renderer URP dành cho 2D | [meta](../Assets/Settings/Renderer2D.asset.meta) | [UniversalRP](../Assets/Settings/UniversalRP.asset) |
 | [Assets/Settings/Scenes/URP2DSceneTemplate.unity](../Assets/Settings/Scenes/URP2DSceneTemplate.unity) | Mẫu tạo scene URP 2D trong Settings. Dùng để kiểm tra thành phần mặc định của mẫu. | [meta](../Assets/Settings/Scenes/URP2DSceneTemplate.unity.meta) | — |
@@ -578,7 +579,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [ProjectSettings/VersionControlSettings.asset](../ProjectSettings/VersionControlSettings.asset) | Cách Unity tích hợp kiểm soát phiên bản | — | — |
 | [ProjectSettings/XRSettings.asset](../ProjectSettings/XRSettings.asset) | Cấu hình thực tế mở rộng | — | — |
 
-## monster-wars-api (50)
+## monster-wars-api (51)
 
 | File | Vai trò | Import | Được tham chiếu bởi |
 | --- | --- | --- | --- |
@@ -632,6 +633,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [monster-wars-api/src/utils/leveling.js](../monster-wars-api/src/utils/leveling.js) | Giới hạn cấp thú và kỹ năng, công thức EXP và tên bậc hạng. | — | — |
 | [monster-wars-api/src/utils/period.js](../monster-wars-api/src/utils/period.js) | Tạo khóa kỳ nhiệm vụ theo mốc ngày hoặc tuần và độ lệch múi giờ. | — | — |
 | [monster-wars-api/test/retention.mjs](../monster-wars-api/test/retention.mjs) | Kiểm thử tích hợp API, tiến độ và đấu trường · retention | — | — |
+| [monster-wars-api/src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | — | — |
 
 ## Metadata còn lại
 

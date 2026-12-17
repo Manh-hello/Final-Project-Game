@@ -26,7 +26,7 @@ export function createApp() {
   app.use(cors({ origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',') }));
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+  app.get('/health', (_req, res) => res.json({ status: 'ok', arena: 'ws-v1' }));
 
   app.use('/api/auth', authRoutes);
   app.use('/api/me', meRoutes);

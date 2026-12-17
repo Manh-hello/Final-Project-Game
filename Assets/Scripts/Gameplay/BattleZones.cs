@@ -100,12 +100,12 @@ public sealed partial class BattleSession
         hud.ZoneResult(win?"ĐÃ MỞ HẾT KHO BÁU":"ĐÃ HẾT HP",$"{Chests}/3 rương",string.Join("\n",treasure));
     }
 
-    [Serializable] class Order {public string room;public float dx,dy;public int cast=-1;public bool leave;}
+    [Serializable] class Order {public long stamp;public string room;public float dx,dy;public int cast=-1;public bool leave;}
     [Serializable] class Duelist {public int skin;public string title;
         public string id,name,code;
         public bool me,online,shield;
         public float castAge,windup,active,duration,shotSpeed,shotLife,x,y,revive,castX,castY;
-        public int hp,maxHp,mp,face,cast,castFace,seq,kills,damage;
+        public int hp,maxHp,mp,maxMp,face,cast,castFace,seq,kills,damage;
     }
     [Serializable] class Prize {public string kind;public int id,count;public float x,y;}
     [Serializable] class SharedBoss {
@@ -124,7 +124,7 @@ public sealed partial class BattleSession
         public Prize[] nodes,loot;
         public float[] cooldown;
     }
-    class Rival { public SpriteRenderer art;public Text tag;public int seq,life;public float animation,windup,duration;public int row,face; }
+    class Rival { public BattleHud.RivalBars bars;public SpriteRenderer art;public Text tag;public int seq,life;public float animation,windup,duration;public int row,face; }
     readonly Dictionary<string,Rival> rivals=new();
     readonly Dictionary<int,SpriteRenderer> lootIcons=new();
     int pendingCast=-1,collected;
@@ -151,7 +151,17 @@ public sealed partial class BattleSession
         warningZone.transform.position=new Vector3(b.target,b.height,0);
     }
     public string RankStatus{get;private set;}
+    ArenaConnection connection;
+    bool? previousBackground;
+    public string NetworkStatus {get; private set;}="Đang kết nối";
+    void CloseArena(){
+        connection?.Dispose();
+        connection=null;
+        if(previousBackground.HasValue)Application.runInBackground=previousBackground.Value;
+        previousBackground=null;
+    }
     void SendLeave(){
+        CloseArena();
         api.StartCoroutine(api.Request("POST","/api/zones/sync",JsonUtility.ToJson(new Order{room=Data.room,leave=true}),_=>{},_=>{}));
     }
     IEnumerator Duel()
@@ -165,33 +175,63 @@ public sealed partial class BattleSession
         cam.orthographicSize=Mathf.Max(5.6f,10f/cam.aspect);
         cam.transform.position=new Vector3(0,2,-10);
         Backdrop();
+        previousBackground=Application.runInBackground;
+        Application.runInBackground=true;
+        float last=0,sendAt=0,pingAt=0;
         int failed=0;
         while(!Ended){
-            var k=Keyboard.current;
-            var order=new Order{room=Data.room,cast=pendingCast};
-            pendingCast=-1;
-            if(k!=null){
-                if(k.aKey.isPressed||k.leftArrowKey.isPressed)order.dx--;
-                if(k.dKey.isPressed||k.rightArrowKey.isPressed)order.dx++;
-                if(k.sKey.isPressed||k.downArrowKey.isPressed)order.dy--;
-                if(k.wKey.isPressed||k.upArrowKey.isPressed||k.spaceKey.isPressed)order.dy++;
+            float now=Time.realtimeSinceStartup;
+            if(connection==null){
+                pendingCast=-1;jumpRequested=false;
+                connection=new ArenaConnection(api.Endpoint,api.AccessToken);
+                last=now;sendAt=pingAt=0;
             }
-            if(Data.pet.code!="Dragon"){
-                order.dy=jumpRequested?1:0;
-                jumpRequested=false;
-            }
-            Round round=null;
-            string error=null;
-            yield return api.Request("POST","/api/zones/sync",JsonUtility.ToJson(order),s=>round=JsonUtility.FromJson<Round>(s),e=>error=e);
-            if(round==null){
-                if(++failed>=5){Ended=true;hud.Error(error??"Mất kết nối",Restart);yield break;}
+            string frame=connection.Take();
+            if(frame==null && (connection.Failed || now-last>4f)){
+                int code=connection.CloseCode;
+                connection.Dispose();connection=null;
+                pendingCast=-1;jumpRequested=false;
+                if(code==4004||code==4001||++failed>6){
+                    Ended=true;
+                    CloseArena();
+                    NetworkStatus="Đã ngắt";
+                    hud.Error(code==4001?"Tài khoản đã kết nối ở máy khác.":code==4004?"Phòng đã đóng.":"Không kết nối được máy chủ.",Hub);
+                    yield break;
+                }
+                NetworkStatus="Đang nối lại "+failed+"/6";
                 RouteHint="Đang kết nối lại…";
-                yield return new WaitForSecondsRealtime(.5f);
+                if(failed==2)yield return api.Request("GET","/api/me",null,_=>{},_=>{});
+                yield return new WaitForSecondsRealtime(Mathf.Min(2,.25f*failed));
                 continue;
             }
-            failed=0;
+            if(connection.Writable && (now>=sendAt || pendingCast>=0 || jumpRequested)){
+                var k=Keyboard.current;
+                var order=new Order{room=Data.room,cast=pendingCast};
+                pendingCast=-1;
+                if(k!=null){
+                    if(k.aKey.isPressed||k.leftArrowKey.isPressed)order.dx--;
+                    if(k.dKey.isPressed||k.rightArrowKey.isPressed)order.dx++;
+                    if(k.sKey.isPressed||k.downArrowKey.isPressed)order.dy--;
+                    if(k.wKey.isPressed||k.upArrowKey.isPressed||k.spaceKey.isPressed)order.dy++;
+                }
+                if(Data.pet.code!="Dragon"){
+                    order.dy=jumpRequested?1:0;
+                    jumpRequested=false;
+                }
+                if(now>=pingAt){order.stamp=ArenaConnection.Now;pingAt=now+1;}
+                _=connection.Send(JsonUtility.ToJson(order));
+                sendAt=now+.035f;
+            }
+            if(frame==null){
+                if(now-last>1f)NetworkStatus="Chờ máy chủ…";
+                yield return null;continue;
+            }
+            var round=JsonUtility.FromJson<Round>(frame);
+            last=now;failed=0;
+            NetworkStatus=connection.Ping<0?"Đã kết nối":"Online • "+connection.Ping+" ms";
             ShowRound(round);
             if(round.done){
+                CloseArena();
                 RouteHint="Kết thúc";
                 hud.Refresh(hp,mana,Wave,Kills,total);
                 Ended=Saved=true;
@@ -202,27 +242,45 @@ public sealed partial class BattleSession
                 hud.ZoneResult(heading,Unranked||round.waiting?"Không tính hạng":"+"+round.points+" điểm mùa",text);
                 yield break;
             }
-            yield return new WaitForSecondsRealtime(.055f);
+            yield return null;
         }
     }
+    readonly List<Rect> visibleTags=new();
+    void SeparateTag(Text tag,bool hasBars){
+        var point=tag.rectTransform.anchoredPosition;
+        var bounds=new Rect(point.x-125,point.y-(hasBars?68:15),250,hasBars?83:30);
+        for(int i=0;i<visibleTags.Count;i++){
+            if(!bounds.Overlaps(visibleTags[i]))continue;
+            bounds.y=visibleTags[i].yMax+3;
+            i=-1;
+        }
+        tag.rectTransform.anchoredPosition=new Vector2(point.x,bounds.yMax-15);
+        visibleTags.Add(bounds);
+    }
     void ShowRound(Round round){
+        visibleTags.Clear();
         InviteCode=round.wait>0?round.invite:"";
         Unranked=round.mode!="ranked";
         ShowBoss(round.boss);
         for(int i=0;i<4;i++)next[i]=Time.time+round.cooldown[i];
-        foreach(var a in rivals.Values){a.art.enabled=false;a.tag.enabled=false;}
+        foreach(var a in rivals.Values){a.art.enabled=false;}
         foreach(var p in round.players){
             Vector3 pos=new Vector3(p.x,p.y,0);
             var kitP=catalog.Get(p.code);
             if(!rivals.TryGetValue(p.id,out var a)){
                 a=rivals[p.id]=new Rival{art=p.me?view:Mark(p.x,p.y,1,1,Color.white),tag=hud.Tag(p.me?Color.yellow:Color.white),life=p.hp};
+                if(!p.me)a.bars=hud.AttachBars(a.tag);
                 a.art.sortingOrder=actor.sortingOrder+(p.me?2:1);
             }
             bool moving=(a.art.transform.position-pos).sqrMagnitude>.001f;
-            a.art.enabled=a.tag.enabled=p.online && p.hp>0;
+            a.art.enabled=p.online && p.hp>0;
             if(a.life>p.hp)DamagePopup.Spawn(pos+Vector3.up,(a.life-p.hp).ToString(),Color.red);
             a.life=p.hp;
-            hud.Track(a.tag,pos+Vector3.up*1.32f,(string.IsNullOrEmpty(p.title)?"":p.title+" • ")+(p.me?"Bạn":p.name)+"   "+p.hp+"/"+p.maxHp+(p.shield?"  ♦":""));
+            hud.Track(a.tag,pos+Vector3.up*(p.me?1.32f:2.04f),(string.IsNullOrEmpty(p.title)?"":p.title+" • ")+(p.me?"Bạn   "+p.hp+"/"+p.maxHp:p.name)+(p.shield?"  ♦":""));
+            if(a.art.enabled){
+                a.bars?.Refresh(p.hp,p.maxHp,p.mp,p.maxMp);
+                SeparateTag(a.tag,!p.me);
+            }
             if(p.seq!=a.seq){
                 a.seq=p.seq;
                 bool dragon=p.code=="Dragon";
@@ -261,6 +319,8 @@ public sealed partial class BattleSession
                 a.art.transform.localScale=transform.lossyScale*(casting&&p.code!="FrostCub"?.55f:1);
             }
         }
+        foreach(var rival in rivals.Values)
+            if(rival.tag.gameObject.activeSelf!=rival.art.enabled)rival.tag.gameObject.SetActive(rival.art.enabled);
         foreach(var key in lootIcons.Keys.Where(id=>!round.nodes.Any(d=>d.id==id)).ToArray()){
             Destroy(lootIcons[key].gameObject);lootIcons.Remove(key);
         }

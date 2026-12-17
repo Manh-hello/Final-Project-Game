@@ -283,6 +283,7 @@ public sealed partial class BattleSession : MonoBehaviour
         return enemyFrames;
     }
     void OnDestroy(){
+        CloseArena();
         if(enemyFrames!=null)foreach(var row in enemyFrames)foreach(var frame in row)Destroy(frame);
         if(chestArt){Destroy(chestArt.texture);Destroy(chestArt);}
         if(panorama)Destroy(panorama);

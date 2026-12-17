@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Ba map cày cấp | POST /api/sessions/start | Waves và Approach | POST /api/sessions/:id/finish |
 | Hang Ngọc Bích | POST /api/zones/join với rank=false | Vaults và Approach | POST /api/zones/chest cho từng rương |
-| Thiên Vân | POST /api/zones/join với rank=true | Duel và ShowRound | POST /api/zones/sync đến khi done |
+| Thiên Vân | POST /api/zones/join với rank=true | Duel và ShowRound | WebSocket /api/zones/ws đến khi done |
 
 [CrystalField](../Assets/Scripts/Gameplay/CrystalField.cs) chuyển qua GamePlayMap1 và lưu tên chế độ để BattleSession nhận. Vì vậy nhìn thấy GamePlayMap1 trong Editor khi vào PvP là hành vi dự kiến. Cả hai chế độ đặc biệt dùng chuỗi room. Trận cày cấp dùng sessionId.
 

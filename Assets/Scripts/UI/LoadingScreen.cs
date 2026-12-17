@@ -116,7 +116,70 @@ public class LoadingScreen : MonoBehaviour
         if (authPanel) authPanel.SetActive(false);
         if (submitButton) { submitButton.onClick.RemoveAllListeners(); submitButton.onClick.AddListener(() => StartCoroutine(SubmitAuth())); }
         if (modeButton) { modeButton.onClick.RemoveAllListeners(); modeButton.onClick.AddListener(ToggleMode); }
+        BuildServerPicker();
         ApplyMode();
+    }
+
+    TMP_InputField serverInput;
+    Button checkServer;
+    [Serializable] class HealthReply { public string status, arena; }
+
+    void BuildServerPicker()
+    {
+        serverInput=Instantiate(usernameInput,authPanel.transform);
+        serverInput.name="ServerAddress";
+        serverInput.characterLimit=160;
+        serverInput.contentType=TMP_InputField.ContentType.Standard;
+        serverInput.text=apiBaseUrl;
+        serverInput.onValueChanged.AddListener(_=>ShowMessage(""));
+        serverInput.readOnly=MonsterWarsApiClient.FixedServer;
+        if(serverInput.placeholder is TMP_Text hint)hint.text="http://IP:3000";
+        var field=(RectTransform)serverInput.transform;
+        field.anchorMin=new Vector2(.1f,.73f);
+        field.anchorMax=new Vector2(.64f,.813f);
+        field.offsetMin=field.offsetMax=Vector2.zero;
+        checkServer=Instantiate(petChoiceButton,authPanel.transform);
+        checkServer.name="CheckServer";
+        var rect=(RectTransform)checkServer.transform;
+        rect.anchorMin=new Vector2(.655f,.73f);
+        rect.anchorMax=new Vector2(.9f,.813f);
+        rect.offsetMin=rect.offsetMax=Vector2.zero;
+        checkServer.GetComponentInChildren<TMP_Text>(true).text="KIỂM TRA";
+        checkServer.onClick.RemoveAllListeners();
+        checkServer.onClick.AddListener(()=>StartCoroutine(CheckServer()));
+    }
+
+    bool ReadServer(out string url)
+    {
+        if(MonsterWarsApiClient.NormalizeServer(serverInput.text,out url))return true;
+        ShowMessage("Nhập địa chỉ máy chủ, ví dụ http://192.168.1.10:3000");
+        return false;
+    }
+
+    IEnumerator CheckServer()
+    {
+        if(busy || !ReadServer(out var url))yield break;
+        busy=true;
+        serverInput.interactable=false;
+        ShowMessage("Đang kiểm tra máy chủ…");
+        using(var req=UnityWebRequest.Get(url+"/health")){
+            req.timeout=5;
+            req.redirectLimit=0;
+            var start=Time.realtimeSinceStartup;
+            yield return req.SendWebRequest();
+            HealthReply reply=null;
+            if(req.result==UnityWebRequest.Result.Success){
+                try{reply=JsonUtility.FromJson<HealthReply>(req.downloadHandler.text);}catch(ArgumentException){}
+            }
+            if(reply?.status=="ok" && reply.arena=="ws-v1"){
+                apiBaseUrl=serverInput.text=url;
+                MonsterWarsApiClient.SelectServer(url);
+                messageText.color=new Color(.38f,1f,.81f);
+                messageText.text=("Máy chủ sẵn sàng • "+Mathf.RoundToInt((Time.realtimeSinceStartup-start)*1000)+" ms");
+            }else ShowMessage("Không tìm thấy máy chủ Monster Wars hỗ trợ WebSocket.");
+        }
+        serverInput.interactable=true;
+        busy=false;
     }
 
     void ToggleMode() { if (busy) return; registerMode = !registerMode; ApplyMode(); }
@@ -127,8 +190,8 @@ public class LoadingScreen : MonoBehaviour
             var panelRect = authPanel.GetComponent<RectTransform>();
             if (panelRect != null)
             {
-                panelRect.anchorMin = new Vector2(0.27f, registerMode ? 0.075f : 0.22f);
-                panelRect.anchorMax = new Vector2(0.73f, registerMode ? 0.925f : 0.78f);
+                panelRect.anchorMin = new Vector2(0.27f, registerMode ? 0.075f : 0.16f);
+                panelRect.anchorMax = new Vector2(0.73f, registerMode ? 0.925f : 0.84f);
                 panelRect.offsetMin = Vector2.zero;
                 panelRect.offsetMax = Vector2.zero;
             }
@@ -142,10 +205,11 @@ public class LoadingScreen : MonoBehaviour
             var label = modeButton.GetComponentInChildren<TMP_Text>();
             if (label) label.text = registerMode ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký";
         }
+        SetVisible(serverInput,!registerMode); SetVisible(checkServer,!registerMode);
         SetVisible(emailInput, registerMode); SetVisible(displayNameInput, registerMode);
-        SetAnchors(usernameInput.GetComponent<RectTransform>(), registerMode ? 0.765f : 0.643f, registerMode ? 0.838f : 0.75f);
+        SetAnchors(usernameInput.GetComponent<RectTransform>(), registerMode ? 0.765f : 0.619f, registerMode ? 0.838f : 0.707f);
         SetAnchors(emailInput.GetComponent<RectTransform>(), 0.676f, 0.75f); SetAnchors(displayNameInput.GetComponent<RectTransform>(), 0.588f, 0.662f);
-        SetAnchors(passwordInput.GetComponent<RectTransform>(), registerMode ? 0.50f : 0.50f, registerMode ? 0.574f : 0.607f);
+        SetAnchors(passwordInput.GetComponent<RectTransform>(), registerMode ? 0.50f : 0.50f, registerMode ? 0.574f : 0.593f);
         SetAnchors(petChoiceText.rectTransform, 0.435f, 0.495f);
         SetVisible(petChoiceText, registerMode);
         if (registerMode && !starterButtons[0]) BuildStarterChoices();
@@ -161,10 +225,16 @@ public class LoadingScreen : MonoBehaviour
     IEnumerator SubmitAuth()
     {
         if (busy) yield break;
+        if (!ReadServer(out var server)) {
+            if (registerMode) { registerMode=false; ApplyMode(); ShowMessage("Kiểm tra lại địa chỉ máy chủ."); }
+            yield break;
+        }
         string password = passwordInput.text;
         if (registerMode && (usernameInput.text.Trim().Length < 3 || string.IsNullOrWhiteSpace(emailInput.text))) { ShowMessage("Nhập tên đăng nhập (ít nhất 3 ký tự) và email."); yield break; }
         if (string.IsNullOrWhiteSpace(password) || (registerMode && password.Length < 8)) { ShowMessage(registerMode ? "Mật khẩu cần ít nhất 8 ký tự." : "Vui lòng nhập mật khẩu."); yield break; }
 
+        apiBaseUrl=server;
+        serverInput.interactable=false;
         busy = true; submitButton.interactable = false; submitText.text = "ĐANG KẾT NỐI..."; ShowMessage("");
         string path, json;
         if (registerMode)
@@ -184,6 +254,7 @@ public class LoadingScreen : MonoBehaviour
             request.uploadHandler = new UploadHandlerRaw(body);
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Content-Type", "application/json");
+            request.redirectLimit=0;
             request.timeout = Mathf.CeilToInt(requestTimeoutSeconds);
             yield return request.SendWebRequest();
             if (request.result == UnityWebRequest.Result.Success)
@@ -193,6 +264,7 @@ public class LoadingScreen : MonoBehaviour
                 if (reply == null || string.IsNullOrEmpty(reply.accessToken)) ShowMessage("API trả dữ liệu đăng nhập không hợp lệ.");
                 else
                 {
+                    MonsterWarsApiClient.SelectServer(server);
                     MonsterWarsApiClient.Ensure().ClearCachedAccountData();
                     PlayerPrefs.SetString(MonsterWarsApiClient.TokenKey, reply.accessToken);
                     PlayerPrefs.SetString(MonsterWarsApiClient.RefreshKey,reply.refreshToken??"");
@@ -205,6 +277,7 @@ public class LoadingScreen : MonoBehaviour
             else ShowMessage(ReadError(request));
         }
         busy = false;
+        serverInput.interactable=true;
         if (submitButton) submitButton.interactable = true;
         if (submitText) submitText.text = registerMode ? "ĐĂNG KÝ" : "ĐĂNG NHẬP";
     }
@@ -218,7 +291,7 @@ public class LoadingScreen : MonoBehaviour
         return $"Yêu cầu thất bại ({request.responseCode}). Thử lại sau.";
     }
 
-    void ShowMessage(string text) { if (messageText) messageText.text = text; }
+    void ShowMessage(string text) { if (messageText) { messageText.color = new Color(1f,.64f,.47f); messageText.text = text; } }
     void ShowFatal(string text) { Debug.LogError(text); ShowAuthPanel(); ShowMessage(text); }
     static void SetVisible(TMP_InputField input, bool visible) { if (input) input.gameObject.SetActive(visible); }
     static void SetVisible(TMP_Text text, bool visible) { if (text) text.gameObject.SetActive(visible); }

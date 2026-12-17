@@ -25,6 +25,14 @@ Rồng giữ W hoặc Space để bay, S để hạ độ cao. Các thú khác c
 
 Cấp kỹ năng hiệu lực ở PvE bằng cấp đã học, giới hạn bởi cấp của thú sở hữu. Không thể mua cấp vượt quá cấp thú hoặc vượt 10. Nếu đã học cao hơn từ bản trước, cấp đã mua vẫn còn và tự có hiệu lực khi thú đủ cấp.
 
+## Đồng bộ WebSocket
+
+Các nhân vật khác có hai thanh trên đầu. HP đỏ và MP xanh hiện số hiện tại/tối đa từ máy chủ (hp, maxHp, mp, maxMp). Thanh ẩn khi nhân vật bị hạ hoặc ngắt kết nối.
+
+Sau khi vào phòng qua POST /api/zones/join, [ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs) mở /api/zones/ws với Authorization Bearer. [arenaSocket.js](../monster-wars-api/src/arenaSocket.js) xác thực tài khoản và quyền vào phòng. Mỗi lệnh có room, dx, dy, cast (-1 khi không tung chiêu) và stamp tùy chọn để đo ping. Máy chủ gửi trạng thái mỗi 40 ms. Client chỉ hiển thị bản mới nhất. Bản cũ vẫn dùng được POST /api/zones/sync, bản mới dùng đường dẫn này khi chủ động rời.
+
+Khi socket đóng hoặc 4 giây không nhận trạng thái, game thử nối lại tối đa 6 lần. Sau 3 giây không có lệnh, đối thủ tạm ẩn nhân vật. Trận đấu vẫn tiếp diễn, khi trở lại máy chủ gửi lượng máu và kết quả hiện tại. Lúc đưa lên Internet cần HTTPS và chuyển tiếp kết nối WSS tới đúng tiến trình giữ phòng.
+
 ## Triển khai và kiểm thử
 
 [ArenaPanel.cs](../Assets/Scripts/Data/ArenaPanel.cs) hiển thị sảnh và lịch sử. [BattleZones.cs](../Assets/Scripts/Gameplay/BattleZones.cs) đồng bộ người chơi, boss và cảnh báo. [arena.js](../monster-wars-api/src/services/arena.js) xử lý phòng và mùa. [zones.js](../monster-wars-api/src/routes/zones.js) tính sát thương và chốt thưởng. [maps.js](../monster-wars-api/src/routes/maps.js) trả bảng xếp hạng và lịch sử.

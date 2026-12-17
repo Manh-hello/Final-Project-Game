@@ -1,5 +1,7 @@
 # Monster Wars · Hướng dẫn đọc project
 
+[Đưa API lên Render và tạo database TiDB Cloud](render-tidb.md)
+
 Nếu mới mở project, hãy bắt đầu ở [LoadingScene](scenes/LoadingScene.md). Chạy từ đây để có phiên đăng nhập, sau đó chọn một thao tác trên menu và lần theo nó từ Unity đến API. Ví dụ dễ quan sát nhất là mua một quả hồi phục. Bạn sẽ thấy giá, số dư, số lượng trong túi và bản ghi giao dịch thay đổi cùng nhau.
 
 [Điểm danh, boss tuần, phần thưởng và PvP](hoat-dong.md)

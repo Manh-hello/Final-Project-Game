@@ -126,7 +126,7 @@ Các đường dẫn dưới đây tính từ địa chỉ API. GET /health là 
 | --- | --- | --- |
 | POST | `/api/zones/join` | Chọn chế độ, ghép phòng công khai, tạo hoặc nhập mã phòng riêng |
 | POST | `/api/zones/chest` | Nhận rương theo room, index và defeated |
-| POST | `/api/zones/sync` | Gửi hướng, cast và leave, nhận trạng thái phòng |
+| POST | `/api/zones/sync` | Chủ động rời phòng hoặc đồng bộ HTTP cho game cũ |
 | POST | `/api/zones/consume` | Tiêu vật phẩm trong room hoặc sessionId |
 
 ## Mã nguồn máy chủ
@@ -155,7 +155,7 @@ Các đường dẫn dưới đây tính từ địa chỉ API. GET /health là 
 | [src/routes/quests.js](../monster-wars-api/src/routes/quests.js) | Nhiệm vụ theo kỳ | — |
 | [src/routes/sessions.js](../monster-wars-api/src/routes/sessions.js) | Trận cày cấp | — |
 | [src/routes/shop.js](../monster-wars-api/src/routes/shop.js) | Cửa hàng | — |
-| [src/routes/zones.js](../monster-wars-api/src/routes/zones.js) | Hang và đấu trường | — |
+| [src/routes/zones.js](../monster-wars-api/src/routes/zones.js) | Hang và đấu trường | `input`, `arenaInput`, `arenaFrame` |
 | [src/server.js](../monster-wars-api/src/server.js) | Tạo HTTP server, lắng nghe port và ngắt Prisma khi nhận tín hiệu dừng. | — |
 | [src/services/achievements.js](../monster-wars-api/src/services/achievements.js) | Đối chiếu chỉ số thực tế với mục tiêu và cập nhật thành tựu người chơi. | `syncAchievements` |
 | [src/services/activities.js](../monster-wars-api/src/services/activities.js) | Điểm danh, boss tuần, luân phiên nhiệm vụ và giảm giá. | `cycle`, `rotation`, `visibleQuest`, `offerToday`, `activities`, `claimActivity` |
@@ -174,3 +174,8 @@ Các đường dẫn dưới đây tính từ địa chỉ API. GET /health là 
 | [src/utils/ids.js](../monster-wars-api/src/utils/ids.js) | Parse và kiểm tra id kiểu số nguyên hoặc BigInt trước truy vấn. | `parseBigId`, `parseIntId` |
 | [src/utils/leveling.js](../monster-wars-api/src/utils/leveling.js) | Giới hạn cấp thú và kỹ năng, công thức EXP và tên bậc hạng. | `MAX_PET_LEVEL`, `MAX_SKILL_LEVEL`, `expToNext`, `rankLabel` |
 | [src/utils/period.js](../monster-wars-api/src/utils/period.js) | Tạo khóa kỳ nhiệm vụ theo mốc ngày hoặc tuần và độ lệch múi giờ. | `dailyKey`, `weeklyKey`, `periodKey` |
+| [src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | `attachArena` |
+
+## WebSocket
+
+GET /api/zones/ws nâng cấp kết nối cho PvP và co-op. Xem [đồng bộ phòng](dau-truong.md).

@@ -184,7 +184,7 @@ async function snapshot(r,p,now){
     nodes:r.drops,points:p.points,place:p.place,loot:Object.entries(p.credited??p.bag).map(([kind,count])=>({kind,count})),
     cooldown:p.next.map(t=>Math.max(0,t-now)/1000),
     players:r.team.filter(a=>!a.left).map(a=>({id:String(a.id),me:a===p,name:a.name,skin:a.pet.skin,title:a.pet.title,code:a.pet.code,x:a.x,y:a.y,face:a.face,
-      hp:Math.ceil(a.hp),maxHp:a.pet.maxHp,mp:Math.floor(a.mp),kills:a.kills,damage:a.damage,seq:a.seq,cast:a.cast,
+      hp:Math.ceil(a.hp),maxHp:a.pet.maxHp,mp:Math.floor(a.mp),maxMp:a.pet.maxMana,kills:a.kills,damage:a.damage,seq:a.seq,cast:a.cast,
       castAge:a.seq?(now-a.castAt)/1000:0,windup:a.pet.skills[a.cast]?.windup,
       duration:a.pet.skills[a.cast]?.duration,active:a.pet.skills[a.cast]?.active,
       shotSpeed:Number(a.pet.skills[a.cast]?.speed??0),shotLife:Number(a.pet.skills[a.cast]?.lifeTime??0),castX:a.castX,castY:a.castY,castFace:a.castFace,online:now-a.seen<3000,revive:Math.max(0,a.revive-now)/1000,shield:now<a.shield}))};
@@ -251,8 +251,8 @@ router.post('/chest',validate(z.object({room:z.string().uuid(),index:z.number().
   res.json({...v,count:loot[v.kind]});
 }));
 
-const input=z.object({room:z.string().uuid(),dx:z.number().finite(),dy:z.number().finite(),cast:z.number().int().min(-1).max(3),leave:z.boolean().optional()});
-router.post('/sync',validate(input),asyncHandler(async(req,res)=>{
+export const input=z.object({stamp:z.number().finite().optional(),room:z.string().uuid(),dx:z.number().finite(),dy:z.number().finite(),cast:z.number().int().min(-1).max(3),leave:z.boolean().optional()});
+export function arenaInput(req){
   const {r,p}=session(req);
   if(!r)throw badRequest('MODE','Không phải phòng PvP.');
   const now=Date.now();
@@ -263,7 +263,7 @@ router.post('/sync',validate(input),asyncHandler(async(req,res)=>{
       r.team=r.team.filter(a=>a!==p);
       if(r.team.length)countdown(r,now);else rooms.delete(r.id);
     }
-    return res.json({left:true});
+    return null;
   }
   const {dx,dy,cast}=req.body,len=Math.max(1,Math.hypot(dx,dy));
   if(p.pet.code!=='Dragon'&&dy>0&&p.dy<=0&&p.y===0&&p.hp>0&&now>=r.start&&now>=p.stun)p.vy=13.4;
@@ -271,7 +271,18 @@ router.post('/sync',validate(input),asyncHandler(async(req,res)=>{
   if(dx)p.face=Math.sign(dx);
   strike(r,p,cast,now);
   if(now>=r.end)advance(r,now);
-  res.json(await snapshot(r,p,now));
+  return {r,p};
+}
+
+export function arenaFrame(r,p,now){
+  advance(r,now);
+  return snapshot(r,p,now);
+}
+
+// Retain compatibility with older builds and the one-shot HTTP leave request.
+router.post('/sync',validate(input),asyncHandler(async(req,res)=>{
+  const pair=arenaInput(req);
+  res.json(pair ? await snapshot(pair.r,pair.p,Date.now()) : {left:true});
 }));
 
 const consume=z.object({room:z.string().optional(),sessionId:z.coerce.bigint().optional(),itemCode:z.enum(['health_fruit','xp_crystal']),quantity:z.number().int().min(1).max(10)});

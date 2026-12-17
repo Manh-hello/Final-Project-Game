@@ -7,7 +7,7 @@ public sealed partial class BattleHud : MonoBehaviour
 {
     BattleSession battle;
     RectTransform root,modal;
-    Text condition;
+    Text condition,network;
     Text hpText,mpText,progress,bossText,title,detail;
     Image hpFill,mpFill,bossFill;
     Health boss;
@@ -55,6 +55,24 @@ public sealed partial class BattleHud : MonoBehaviour
         var fill=Paint(line,color);text=Label(box,"",0,0,box.sizeDelta.x,26,17,Color.white);
         return fill;
     }
+    public sealed class RivalBars {
+        public Image health,mana;
+        public Text hp,mp;
+        public void Refresh(int life,int maxLife,int energy,int maxEnergy){
+            health.rectTransform.localScale=new Vector3(Mathf.Clamp01((float)life/Mathf.Max(1,maxLife)),1,1);
+            mana.rectTransform.localScale=new Vector3(Mathf.Clamp01((float)energy/Mathf.Max(1,maxEnergy)),1,1);
+            hp.text=$"HP  {life}/{maxLife}";
+            mp.text=maxEnergy>0?$"MP  {energy}/{maxEnergy}":$"MP  {energy}";
+        }
+    }
+    public RivalBars AttachBars(Text nameTag){
+        var panel=Box(nameTag.transform,"Rival vitals",Vector2.one*.5f,0,-38,172,56);
+        Paint(panel,new Color(.02f,.07f,.16f,.92f));
+        var bars=new RivalBars();
+        bars.health=Bar(panel,13,new Color(.85f,.15f,.27f),out bars.hp);
+        bars.mana=Bar(panel,-13,new Color(.07f,.49f,.92f),out bars.mp);
+        return bars;
+    }
     public void Build(BattleSession owner){
         battle=owner;font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         panelArt=OutlineArt(false);ringArt=OutlineArt(true);buttonArt=Resources.Load<Sprite>("ClaimButtonBackground");
@@ -85,7 +103,10 @@ public sealed partial class BattleHud : MonoBehaviour
         checkpointLabel=Label(Box(root,"Checkpoint",Vector2.one,-192,-44,196,36),"",0,0,196,32,18,Color.white);
         Panel((RectTransform)checkpointLabel.transform.parent);
         if(battle.Arena){
-            copyInvite=ButtonAt(Box(root,"CopyInvite",Vector2.one,-192,-94,192,45),"Sao chép mã",()=>{
+            var netBox=Box(root,"Connection",Vector2.one,-192,-81,190,30);
+            Panel(netBox);
+            network=Label(netBox,"",0,0,180,27,16,Color.white);
+            copyInvite=ButtonAt(Box(root,"CopyInvite",Vector2.one,-192,-123,192,45),"Sao chép mã",()=>{
                 if(string.IsNullOrEmpty(battle.InviteCode))return;
                 GUIUtility.systemCopyBuffer=battle.InviteCode;
                 Notify("Đã sao chép mã phòng");
@@ -144,6 +165,7 @@ public sealed partial class BattleHud : MonoBehaviour
         if(copyInvite)copyInvite.gameObject.SetActive(!string.IsNullOrEmpty(battle.InviteCode));
         condition.text=battle.Condition;
         itemCount.text="Q  ×"+battle.Fruit;
+        if(network)network.text=battle.NetworkStatus;
         checkpointLabel.text=battle.Arena?battle.RankStatus:battle.Mine?$"Kho báu  {battle.Chests}/3":battle.CanRevive?"Hồi sinh  ×1":battle.Chests>0?"Đã hồi sinh":"Rương  0/2";
         if(Time.time>=hideAt)notification.gameObject.SetActive(false);
         hpText.text=$"HP   {hp.Current} / {hp.Max}";mpText.text=$"MP   {mp.Current} / {mp.Max}";
