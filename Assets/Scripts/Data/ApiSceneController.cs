@@ -63,16 +63,53 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
     void OnEnable() => SceneManager.sceneLoaded += OnScene;
     void OnDisable() => SceneManager.sceneLoaded -= OnScene;
-    void Start() { api = MonsterWarsApiClient.Ensure(); LoadScene(SceneManager.GetActiveScene().name); }
-    void OnScene(Scene loaded, LoadSceneMode mode) => StartCoroutine(LoadSceneAfterUiActivation(loaded.name));
-
-    IEnumerator LoadSceneAfterUiActivation(string loadedSceneName)
+    // Bind after UIScreenManager.Start, but before the first visible frame.
+    int sceneEpoch;
+    bool bindPending;
+    readonly HashSet<string> waitingFor=new();
+    GameObject loadingCover;
+    Text loadingLabel;
+    void Start() => OnScene(SceneManager.GetActiveScene(),LoadSceneMode.Single);
+    void OnScene(Scene loaded, LoadSceneMode mode)
     {
-        // UIScreenManager hides screens in Awake and shows the start screen in Start.
-        // Wait one frame so scene data binds to the active UI instead of missing it.
-        yield return null;
-        if (SceneManager.GetActiveScene().name != loadedSceneName) yield break;
-        LoadScene(loadedSceneName);
+        sceneEpoch++;
+        waitingFor.Clear();
+        bindPending=true;
+    }
+    void LateUpdate()
+    {
+        if(!bindPending)return;
+        bindPending=false;
+        LoadScene(SceneManager.GetActiveScene().name);
+        if(waitingFor.Count>0)ShowLoadingCover();
+    }
+
+    void ShowLoadingCover()
+    {
+        loadingCover=new GameObject("Account loading",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
+        var canvas=loadingCover.GetComponent<Canvas>();
+        canvas.renderMode=RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder=32000;
+        var scaler=loadingCover.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution=new Vector2(1280,720);
+        var screen=new GameObject("Backdrop",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
+        screen.rectTransform.SetParent(canvas.transform,false);
+        screen.rectTransform.anchorMin=Vector2.zero;
+        screen.rectTransform.anchorMax=Vector2.one;
+        screen.rectTransform.offsetMin=screen.rectTransform.offsetMax=Vector2.zero;
+        screen.color=new Color(.025f,.085f,.16f);
+        loadingLabel=new GameObject("Progress",typeof(RectTransform),typeof(Text)).GetComponent<Text>();
+        loadingLabel.rectTransform.SetParent(screen.transform,false);
+        loadingLabel.rectTransform.sizeDelta=new Vector2(900,150);
+        loadingLabel.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        loadingLabel.fontSize=25;
+        loadingLabel.alignment=TextAnchor.MiddleCenter;
+        loadingLabel.text="Đang tải dữ liệu…";
+        var retry=screen.gameObject.AddComponent<Button>();
+        retry.transition=Selectable.Transition.None;
+        retry.onClick.AddListener(()=>SceneManager.LoadScene(scene));
+        retry.interactable=false;
     }
 
     void LoadScene(string name)
@@ -94,9 +131,9 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
             MountBook(true);
             if (!ApplyWalletCache()) SetWalletDisplay("--", "--");
-            StartCoroutine(LoadMainMenuProfile());
+            StartCoroutine(Fetch("/api/me",raw=>ApplyMainMenuProfile(raw)));
             StartCoroutine(LoadPets());
-            StartCoroutine(PrimeAccountCache());
+            api.Prefetch("/api/inventory","/api/achievements");
             return;
         }
         if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
@@ -108,10 +145,27 @@ public sealed partial class ApiSceneController : MonoBehaviour
         else if (scene == "InventoryScene") { category=""; StartCoroutine(LoadPets()); BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
     }
 
-    IEnumerator Fetch(string path, Action<string> success)
+    IEnumerator Fetch(string path, Action<string> success, bool optional=false)
     {
-        if (api.TryGetCachedResponse(path, out var cached)) success?.Invoke(cached);
-        yield return api.Request("GET", path, null, success, HandleApiError);
+        int epoch=sceneEpoch;
+        bool cached=api.TryGetCachedResponse(path,out var previous);
+        if(cached)success(previous);
+        else if(!optional && !path.Contains("?"))waitingFor.Add(path);
+        return api.Request("GET",path,null,raw=>{
+            if(epoch!=sceneEpoch)return;
+            if(!cached || previous!=raw)success(raw);
+            if(waitingFor.Remove(path) && waitingFor.Count==0 && loadingCover){
+                loadingCover.SetActive(false);
+                Destroy(loadingCover);
+            }
+        },error=>{
+            if(epoch!=sceneEpoch)return;
+            if(error.StartsWith("401:")){HandleApiError(error);return;}
+            if(waitingFor.Contains(path) && loadingCover){
+                loadingLabel.text="Không tải được dữ liệu. Nhấn để thử lại.";
+                loadingCover.GetComponentInChildren<Button>().interactable=true;
+            }else if(!optional && !cached)HandleApiError(error);
+        });
     }
 
     IEnumerator LoadProfile()
@@ -141,22 +195,6 @@ public sealed partial class ApiSceneController : MonoBehaviour
         });
     }
 
-    IEnumerator LoadMainMenuProfile()
-    {
-        while (scene == "MainMenu" && api.IsAuthenticated)
-        {
-            if (api.TryGetCachedResponse("/api/me", out var cached)) ApplyMainMenuProfile(cached);
-            bool loaded = false;
-            yield return api.Request("GET", "/api/me", null, raw =>
-            {
-                loaded = ApplyMainMenuProfile(raw);
-            }, HandleApiError);
-
-            if (loaded || scene != "MainMenu" || !api.IsAuthenticated) yield break;
-            yield return new WaitForSecondsRealtime(10f);
-        }
-    }
-
     bool ApplyMainMenuProfile(string raw)
     {
         if (!TryParseProfile(raw, out var x)) return false;
@@ -166,23 +204,6 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
         MainMenuMapSelector.RestoreServerSelection(x.profile.lastMapId);
         return true;
-    }
-
-    IEnumerator PrimeAccountCache()
-    {
-        string[] paths = { "/api/quests", "/api/achievements", "/api/inventory" };
-        foreach (string path in paths)
-        {
-            if (!api.IsAuthenticated) yield break;
-            if (api.TryGetCachedResponse(path, out _)) continue;
-            string error = null;
-            yield return api.Request("GET", path, null, _ => { }, message => error = message);
-            if (!string.IsNullOrEmpty(error))
-            {
-                if (error.StartsWith("401:", StringComparison.Ordinal)) HandleApiError(error);
-                yield break;
-            }
-        }
     }
 
     IEnumerator RefreshWallet()
@@ -280,9 +301,12 @@ public sealed partial class ApiSceneController : MonoBehaviour
             Debug.LogWarning("/api/me returned a missing or invalid profile.gold value; keeping the last valid wallet cache.");
             return;
         }
-        PlayerPrefs.SetString("mw.wallet.gold", gold.ToString(CultureInfo.InvariantCulture));
-        PlayerPrefs.SetInt("mw.wallet.gems", profile.gems);
-        PlayerPrefs.Save();
+        string value=gold.ToString(CultureInfo.InvariantCulture);
+        if(PlayerPrefs.GetString("mw.wallet.gold","")!=value || PlayerPrefs.GetInt("mw.wallet.gems",-1)!=profile.gems){
+            PlayerPrefs.SetString("mw.wallet.gold",value);
+            PlayerPrefs.SetInt("mw.wallet.gems",profile.gems);
+            PlayerPrefs.Save();
+        }
         SetWalletDisplay(gold.ToString("N0"), profile.gems.ToString("N0"));
     }
 
@@ -318,10 +342,12 @@ public sealed partial class ApiSceneController : MonoBehaviour
         if (group != null)
         {
             int slotCount = group.childCount;
+            int previewIndex = pets.Exists(p => p.code == "FrostCub") ? -1 : pets.Count;
             for (int i = 0; i < slotCount; i++)
             {
                 var slot = group.GetChild(i);
                 bool owned = i < pets.Count;
+                bool locked = i == previewIndex;
                 var avatar = slot.Find("AvatarMask/AvatarImage")?.GetComponent<Image>();
                 var name = slot.Find("NameText")?.GetComponent<TMP_Text>();
                 var level = slot.Find("LevelText")?.GetComponent<TMP_Text>();
@@ -329,11 +355,18 @@ public sealed partial class ApiSceneController : MonoBehaviour
 
                 if (avatar != null)
                 {
-                    avatar.enabled = owned;
-                    if (owned && petSprites != null) { avatar.sprite = PetForms.Get(pets[i].code,pets[i].evolutionStage);avatar.color=PetForms.Tint(look.skin); }
+                    avatar.enabled = owned || locked;
+                    avatar.sprite = owned ? PetForms.Get(pets[i].code, pets[i].evolutionStage)
+                        : locked ? PetForms.Get("FrostCub", 1) : null;
+                    avatar.color = locked ? new Color(.78f, .87f, 1f, .65f) : PetForms.Tint(look.skin);
                 }
-                if (name != null) name.text = owned ? DisplayPetName(pets[i]) : i==pets.Count && !pets.Exists(a=>a.code=="FrostCub")?"Bạch Hổ Băng":"";
-                if (level != null) level.text = owned ? $"Lv.{pets[i].level}   EXP {pets[i].exp}" : i==pets.Count && !pets.Exists(a=>a.code=="FrostCub")?"Thắng Băng nguyên":"";
+                if (name != null)
+                {
+                    name.text = owned ? DisplayPetName(pets[i]) : locked ? "Bạch Hổ Băng" : "";
+                    name.color = owned && pets[i].id == selectedPetId ? goldInk : locked ? new Color(.67f,.82f,1f) : Color.white;
+                }
+                if (level != null) level.text = owned ? $"Lv.{pets[i].level}   EXP {pets[i].exp}"
+                    : locked ? "Mở khi thắng Băng nguyên" : "";
 
                 if (button != null)
                 {
@@ -346,7 +379,6 @@ public sealed partial class ApiSceneController : MonoBehaviour
                     }
                 }
 
-                if(name && owned)name.color=pets[i].id==selectedPetId?goldInk:Color.white;
             }
         }
         Pet selected = pets.Find(p => p.id == selectedPetId) ?? (pets.Count > 0 ? pets[0] : null);

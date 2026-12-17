@@ -139,6 +139,7 @@ Các đường dẫn dưới đây tính từ địa chỉ API. GET /health là 
 | [prisma/retention.js](../monster-wars-api/prisma/retention.js) | Đồng bộ nhiệm vụ, thành tựu cho cơ sở dữ liệu hiện có. | `retention` |
 | [prisma/seed.js](../monster-wars-api/prisma/seed.js) | Nạp danh mục ban đầu, nhiệm vụ và thành tựu. Cuối hàm gọi combat và progression, có thể ghi lại giá trị đang dùng. | — |
 | [src/app.js](../monster-wars-api/src/app.js) | Lắp middleware, /health và tiền tố các router. Định dạng JSON cho BigInt và đặt handler lỗi ở cuối. | `createApp` |
+| [src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | `attachArena` |
 | [src/config.js](../monster-wars-api/src/config.js) | Chuyển biến môi trường thành cấu hình dùng trong tiến trình. Đọc lại sau khi khởi động lại. | `config` |
 | [src/db.js](../monster-wars-api/src/db.js) | Cung cấp Prisma Client dùng chung cho truy vấn và transaction. | `prisma` |
 | [src/middleware/auth.js](../monster-wars-api/src/middleware/auth.js) | Kiểm tra Bearer token, gắn id và role lên req.user. requireAdmin kiểm tra vai trò. | `requireAuth`, `requireAdmin` |
@@ -174,7 +175,6 @@ Các đường dẫn dưới đây tính từ địa chỉ API. GET /health là 
 | [src/utils/ids.js](../monster-wars-api/src/utils/ids.js) | Parse và kiểm tra id kiểu số nguyên hoặc BigInt trước truy vấn. | `parseBigId`, `parseIntId` |
 | [src/utils/leveling.js](../monster-wars-api/src/utils/leveling.js) | Giới hạn cấp thú và kỹ năng, công thức EXP và tên bậc hạng. | `MAX_PET_LEVEL`, `MAX_SKILL_LEVEL`, `expToNext`, `rankLabel` |
 | [src/utils/period.js](../monster-wars-api/src/utils/period.js) | Tạo khóa kỳ nhiệm vụ theo mốc ngày hoặc tuần và độ lệch múi giờ. | `dailyKey`, `weeklyKey`, `periodKey` |
-| [src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | `attachArena` |
 
 ## WebSocket
 

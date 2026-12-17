@@ -422,6 +422,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scripts/Environment/CameraFollow2D.cs](../Assets/Scripts/Environment/CameraFollow2D.cs) | Camera bám mục tiêu 2D. Kiểm tra script thực sự gắn trên Main Camera trước khi thay đổi giới hạn. | [meta](../Assets/Scripts/Environment/CameraFollow2D.cs.meta) | [0 (1)](../Assets/_Recovery/0%20%281%29.unity), [0 (2)](../Assets/_Recovery/0%20%282%29.unity) |
 | [Assets/Scripts/Environment/ForestAmbient.cs](../Assets/Scripts/Environment/ForestAmbient.cs) | Tạo chuyển động môi trường rừng. Kiểm tra khi cảnh nền thay đổi theo thời gian. | [meta](../Assets/Scripts/Environment/ForestAmbient.cs.meta) | [Sand_Wisp](../Assets/Prefabs/Environment/Desert/Sand_Wisp.prefab), [Sparkle_BlueA](../Assets/Prefabs/Environment/Forest/Effects/Sparkle_BlueA.prefab) +17 |
 | [Assets/Scripts/Environment/ForestCameraFollow.cs](../Assets/Scripts/Environment/ForestCameraFollow.cs) | Giới hạn camera theo biên bản đồ. BattleRoute còn dùng mapMax.x để đặt đích cuối. | [meta](../Assets/Scripts/Environment/ForestCameraFollow.cs.meta) | [GameLogicTest](../Assets/Scenes/GameLogicTest.unity), [GamePlayMap1](../Assets/Scenes/GamePlayMap1.unity) +2 |
+| [Assets/Scripts/Gameplay/ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs) | Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ. | [meta](../Assets/Scripts/Gameplay/ArenaConnection.cs.meta) | — |
 | [Assets/Scripts/Gameplay/BattleBag.cs](../Assets/Scripts/Gameplay/BattleBag.cs) | Phần BattleHud tải túi, chọn loại và số lượng, trừ vật phẩm qua zones/consume. PvE dừng thời gian khi mở, PvP vẫn chạy. | [meta](../Assets/Scripts/Gameplay/BattleBag.cs.meta) | — |
 | [Assets/Scripts/Gameplay/BattleCatalog.cs](../Assets/Scripts/Gameplay/BattleCatalog.cs) | ScriptableObject cung cấp bộ sprite, icon, âm thanh, hiệu ứng và prefab địch. Mã của kit phải khớp API. | [meta](../Assets/Scripts/Gameplay/BattleCatalog.cs.meta) | [BattleCatalog](../Assets/Resources/BattleCatalog.asset) |
 | [Assets/Scripts/Gameplay/BattleHud.cs](../Assets/Scripts/Gameplay/BattleHud.cs) | Tạo HUD bằng code, liên kết thanh HP/MP, phím kỹ năng, trạng thái boss và bảng tạm dừng. Tìm Battle HUD khi đang Play. | [meta](../Assets/Scripts/Gameplay/BattleHud.cs.meta) | — |
@@ -455,7 +456,6 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [Assets/Scripts/UI/ScreenButton.cs](../Assets/Scripts/UI/ScreenButton.cs) | Ánh xạ ScreenId của Button sang scene. Kiểm tra target khi nút điều hướng sai. | [meta](../Assets/Scripts/UI/ScreenButton.cs.meta) | [AchievementScene](../Assets/Scenes/AchievementScene.unity), [InventoryScene](../Assets/Scenes/InventoryScene.unity) +4 |
 | [Assets/Scripts/UI/UIScreen.cs](../Assets/Scripts/UI/UIScreen.cs) | Đại diện một màn hình UI để trình quản lý điều khiển hiện và ẩn. | [meta](../Assets/Scripts/UI/UIScreen.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
 | [Assets/Scripts/UI/UIScreenManager.cs](../Assets/Scripts/UI/UIScreenManager.cs) | Quản lý màn hình ban đầu và chuyển UI. ApiSceneController đợi một khung hình trước khi nối dữ liệu vào các node. | [meta](../Assets/Scripts/UI/UIScreenManager.cs.meta) | [MainMenu](../Assets/Scenes/MainMenu.unity) |
-| [Assets/Scripts/Gameplay/ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs) | Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ. | [meta](../Assets/Scripts/Gameplay/ArenaConnection.cs.meta) | — |
 
 ## Assets/Settings (7)
 
@@ -597,6 +597,7 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [monster-wars-api/prisma/schema.prisma](../monster-wars-api/prisma/schema.prisma) | Model, enum, quan hệ và ràng buộc SQL · schema | — | — |
 | [monster-wars-api/prisma/seed.js](../monster-wars-api/prisma/seed.js) | Nạp danh mục ban đầu, nhiệm vụ và thành tựu. Cuối hàm gọi combat và progression, có thể ghi lại giá trị đang dùng. | — | — |
 | [monster-wars-api/src/app.js](../monster-wars-api/src/app.js) | Lắp middleware, /health và tiền tố các router. Định dạng JSON cho BigInt và đặt handler lỗi ở cuối. | — | — |
+| [monster-wars-api/src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | — | — |
 | [monster-wars-api/src/config.js](../monster-wars-api/src/config.js) | Chuyển biến môi trường thành cấu hình dùng trong tiến trình. Đọc lại sau khi khởi động lại. | — | — |
 | [monster-wars-api/src/db.js](../monster-wars-api/src/db.js) | Cung cấp Prisma Client dùng chung cho truy vấn và transaction. | — | — |
 | [monster-wars-api/src/middleware/auth.js](../monster-wars-api/src/middleware/auth.js) | Kiểm tra Bearer token, gắn id và role lên req.user. requireAdmin kiểm tra vai trò. | — | — |
@@ -633,7 +634,6 @@ Mỗi tệp Git ngoài docs có một liên kết. Tệp .meta đứng cạnh t�
 | [monster-wars-api/src/utils/leveling.js](../monster-wars-api/src/utils/leveling.js) | Giới hạn cấp thú và kỹ năng, công thức EXP và tên bậc hạng. | — | — |
 | [monster-wars-api/src/utils/period.js](../monster-wars-api/src/utils/period.js) | Tạo khóa kỳ nhiệm vụ theo mốc ngày hoặc tuần và độ lệch múi giờ. | — | — |
 | [monster-wars-api/test/retention.mjs](../monster-wars-api/test/retention.mjs) | Kiểm thử tích hợp API, tiến độ và đấu trường · retention | — | — |
-| [monster-wars-api/src/arenaSocket.js](../monster-wars-api/src/arenaSocket.js) | Xác thực WebSocket và gửi trạng thái trận đấu mỗi 40 ms. | — | — |
 
 ## Metadata còn lại
 

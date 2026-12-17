@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -69,7 +70,68 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         return go.AddComponent<MonsterWarsApiClient>();
     }
 
+    // Only account reads can be shared. Never merge purchases, claims or battle input.
+    sealed class ReadJob { public string data,error; public bool done; }
+    readonly Dictionary<string,ReadJob> pending=new();
+    readonly Dictionary<string,float> freshUntil=new();
+    int accountVersion;
+    int dataVersion;
+
+    public void Prefetch(params string[] paths)
+    {
+        if (!IsAuthenticated) return;
+        foreach(var path in paths) StartCoroutine(Request("GET",path,null,null));
+    }
+
+    IEnumerator Download(string path,ReadJob job,int version)
+    {
+        try {
+            yield return Send("GET",path,null,raw=>job.data=raw,error=>job.error=error);
+            if(version==dataVersion && job.data!=null){
+                CacheResponse(path,job.data);
+                freshUntil[path]=Time.realtimeSinceStartup+5f;
+            }
+        } finally {
+            if(pending.TryGetValue(path,out var current) && current==job)pending.Remove(path);
+            job.done=true;
+        }
+    }
+
+    void InvalidateReads()
+    {
+        dataVersion++;
+        freshUntil.Clear();
+        pending.Clear();
+    }
+
     public IEnumerator Request(string method, string path, string json, Action<string> success, Action<string> failure = null, bool authenticated = true, bool allowRefresh = true)
+    {
+        if(method!="GET" || !authenticated || !allowRefresh || !IsAuthenticated || GetCacheKey(path)==null){
+            yield return Send(method,path,json,success,failure,authenticated,allowRefresh);
+            yield break;
+        }
+        int account=accountVersion;
+        while(account==accountVersion){
+            if(freshUntil.TryGetValue(path,out float until) && Time.realtimeSinceStartup<until &&
+               TryGetCachedResponse(path,out var cached)){
+                success?.Invoke(cached);
+                yield break;
+            }
+            int version=dataVersion;
+            if(!pending.TryGetValue(path,out var job)){
+                pending[path]=job=new ReadJob();
+                StartCoroutine(Download(path,job,version));
+            }
+            while(!job.done)yield return null;
+            if(version!=dataVersion)continue;
+            if(job.data!=null)success?.Invoke(job.data);
+            else failure?.Invoke(job.error??"Không tải được dữ liệu.");
+            yield break;
+        }
+        failure?.Invoke("Phiên đã thay đổi.");
+    }
+
+    IEnumerator Send(string method, string path, string json, Action<string> success, Action<string> failure = null, bool authenticated = true, bool allowRefresh = true)
     {
         string sentToken = authenticated ? AccessToken : null;
         using (var req = new UnityWebRequest(baseUrl + path, method))
@@ -94,7 +156,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
                 while (refreshing) yield return null;
                 if (renewedFrom == sentToken && AccessToken == renewedTo && IsAuthenticated)
                 {
-                    yield return Request(method,path,json,success,failure,true,false);
+                    yield return Send(method,path,json,success,failure,true,false);
                     yield break;
                 }
                 if (refreshUnavailable) {
@@ -105,7 +167,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
             if (req.result == UnityWebRequest.Result.Success)
             {
                 string response = req.downloadHandler.text;
-                if (string.Equals(method, "GET", StringComparison.OrdinalIgnoreCase)) CacheResponse(path, response);
+                if (authenticated && method != "GET") InvalidateReads();
                 success?.Invoke(response);
             }
             else
@@ -210,6 +272,8 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
 
     public void ClearCachedAccountData()
     {
+        accountVersion++;
+        InvalidateReads();
         PlayerPrefs.DeleteKey("mw.wallet.gold");
         PlayerPrefs.DeleteKey("mw.wallet.gems");
         PlayerPrefs.DeleteKey("mw.selectedMap");
@@ -226,8 +290,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     {
         string key = GetCacheKey(path);
         if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(response)) return;
-        PlayerPrefs.SetString(key, response);
-        PlayerPrefs.Save();
+        if(PlayerPrefs.GetString(key,"")!=response)PlayerPrefs.SetString(key,response);
     }
 
     static string GetCacheKey(string path)

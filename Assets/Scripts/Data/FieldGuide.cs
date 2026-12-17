@@ -98,7 +98,7 @@ public sealed partial class ApiSceneController
             anchor.anchorMin=anchor.anchorMax=new Vector2(.5f,1);
             store.GetComponent<Image>().color=new Color(.65f,1,.84f);
             bookTitle=entry.GetComponentInChildren<Text>();
-            StartCoroutine(api.Request("GET","/api/quests",null,raw=>Badge(JsonUtility.FromJson<QuestList>(raw)),_=>{}));
+            StartCoroutine(Fetch("/api/quests",raw=>Badge(JsonUtility.FromJson<QuestList>(raw)),true));
             var r=(RectTransform)entry.transform;r.anchorMin=r.anchorMax=new Vector2(.5f,1);
         }
         overlay=Card(go.transform,"Shade",0,0,6000,6000,new Color(.01f,.02f,.09f,.82f));

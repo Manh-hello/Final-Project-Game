@@ -22,8 +22,8 @@ Unity vẽ khung hình, nhận phím và điều khiển chiến đấu PvE. API
 
 1. [LoadingScreen.Start](../Assets/Scripts/UI/LoadingScreen.cs) lấy đích từ [SceneLoader](../Assets/Scripts/UI/SceneLoader.cs). Khi không có đích yêu cầu, LoadingScene dùng MainMenu. Nếu có token cũ, client gọi GET /api/me. Lỗi xác thực làm mất phiên, lỗi kết nối có nhánh giữ phiên cục bộ.
 2. Khi cần đăng nhập, form gọi API xác thực. Một màn tải map không chứa form có thể chuyển qua LoadingScene. Nút chọn thú ban đầu dùng mã loài.
-3. [ApiSceneController.Install](../Assets/Scripts/Data/ApiSceneController.cs) chạy qua RuntimeInitializeOnLoadMethod, tạo đối tượng sống qua các lần đổi scene. OnScene đợi một frame vì UIScreenManager còn ẩn và hiện màn hình trong Awake và Start.
-4. Khi MainMenu có phiên, MountBook tạo Canvas chứa các nút bổ sung. Hồ sơ và danh sách thú tải riêng. /api/me cung cấp ví, /api/pets cung cấp thú đang chọn. [MainMenuMapSelector](../Assets/Scripts/UI/MainMenuMapSelector.cs) nối lại sự kiện EnterButton với ExploreSelectedMap.
+3. [ApiSceneController.Install](../Assets/Scripts/Data/ApiSceneController.cs) chạy qua RuntimeInitializeOnLoadMethod, tạo đối tượng sống qua các lần đổi scene. OnScene đánh dấu scene mới. LateUpdate gắn dữ liệu sau khi UIScreenManager chạy Start và trước khi Unity vẽ khung hình. Khi thiếu dữ liệu tài khoản, màn chờ che thông tin mẫu và cho phép nhấn thử lại nếu có lỗi.
+4. Khi MainMenu có phiên, MountBook tạo Canvas chứa các nút bổ sung. Game tải song song hồ sơ, danh sách thú và bản đồ khi kiểm tra phiên vào MainMenu. Túi đồ và thành tựu được tải trước ở menu. /api/me cung cấp ví, /api/pets cung cấp thú đang chọn. [MainMenuMapSelector](../Assets/Scripts/UI/MainMenuMapSelector.cs) nối lại sự kiện EnterButton với ExploreSelectedMap.
 5. [ScreenButton](../Assets/Scripts/UI/ScreenButton.cs) điều hướng tới các scene quản lý. Riêng Settings mở bảng ngay trong menu. Sổ tay và SHOP dùng chung lớp phủ của FieldGuide.
 
 ## Đọc các đường chuyển scene
@@ -78,7 +78,7 @@ Một lớp C# có thể được chia thành nhiều file. Các phần dưới 
 
 ## Cache, bất đồng bộ và thời gian
 
-- Fetch có thể gọi callback **hai lần**, lần đầu từ cache rồi từ HTTP. Khi render danh sách phải dọn slot cũ. Khi đổi tab nhanh, kiểm tra revision của FieldGuide hoặc tabAtRequest của túi đồ.
+- Fetch có thể gọi callback **hai lần**, lần đầu từ cache rồi cập nhật khi phản hồi HTTP khác dữ liệu cũ. Các GET cùng đường dẫn tài khoản dùng chung yêu cầu đang chạy và tái sử dụng kết quả trong 5 giây. Thao tác ghi thành công buộc GET tiếp theo kiểm tra lại máy chủ. Khi chuyển scene, Fetch bỏ qua phản hồi thuộc màn hình trước. Khi render danh sách phải dọn slot cũ. Khi đổi tab nhanh, kiểm tra revision của FieldGuide hoặc tabAtRequest của túi đồ.
 - Unity dùng JsonUtility. Trường JSON cần trùng tên và kiểu với lớp dữ liệu C#. Ví dụ profile.gold được gửi dưới dạng chuỗi, gems là số. Phân biệt giá trị 0 thật với trường bị thiếu khi parse.
 - MonsterWarsApiClient.Request thử gia hạn sau 401 và chia sẻ lần refresh đang chạy. Refresh token cũ bị thu hồi ở API. Khi đổi máy chủ, khóa lưu phiên có tiền tố theo ServerScope.
 - Time.timeScale bằng 0 dừng nhiều xử lý vật lý và coroutine dùng WaitForSeconds. WaitForSecondsRealtime vẫn chạy. PvP dựa vào đồng hồ server, mở menu không dừng trận.

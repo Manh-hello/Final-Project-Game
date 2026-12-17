@@ -53,14 +53,18 @@ public class LoadingScreen : MonoBehaviour
         string requestedTarget = SceneLoader.ConsumeTargetScene(fallbackScene);
         string savedToken = PlayerPrefs.GetString(MonsterWarsApiClient.TokenKey, "");
         authenticated = false;
+        Coroutine checking=null;
         if (!string.IsNullOrEmpty(savedToken))
         {
             if (loadingText) loadingText.text = "Đang kiểm tra phiên đăng nhập...";
             var api=MonsterWarsApiClient.Ensure();
-            yield return api.Request("GET","/api/me",null,_=>authenticated=true,e=>{
+            if(requestedTarget=="MainMenu")api.Prefetch("/api/pets","/api/maps");
+            checking=StartCoroutine(api.Request("GET","/api/me",null,_=>authenticated=true,e=>{
                 if(e.StartsWith("401:")||e.StartsWith("403:"))api.Logout();
                 else authenticated=api.IsAuthenticated;
-            });
+            }));
+            // Only preload the login destination. Protected maps still wait for validation.
+            if(!authPanel || requestedTarget!=fallbackScene){ yield return checking; checking=null; }
         }
 
         // Map loading scenes do not contain the login form. If the saved session is
@@ -85,18 +89,23 @@ public class LoadingScreen : MonoBehaviour
         {
             elapsed += Time.unscaledDeltaTime;
             float real = Mathf.Clamp01(op.progress / 0.9f);
-            float timeLimit = minDuration <= 0 ? 1f : Mathf.Clamp01(elapsed / minDuration);
-            shown = Mathf.MoveTowards(shown, Mathf.Min(real, timeLimit), fillSpeed * Time.unscaledDeltaTime);
+            float duration = authPanel ? Mathf.Min(.35f,minDuration) : minDuration;
+            float timeLimit = duration <= 0 ? 1f : Mathf.Clamp01(elapsed / duration);
+            shown = Mathf.MoveTowards(shown, Mathf.Min(real, timeLimit), (authPanel ? Mathf.Max(3f,fillSpeed) : fillSpeed) * Time.unscaledDeltaTime);
             if (fill) fill.fillAmount = shown;
             if (loadingText) loadingText.text = $"Đang chuẩn bị... {Mathf.RoundToInt(shown * 100)}%";
             yield return null;
         }
 
         if (fill) fill.fillAmount = 1f;
+        if(checking!=null){
+            if(loadingText)loadingText.text="Đang đồng bộ tài khoản…";
+            yield return checking;
+        }
         if (loadingText) loadingText.text = "Sẵn sàng";
         if (!authenticated) ShowAuthPanel();
         while (!authenticated) yield return null;
-        yield return new WaitForSecondsRealtime(0.25f);
+        if(target=="MainMenu")MonsterWarsApiClient.Ensure().Prefetch("/api/me","/api/pets","/api/maps");
         op.allowSceneActivation = true;
     }
 

@@ -24,18 +24,20 @@ export function offerToday(code,price,day=dailyKey()){
 }
 export async function activities(tx,userId,now=new Date()){
   const day=dailyKey(now),week=weeklyKey(now);
-  const days=await tx.rewardReceipt.count({where:{kind:'daily',userId}});
-  const mine=await tx.rewardReceipt.findMany({where:{userId,OR:[{kind:'daily',key:day},{kind:'raid',key:week}]}});
-  const claimed=mine.some(a=>a.kind==='daily');
-  const slot=(days-(claimed?1:0))%cycle.length;
   // Monday at local midnight. Every win includes the final boss in a full-clear map.
   const monday=new Date(day+'T00:00:00Z');
   monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
   const from=new Date(+monday-config.tzOffsetMinutes*60000);
   const index=Number(week.slice(-2))%3;
   const where={status:'win',map:{code:'GamePlayMap'+(index+1)},endedAt:{gte:from,lt:new Date(+from+604800000)}};
-  const wins=await tx.gameSession.count({where});
-  const contribution=await tx.gameSession.count({where:{...where,userId}});
+  const [days,mine,wins,contribution]=await Promise.all([
+    tx.rewardReceipt.count({where:{kind:'daily',userId}}),
+    tx.rewardReceipt.findMany({where:{userId,OR:[{kind:'daily',key:day},{kind:'raid',key:week}]},select:{kind:true}}),
+    tx.gameSession.count({where}),
+    tx.gameSession.count({where:{...where,userId}}),
+  ]);
+  const claimed=mine.some(a=>a.kind==='daily');
+  const slot=(days-(claimed?1:0))%cycle.length;
   const boss=['Cổ thụ','Hoàng đế cát','Khổng lồ băng'][index];
   return {day,week,slot,claimed,days:cycle.map(a=>a.label),boss,map:index+1,wins,goal:5,contribution,raidClaimed:mine.some(a=>a.kind==='raid')};
 }

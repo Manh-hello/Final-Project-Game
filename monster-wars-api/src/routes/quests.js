@@ -16,12 +16,14 @@ router.use(requireAuth);
 // Danh sách nhiệm vụ + tiến độ của kỳ hiện tại ("3 / 10")
 router.get('/', asyncHandler(async (req, res) => {
   const userId = req.user.id;
-  const quests = await prisma.quest.findMany({ where: { isActive: true }, orderBy: { id: 'asc' }, include: { rewardItem: { select: { code: true, nameVi: true } } } });
+  const [quests,activity] = await Promise.all([
+    prisma.quest.findMany({ where: { isActive: true }, orderBy: { id: 'asc' }, include: { rewardItem: { select: { code: true, nameVi: true } } } }),
+    activities(prisma,userId),
+  ]);
   const keys = [...new Set(quests.map((q) => periodKey(q.period)))];
   const rows = await prisma.userQuest.findMany({ where: { userId, periodKey: { in: keys } } });
   const byKey = new Map(rows.map((r) => [`${r.questId}:${r.periodKey}`, r]));
 
-  const activity=await activities(prisma,userId);
   res.json({
     activity,
     quests: quests.filter(q=>visibleQuest(q.code,activity.day)||byKey.has(q.id+':'+periodKey(q.period))).map((q) => {

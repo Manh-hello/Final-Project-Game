@@ -200,7 +200,7 @@ Hành vi gốc của prefab kỹ năng. BattleSession.Release tự xử lý trú
 
 Theo dõi sceneLoaded, lấy hồ sơ, thú, túi đồ, nhiệm vụ và thành tựu. Tìm nhiều node bằng tên. Khi đổi tên UI phải sửa cả hàm tìm.
 
-- Phương thức — `Install`, `OnEnable`, `OnDisable`, `Start`, `OnScene`, `LoadSceneAfterUiActivation`, `LoadScene`, `Fetch`, `LoadProfile`, `LoadMainMenuProfile`, `ApplyMainMenuProfile`, `PrimeAccountCache`, `RefreshWallet`, `LoadPets`, `LoadQuests`, `LoadAchievements`, `LoadItems`, `LoadInventoryWallet`, `ApplyWalletCache`, `ApplyWallet`, `ApplyWalletFromCachedProfile`, `TryParseProfile`, `SetWalletDisplay`, `RenderPetList`, `UpgradeSkill`, `ApplySelectedPet`, `ApplyPetSprite`, `SetImageSprite`, `SelectPetAt`, `RenderQuestPage`, `SelectQuest`, `RenderAchievementPage`, `SelectAchievement`, `RenderRows`, `SetRowText`, `BindClaimButton`, `ConfigureClaim`, `BindPager`, `ChangePage`, `ClaimQuest`, `ClaimAchievement`, `BindInventoryCategories`, `BindCategory`, `RenderInventory`, `SelectItem`, `UseItemAt`, `CreateTextHitArea`, `OverlayText`, `SetOverlayText`, `ClearGenerated`, `ClearDetail`, `SetProgress`, `ShowStatus`, `HandleApiError`, `DisplayPetName`, `FormatPlayTime`, `FindObject`, `FindRect`, `FindButton`, `FindText`, `SetText`
+- Phương thức — `Install`, `OnEnable`, `OnDisable`, `Start`, `OnScene`, `LateUpdate`, `ShowLoadingCover`, `LoadScene`, `Fetch`, `LoadProfile`, `ApplyMainMenuProfile`, `RefreshWallet`, `LoadPets`, `LoadQuests`, `LoadAchievements`, `LoadItems`, `LoadInventoryWallet`, `ApplyWalletCache`, `ApplyWallet`, `ApplyWalletFromCachedProfile`, `TryParseProfile`, `SetWalletDisplay`, `RenderPetList`, `UpgradeSkill`, `ApplySelectedPet`, `ApplyPetSprite`, `SetImageSprite`, `SelectPetAt`, `RenderQuestPage`, `SelectQuest`, `RenderAchievementPage`, `SelectAchievement`, `RenderRows`, `SetRowText`, `BindClaimButton`, `ConfigureClaim`, `BindPager`, `ChangePage`, `ClaimQuest`, `ClaimAchievement`, `BindInventoryCategories`, `BindCategory`, `RenderInventory`, `SelectItem`, `UseItemAt`, `CreateTextHitArea`, `OverlayText`, `SetOverlayText`, `ClearGenerated`, `ClearDetail`, `SetProgress`, `ShowStatus`, `HandleApiError`, `DisplayPetName`, `FormatPlayTime`, `FindObject`, `FindRect`, `FindButton`, `FindText`, `SetText`
 
 ### ArenaPanel
 
@@ -225,7 +225,7 @@ Phần của ApiSceneController tạo Sổ tay, liên kết hai chế độ mớ
 Đối tượng dùng lại giữa scene. Ghép URL, đính kèm token, xử lý 401, làm mới phiên và cache GET theo đường dẫn.
 
 - Trường riêng có SerializeField — `baseUrl`
-- Phương thức — `NormalizeServer`, `ServerUrl`, `SelectServer`, `Awake`, `Ensure`, `Request`, `Renew`, `Login`, `Register`, `SaveTokens`, `LogoutFromServer`, `Logout`, `TryGetCachedResponse`, `ClearCachedAccountData`, `CacheResponse`, `GetCacheKey`
+- Phương thức — `NormalizeServer`, `ServerUrl`, `SelectServer`, `Awake`, `Ensure`, `Prefetch`, `Download`, `InvalidateReads`, `Request`, `Send`, `Renew`, `Login`, `Register`, `SaveTokens`, `LogoutFromServer`, `Logout`, `TryGetCachedResponse`, `ClearCachedAccountData`, `CacheResponse`, `GetCacheKey`
 
 ### PetDetails
 
@@ -299,6 +299,14 @@ Giới hạn camera theo biên bản đồ. BattleRoute còn dùng mapMax.x đ�
 - Tham chiếu trực tiếp — [GameLogicTest](../Assets/Scenes/GameLogicTest.unity), [GamePlayMap1](../Assets/Scenes/GamePlayMap1.unity), [GamePlayMap2](../Assets/Scenes/GamePlayMap2.unity), [GamePlayMap3](../Assets/Scenes/GamePlayMap3.unity)
 
 ## Assets/Scripts/Gameplay
+
+### ArenaConnection
+
+[ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs)
+
+Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ.
+
+- Phương thức — `Take`, `ArenaConnection`, `Receive`, `Send`, `Dispose`
 
 ### BattleBag
 
@@ -491,14 +499,6 @@ Tạo thanh máu trong thế giới phía trên nhân vật, bù tỉ lệ cha. 
 - Trường riêng có SerializeField — `health`, `mana`, `width`, `height`, `gap`, `hideWhenFull`, `healthColor`, `manaColor`, `backColor`
 - Phương thức — `Pixel`, `Awake`, `Start`, `MakeBar`, `NewSr`, `OnHealth`, `OnMana`, `OnDestroy`
 - Tham chiếu trực tiếp — [Enemy_Slime](../Assets/Prefabs/Enemies/Enemy_Slime.prefab)
-
-### ArenaConnection
-
-[ArenaConnection.cs](../Assets/Scripts/Gameplay/ArenaConnection.cs)
-
-Kết nối WebSocket có xác thực, gửi thao tác, đọc trạng thái mới nhất và đo độ trễ.
-
-- Phương thức — `Take`, `ArenaConnection`, `Receive`, `Send`, `Dispose`
 
 ## Assets/Scripts
 
