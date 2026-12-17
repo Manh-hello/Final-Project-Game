@@ -1,3 +1,4 @@
+import { offerToday } from '../services/activities.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -36,7 +37,7 @@ async function catalog(tx,userId) {
     if(!item)return [];
     const g=gear[code];
     const info=g ? g.slot+'  •  +'+(g.hp?g.hp+' HP':g.mana?g.mana+' MP':g.speed+' tốc độ') : cost.info;
-    return [{code,nameVi:item.nameVi,...cost,info,owned:item.userItems[0]?.quantity??0,
+    return [{code,nameVi:item.nameVi,...offerToday(code,cost),info,owned:item.userItems[0]?.quantity??0,
       limit:g?1:item.maxStack,equipment:!!g}];
   });
   return {profile:{gold:String(profile.gold),gems:profile.gems},offers,version:await version(tx,userId)};
@@ -55,7 +56,7 @@ const order=z.object({
 router.post('/buy',validate(order),asyncHandler(async(req,res)=>{
   const userId=req.user.id;
   const {code,currency,quantity,unitPrice}=req.body;
-  const price=prices[code][currency];
+  const price=offerToday(code,prices[code])[currency];
   if(price!==unitPrice)throw conflict('PRICE_CHANGED','Giá đã thay đổi. Hãy tải lại cửa hàng.');
   const result=await prisma.$transaction(async tx=>{
     // Serialize purchases per account. Replaying a receipt cannot charge twice.

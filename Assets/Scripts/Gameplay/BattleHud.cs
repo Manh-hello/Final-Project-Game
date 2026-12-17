@@ -15,7 +15,7 @@ public sealed partial class BattleHud : MonoBehaviour
     readonly Image[] masks=new Image[4];
     readonly Text[] timers=new Text[4];
     readonly Key[] keys={Key.J,Key.K,Key.L,Key.H};
-    Button primary,back,pause;
+    Button primary,back,pause,copyInvite;
     float shake;
     Font font;
     Sprite maskSprite;
@@ -84,6 +84,14 @@ public sealed partial class BattleHud : MonoBehaviour
         pause=ButtonAt(Box(root,"Pause",Vector2.one,-54,-46,68,60),"II",Pause);
         checkpointLabel=Label(Box(root,"Checkpoint",Vector2.one,-192,-44,196,36),"",0,0,196,32,18,Color.white);
         Panel((RectTransform)checkpointLabel.transform.parent);
+        if(battle.Arena){
+            copyInvite=ButtonAt(Box(root,"CopyInvite",Vector2.one,-192,-94,192,45),"Sao chép mã",()=>{
+                if(string.IsNullOrEmpty(battle.InviteCode))return;
+                GUIUtility.systemCopyBuffer=battle.InviteCode;
+                Notify("Đã sao chép mã phòng");
+            });
+            copyInvite.gameObject.SetActive(false);
+        }
         ButtonAt(Box(root,"BattleBag",Vector2.zero,246,57,150,62),"TÚI ĐỒ  B",ToggleBag);
         var item=Box(root,"Fruit",Vector2.zero,89,57,142,80);
         ButtonAt(item,"",battle.UseFruit);
@@ -112,7 +120,8 @@ public sealed partial class BattleHud : MonoBehaviour
         mapName.text=battle.RegionName;
         portrait.sprite=PetForms.Get(pet.code,pet.evolutionStage);
         string display=pet.code=="Dragon"?"Rồng địa ngục":pet.code=="Wolf"?"Sói":"Hoa ăn thịt";
-        petName.text=(pet.stageName??display)+"   •   Lv. "+pet.level;
+        portrait.color=PetForms.Tint(pet.skin);
+        petName.text=(string.IsNullOrEmpty(pet.title)?"":pet.title+" • ")+(pet.stageName??display)+"   •   Lv. "+pet.level;
         var manager=GetComponent<SkillManager>();
         maskSprite=Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,1,1),new Vector2(.5f,.5f));
         for(int i=0;i<4;i++){
@@ -132,6 +141,7 @@ public sealed partial class BattleHud : MonoBehaviour
     }
     public void Boss(Health target,string name){boss=target;bossName=name;bossText.transform.parent.parent.gameObject.SetActive(true);}
     public void Refresh(Health hp,Mana mp,int wave,int kills,int total){
+        if(copyInvite)copyInvite.gameObject.SetActive(!string.IsNullOrEmpty(battle.InviteCode));
         condition.text=battle.Condition;
         itemCount.text="Q  ×"+battle.Fruit;
         checkpointLabel.text=battle.Arena?battle.RankStatus:battle.Mine?$"Kho báu  {battle.Chests}/3":battle.CanRevive?"Hồi sinh  ×1":battle.Chests>0?"Đã hồi sinh":"Rương  0/2";
@@ -140,8 +150,11 @@ public sealed partial class BattleHud : MonoBehaviour
         hpFill.rectTransform.localScale=new Vector3((float)hp.Current/hp.Max,1,1);
         mpFill.rectTransform.localScale=new Vector3((float)mp.Current/mp.Max,1,1);
         progress.text=battle.RouteHint ?? $"Đợt {wave}/3     •     Đã hạ {kills}/{total}";
-        bossText.transform.parent.parent.gameObject.SetActive(boss && !boss.IsDead);
-        if(boss){
+        bossText.transform.parent.parent.gameObject.SetActive(battle.BossMax>0||boss && !boss.IsDead);
+        if(battle.BossMax>0){
+            bossText.text=$"Cổ thụ   {battle.BossHp}/{battle.BossMax}";
+            bossFill.rectTransform.localScale=new Vector3((float)battle.BossHp/battle.BossMax,1,1);
+        }else if(boss){
             bossText.text=$"{bossName}{(boss.Current*2<=boss.Max?" • Cuồng nộ":"")}   {boss.Current}/{boss.Max}";
             bossFill.rectTransform.localScale=new Vector3((float)boss.Current/boss.Max,1,1);
         }
@@ -178,7 +191,7 @@ public sealed partial class BattleHud : MonoBehaviour
         }
         if(Time.timeScale==0){Time.timeScale=1;battle.PauseMusic(false);modal.gameObject.SetActive(false);return;}
         Time.timeScale=0;battle.PauseMusic(true);
-        Open("TẠM DỪNG","WASD / phím mũi tên để di chuyển\nJ • K • L • H để dùng kỹ năng\nQ dùng trái hồi máu   •   Esc tiếp tục","Tiếp tục",Pause);
+        Open("TẠM DỪNG","A/D di chuyển • W/Space nhảy hoặc bay • S hạ cánh\nJ • K • L • H để dùng kỹ năng\nQ dùng trái hồi máu   •   Esc tiếp tục","Tiếp tục",Pause);
         stats.text=$"Đã hạ {battle.Kills} quái     •     {battle.Chests}/2 rương";
     }
     public void Error(string msg,Action retry)=>Open("Kết nối trận đấu",msg,"Thử lại",retry);

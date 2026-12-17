@@ -10,8 +10,8 @@ using UnityEngine.InputSystem;
 public sealed partial class BattleSession : MonoBehaviour
 {
     [Serializable] public class Skill { public string code,nameVi; public int level,damage,manaCost; public float cooldown,speed,lifeTime; }
-    [Serializable] public class Pet { public string code,stageName; public int maxHp,maxMana,level,evolutionStage; public float speed,regen,passiveHeal,crit; public Skill[] skills; }
-    [Serializable] public class Spawn { public string monsterCode,nameVi,rarity,kind; public int level,count; public int maxHp,attackDamage,totalToSpawn,maxAlive; public float spawnInterval; }
+    [Serializable] public class Pet { public string title,element;public int skin,auraStyle; public string code,stageName; public int maxHp,maxMana,level,evolutionStage; public float speed,regen,passiveHeal,crit; public Skill[] skills; }
+    [Serializable] public class Spawn { public string element; public float affinity; public string monsterCode,nameVi,rarity,kind; public int level,count; public int maxHp,attackDamage,totalToSpawn,maxAlive; public float spawnInterval; }
     [Serializable] public class Match { public string room; public long sessionId; public Pet pet; public Spawn[] spawns; }
     [Serializable] class Progress { public bool isUnlocked; }
     [Serializable] class Map { public Progress progress; public string code,nameVi; public int id; }
@@ -21,7 +21,11 @@ public sealed partial class BattleSession : MonoBehaviour
     [Serializable] class History { public Reward[] sessions; }
     [Serializable] class Drop { public string nameVi; public int quantity; }
     [Serializable] class Summary { public Reward session; public Drop[] drops; public string newPet; public Map[] unlockedMaps; }
-    [Serializable] class StartRequest { public int mapId; }
+    [Serializable] class StartRequest { public int mapId,difficulty; }
+    [Serializable] class ZoneRequest { public bool rank; public int difficulty; }
+    public static int Difficulty;
+    public static readonly string[] Modes={"Thường","Khó","Ác mộng"};
+    public static Match PendingRoom;
     public Match Data {get;private set;}
     public bool Ready {get;private set;}
     public bool Ended {get;private set;}
@@ -90,7 +94,9 @@ public sealed partial class BattleSession : MonoBehaviour
         string error=null;
         if(Mine || Arena){
             RegionName=Arena?"Đấu trường Thiên Vân":"Hang Ngọc Bích";
-            yield return api.Request("POST","/api/zones/join",Arena?"{\"rank\":true}":"{\"rank\":false}",s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
+            if(Arena && PendingRoom!=null){
+                Data=PendingRoom;PendingRoom=null;
+            }else yield return api.Request("POST","/api/zones/join",JsonUtility.ToJson(new ZoneRequest{rank=Arena,difficulty=Arena?0:Difficulty}),s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
         }else{
             Maps list=null;
             yield return api.Request("GET","/api/maps",null,s=>list=JsonUtility.FromJson<Maps>(s),e=>error=e);
@@ -98,15 +104,16 @@ public sealed partial class BattleSession : MonoBehaviour
             if(selected==null){hud.Error(error??"Không tìm thấy bản đồ",Restart);yield break;}
             RegionName=selected.nameVi;
             nextUnlocked=list.maps.Any(m=>m.code=="GamePlayMap"+(region+2) && m.progress?.isUnlocked==true);
-            var request=new StartRequest{mapId=selected.id};
+            var request=new StartRequest{mapId=selected.id,difficulty=Difficulty};
             yield return api.Request("POST","/api/sessions/start",JsonUtility.ToJson(request),s=>Data=JsonUtility.FromJson<Match>(s),e=>error=e);
         }
         if(Data?.pet?.skills?.Length!=4 || Data.spawns==null || (!Arena && Data.spawns.Length==0))
         {hud.Error(error??"Thiếu dữ liệu trận đấu",Restart);yield break;}
+        if(!Arena)RegionName+=" • "+Modes[Difficulty];
         var pet=Data.pet;
         kit=catalog.Get(pet.code);
         hp.ResetForBattle(pet.maxHp); mana.ResetForBattle(pet.maxMana,pet.regen);
-        motor.SetSpeed(pet.speed);motor.enabled=true;
+        motor.enabled=true;
         var animator=GetComponent<Animator>();
         animator.runtimeAnimatorController=kit.animator;
         // Display the directional frames directly, including all four cast rows.
@@ -121,12 +128,20 @@ public sealed partial class BattleSession : MonoBehaviour
         BuildFrames();
         hud.Bind(kit,pet);
         PrepareRoute();
-        if(pet.evolutionStage>1){
+        if(pet.evolutionStage>1||pet.auraStyle>0){
             Color tint=kit.code=="Dragon"?new Color(1,.42f,.07f):kit.code=="Wolf"?new Color(.14f,.8f,1):new Color(.88f,.33f,1);
+            if(pet.auraStyle>0)tint=pet.auraStyle==1?Color.cyan:new Color(1,.35f,.8f);
             aura=Orb(0,0,3,.52f,tint);
             aura.sortingOrder=actor.sortingOrder-1;
             aura.transform.SetParent(transform,false);
             aura.transform.localPosition=Vector3.down*.67f;
+            if(pet.auraStyle>0){
+                motes=new SpriteRenderer[6];
+                for(int i=0;i<motes.Length;i++){
+                    var mote=motes[i]=Orb(0,0,.16f,.16f,tint);
+                    mote.transform.SetParent(transform,false);
+                }
+            }
         }
         Theme(Arena?"boss":themes[region]);
         Ready=true;
@@ -136,6 +151,7 @@ public sealed partial class BattleSession : MonoBehaviour
         else yield return Waves();
     }
     SpriteRenderer view,aura;
+    SpriteRenderer[] motes;
     void LateUpdate()
     {
         if(!view)return;
@@ -148,15 +164,21 @@ public sealed partial class BattleSession : MonoBehaviour
         if(!casting && !moving && Data.pet.evolutionStage>1)
             view.sprite=PetForms.Get(kit.code,Data.pet.evolutionStage);
         if(aura){
+            if(motes!=null)for(int i=0;i<motes.Length;i++){
+                float t=Time.time*1.9f+i*Mathf.PI/3;
+                motes[i].transform.localPosition=new Vector3(Mathf.Cos(t)*1.17f,-.4f+Mathf.Sin(t)*.21f+.22f*Mathf.Sin(3*t),0);
+                motes[i].sortingOrder=actor.sortingOrder+(Mathf.Sin(t)>0?-1:2);
+            }
             float pulse=.65f+.18f*Mathf.Sin(Time.time*4);
             aura.color=new Color(aura.color.r,aura.color.g,aura.color.b,casting?1:pulse);
             aura.transform.localScale=new Vector3((casting?3.5f:2.6f)*Data.pet.evolutionStage/2f,.34f,1);
         }
-        view.flipX=actor.flipX;
+        if(kit.code=="FrostCub")casting=false;
+        view.flipX=actor.flipX^(kit.code=="FrostCub");
         float scale=1+.05f*(Data.pet.evolutionStage-1);
         view.transform.localScale=Vector3.one*scale*(casting?.55f:1);
         view.transform.localPosition=casting?new Vector3(actor.flipX?-.17f:.17f,.08f,0):Vector3.zero;
-        view.color=Time.time<hurtUntil?new Color(1,.43f,.42f):Data.pet.evolutionStage>1?new Color(1,.9f,.72f):Color.white;
+        view.color=Time.time<hurtUntil?new Color(1,.43f,.42f):PetForms.Tint(Data.pet.skin);
     }
     public float Remaining(int i)=>Mathf.Max(0,next[i]-Time.time);
     public void Cast(int i)
@@ -192,7 +214,7 @@ public sealed partial class BattleSession : MonoBehaviour
         fx.transform.position=origin;
         fx.transform.localScale=new Vector3(facing*(beam?1.7f:1),1,1);
         fx.SetActive(true);
-        foreach(var sr in fx.GetComponentsInChildren<SpriteRenderer>()){sr.sortingLayerID=actor.sortingLayerID;sr.sortingOrder=actor.sortingOrder+5;}
+        foreach(var sr in fx.GetComponentsInChildren<SpriteRenderer>()){if(kit.code=="FrostCub")sr.color=Color.cyan;sr.sortingLayerID=actor.sortingLayerID;sr.sortingOrder=actor.sortingOrder+5;}
         foreach(var animator in fx.GetComponentsInChildren<Animator>())animator.Play(0,0,0);
         var hit=new HashSet<EnemyAI>();
         float elapsed=0;
@@ -208,12 +230,12 @@ public sealed partial class BattleSession : MonoBehaviour
                     if(Mathf.Abs(delta.x)>(beam?2.2f:1.15f)+radius||Mathf.Abs(delta.y)>1.1f+radius||!hit.Add(enemy))continue;
                     int tier=Data.pet.evolutionStage-1;
                     bool crit=UnityEngine.Random.value<Data.pet.crit+(kit.code=="Dragon"?.05f*tier:0);
-                    int amount=Mathf.RoundToInt(s.damage*factor*(crit?1.6f:1));
+                    int amount=Mathf.RoundToInt(s.damage*factor*enemy.Affinity*(crit?1.6f:1));
                     enemy.Strike(s.code,amount,facing,crit);
                     if(tier>0 && kit.code=="Wolf" && hp.Current<hp.Max)hp.Heal(Mathf.Max(1,amount*tier/20));
                     if(tier>0 && kit.code=="CarnivorousPlant")mana.Restore(2*tier);
                     if(s.code=="wolf_fang")hp.Heal(Mathf.Max(1,amount/5));
-                    if(crit||s.code=="plant_bite"||s.code=="dragon_echo")hud.Shake();
+                    if(crit||s.code=="ice_roar"||s.code=="plant_bite"||s.code=="dragon_echo")hud.Shake();
                     if(s.code=="fire_ball"){
                         foreach(var other in enemies)
                             if(other.ActiveTarget && Vector2.Distance(other.transform.position,enemy.transform.position)<2.2f&&hit.Add(other))
@@ -285,7 +307,7 @@ public sealed partial class BattleSession : MonoBehaviour
                 }
                 int rank=Array.IndexOf(codes[region],s.monsterCode);
                 ai.Setup(s,rank<0?null:enemyFrames[rank],rank,this);
-                if(rank==2){Theme("boss");hud.Boss(ai.GetComponent<Health>(),s.nameVi);}
+                if(rank==2){Theme("boss");hud.Boss(ai.GetComponent<Health>(),s.nameVi+" • "+PetForms.Element(s.element));}
                 yield return new WaitForSeconds(s.spawnInterval);
             }
             while(enemies.Exists(e=>e.ActiveTarget))yield return null;
@@ -343,6 +365,9 @@ public sealed partial class BattleSession : MonoBehaviour
             healAt=Time.time+2;
             if(hp.Current<hp.Max)hp.Heal(Mathf.CeilToInt(hp.Max*Data.pet.passiveHeal*2));
         }
+        var keys=Keyboard.current;
+        if(Arena && Data.pet.code!="Dragon" && keys!=null &&
+            (keys.wKey.wasPressedThisFrame||keys.upArrowKey.wasPressedThisFrame||keys.spaceKey.wasPressedThisFrame))jumpRequested=true;
         if(Keyboard.current?.bKey.wasPressedThisFrame==true)hud.ToggleBag();
         if(Keyboard.current?.qKey.wasPressedThisFrame==true)UseFruit();
         if(Keyboard.current?.escapeKey.wasPressedThisFrame==true)hud.Pause();

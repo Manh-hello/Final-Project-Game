@@ -213,6 +213,8 @@ public sealed class MainMenuMapSelector : MonoBehaviour
             selectedInfo.text = BuildMapInfo(maps[selectedIndex]) + "\nLựa chọn chưa đồng bộ với máy chủ.";
     }
 
+    public static void RefreshDifficulty(){ if(instance)instance.RenderSelectedMap(); }
+
     void RenderSelectedMap()
     {
         if (maps.Length == 0) return;
@@ -252,7 +254,8 @@ public sealed class MainMenuMapSelector : MonoBehaviour
         }
         string monsters = monsterNames.Count > 0 ? string.Join(", ", monsterNames) : "Chưa có dữ liệu quái";
         string description = string.IsNullOrWhiteSpace(map.description) ? "" : "\n" + map.description.Trim();
-        string rewardLine = $"PHẦN THƯỞNG: {map.rewardExp:N0} EXP, {map.rewardGold:N0} vàng{record}";
+        string factor=BattleSession.Difficulty==2?" ×2,25":BattleSession.Difficulty==1?" ×1,5":"";
+        string rewardLine = $"THƯỞNG MAP{factor}  •  Gốc {map.rewardExp:N0} EXP, {map.rewardGold:N0} coin{record}";
         if (!string.IsNullOrEmpty(description)) rewardLine += description;
         return $"ĐỘ NGUY HIỂM: {danger} • {unlocked}\nQUÁI THÚ XUẤT HIỆN: {monsters}\n{rewardLine}";
     }

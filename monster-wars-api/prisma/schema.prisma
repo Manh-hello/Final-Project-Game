@@ -113,6 +113,7 @@ model User {
   achievements  UserAchievement[]
   monsterKills  UserMonsterKill[]
   ledger        CurrencyLedger[]
+  receipts      RewardReceipt[]
 
   @@map("users")
 }
@@ -132,6 +133,9 @@ model RefreshToken {
 }
 
 model PlayerProfile {
+  skin           Int @default(0) @db.UnsignedTinyInt
+  auraStyle      Int @default(0) @map("aura_style") @db.UnsignedTinyInt
+  titleStyle     Int @default(0) @map("title_style") @db.UnsignedTinyInt
   userId            Int      @id @map("user_id") @db.UnsignedInt
   displayName       String   @map("display_name") @db.VarChar(30)
   gold              BigInt   @default(0) @db.UnsignedBigInt
@@ -369,6 +373,7 @@ model UserPetSkill {
 
 // Vật phẩm XẾP CHỒNG: 1 dòng / (người chơi, vật phẩm), số lượng trong `quantity`
 model UserItem {
+  enhancement Int @default(0) @db.UnsignedTinyInt
   equipped Boolean @default(false)
   userId   Int @map("user_id") @db.UnsignedInt
   itemId   Int @map("item_id") @db.UnsignedInt
@@ -398,6 +403,7 @@ model UserMap {
 }
 
 model GameSession {
+  difficulty Int @default(0) @db.UnsignedTinyInt
   id          BigInt        @id @default(autoincrement()) @db.UnsignedBigInt
   userId      Int           @map("user_id") @db.UnsignedInt
   mapId       Int           @map("map_id") @db.UnsignedInt
@@ -539,4 +545,18 @@ model CurrencyLedger {
 
   @@index([userId, createdAt], map: "idx_cl_user")
   @@map("currency_ledger")
+}
+
+model RewardReceipt {
+  userId    Int      @map("user_id") @db.UnsignedInt
+  kind      String   @db.VarChar(16)
+  key       String   @db.VarChar(48)
+  points    Int      @default(0)
+  payload   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(0)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, kind, key])
+  @@index([kind, createdAt])
+  @@map("reward_receipts")
 }

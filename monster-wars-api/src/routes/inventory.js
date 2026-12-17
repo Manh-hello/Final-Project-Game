@@ -1,4 +1,6 @@
-import { gear } from '../services/gear.js';
+import { changeCurrency } from '../services/currency.js';
+import { MAX_PET_LEVEL, expToNext } from '../utils/leveling.js';
+import { gear,enhanced } from '../services/gear.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -22,13 +24,14 @@ router.get('/', asyncHandler(async (req, res) => {
     include: { item: true },
     orderBy: { itemId: 'asc' },
   });
-  res.json({ items: rows.map(({item,quantity,equipped})=>{
-    const bonus=gear[item.code];
+  res.json({ items: rows.map(({item,quantity,equipped,enhancement})=>{
+    const bonus=enhanced(item.code,enhancement);
     let description=item.description;
     if(bonus)description=bonus.hp?'+'+bonus.hp+' HP tối đa':bonus.mana?'+'+bonus.mana+' MP tối đa':'+'+bonus.speed+' tốc độ di chuyển';
     if(item.code==='health_fruit')description='Trong trận: hồi 30 HP.';
     if(item.code==='xp_crystal')description='Ngoài trận: +'+item.effectValue+' EXP. Trong trận: hồi 40 MP.';
-    return {...item,quantity,equipped,slot:bonus?.slot,description};
+    return {...item,quantity,equipped,enhancement,slot:bonus?.slot,description,
+      quality:({common:'Thường',rare:'Hiếm',epic:'Sử thi',legendary:'Huyền thoại'})[item.rarity]};
   }) });
 }));
 
@@ -67,8 +70,13 @@ router.post('/use', validate(useSchema), asyncHandler(async (req, res) => {
   if (!userPetId) throw badRequest('PET_REQUIRED', 'Cần chọn thú');
 
   const out = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id=${userId} FOR UPDATE`;
     const pet = await tx.userPet.findFirst({ where: { id: userPetId, userId } });
     if (!pet) throw notFound('PET_NOT_FOUND', 'Bạn không sở hữu thú này');
+    if(pet.level>=MAX_PET_LEVEL)throw badRequest('MAX_LEVEL','Thú đã đạt cấp tối đa. Hãy chọn thú khác.');
+    let needed=-pet.exp;
+    for(let level=pet.level;level<MAX_PET_LEVEL;level++)needed+=expToNext(level);
+    if(quantity>Math.ceil(needed/item.effectValue))throw badRequest('EXCESS','Số lượng vượt nhu cầu lên cấp tối đa.');
     await removeItem(tx, userId, item.id, quantity);
     const lvl = await addPetExp(tx, userPetId, item.effectValue * quantity);
     await trackQuest(tx, userId, 'reach_level', lvl.level, { absolute: true });
@@ -77,4 +85,19 @@ router.post('/use', validate(useSchema), asyncHandler(async (req, res) => {
   res.json({ used: { itemCode, quantity }, pet: { id: userPetId, ...out } });
 }));
 
+const enhance=z.object({itemCode:z.string().max(50),level:z.number().int().min(0).max(4)});
+router.post('/enhance',validate(enhance),asyncHandler(async(req,res)=>{
+  const userId=req.user.id,{itemCode,level}=req.body;
+  if(!Object.hasOwn(gear,itemCode))throw badRequest('INVALID_GEAR','Trang bị không hợp lệ');
+  await prisma.$transaction(async tx=>{
+    await tx.$queryRaw`SELECT id FROM users WHERE id=${userId} FOR UPDATE`;
+    const result=await tx.userItem.updateMany({where:{userId,quantity:{gt:0},item:{code:itemCode,isActive:true},
+      enhancement:level},data:{enhancement:{increment:1}}});
+    if(!result.count)throw badRequest('STALE','Kiểm tra lại trang bị và cấp hiện tại.');
+    const stone=await tx.item.findUniqueOrThrow({where:{code:'upgrade_stone'}});
+    await changeCurrency(tx,userId,'gold',-150*(level+1),'upgrade',stone.id);
+    await removeItem(tx,userId,stone.id,level+1);
+  });
+  res.json({itemCode,enhancement:level+1});
+}));
 export default router;

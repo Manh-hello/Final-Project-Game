@@ -1,3 +1,4 @@
+import { modes,enemyStats } from '../services/depth.js';
 import { gear } from '../services/gear.js';
 import { fighter } from '../services/fighter.js';
 import { Router } from 'express';
@@ -22,6 +23,7 @@ router.use(requireAuth);
 //  Bấm "Enter" ở MainMenu -> tạo ván (status = playing)
 // ---------------------------------------------------------------------
 const startSchema = z.object({
+  difficulty:z.number().int().min(0).max(2).default(0),
   mapId: z.number().int().positive(),
   userPetId: z.coerce.bigint().positive().optional(), // bỏ trống = thú đang chọn
 });
@@ -53,7 +55,7 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
       data: { status: 'abandoned', endedAt: new Date() },
     });
 
-    const session = await tx.gameSession.create({ data: { userId, mapId: map.id, userPetId } });
+    const session = await tx.gameSession.create({ data: { userId, mapId: map.id, userPetId, difficulty:req.body.difficulty } });
     await tx.userMap.update({ where: { userId_mapId: { userId, mapId: map.id } }, data: { timesPlayed: { increment: 1 } } });
     await tx.playerProfile.update({ where: { userId }, data: { lastMapId: map.id, selectedUserPetId: userPetId } });
 
@@ -64,7 +66,7 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
       pet: await fighter(tx,pet),
       spawns: spawns.map((s) => ({
         monsterCode: s.monster.code, nameVi: s.monster.nameVi, totalToSpawn: s.totalToSpawn, maxAlive: s.maxAlive,
-        spawnInterval: s.spawnInterval, maxHp: s.monster.maxHp, attackDamage: s.monster.attackDamage,
+        spawnInterval: s.spawnInterval, ...enemyStats(s.monster,pet.pet.element,req.body.difficulty),
       })),
     };
   });
@@ -88,6 +90,7 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
   const win = result === 'win';
 
   const summary = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM users WHERE id=${userId} FOR UPDATE`;
     const s = await tx.gameSession.findFirst({
       where: { id: sessionId, userId },
       include: { map: { include: { mapMonsters: { include: { monster: { include: { drops: true } } } } } } },
@@ -136,7 +139,13 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
         }
       }
     }
-    if (win) { exp += s.map.rewardExp; gold += s.map.rewardGold; }
+    if(win){exp+=s.map.rewardExp;gold+=s.map.rewardGold;}
+    exp=Math.round(exp*modes[s.difficulty].reward);
+    gold=Math.round(gold*modes[s.difficulty].reward);
+    if (win) {
+      const progress=await tx.userMap.findUnique({where:{userId_mapId:{userId,mapId:s.mapId}}});
+      if(!progress.firstClearedAt) exp+=s.map.sortOrder*150;
+    }
 
     // --- chốt ván (điều kiện status=playing chống kết thúc 2 lần song song)
     const closed = await tx.gameSession.updateMany({
@@ -151,9 +160,9 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
       const items = await tx.item.findMany({ where: { id: { in: [...dropMap.keys()] } }, select: { id: true, code: true, nameVi: true } });
       for (const it of items) {
         if(gear[it.code] && await tx.userItem.findFirst({where:{userId,itemId:it.id,quantity:{gt:0}}})) continue;
-        const qty = dropMap.get(it.id);
+        const qty = await addItem(tx,userId,it.id,dropMap.get(it.id));
+        if(!qty)continue;
         await tx.gameSessionDrop.create({ data: { sessionId, itemId: it.id, quantity: qty } });
-        await addItem(tx, userId, it.id, qty);
         await trackQuest(tx, userId, 'collect_item', qty, { refId: it.id });
         drops.push({ itemId: it.id, code: it.code, nameVi: it.nameVi, quantity: qty });
       }
@@ -191,9 +200,15 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
       const candidates = await tx.pet.findMany({where:{isStarter:true,isActive:true},orderBy:{id:'asc'}});
       const owned = await tx.userPet.findMany({where:{userId}});
       const next = candidates.find(p => !owned.some(o => o.petId === p.id));
-      if(next && owned.length < (s.map.code === 'GamePlayMap1' ? 2 : 3)) {
+      if(next && owned.filter(o=>candidates.some(c=>c.id===o.petId)).length < (s.map.code === 'GamePlayMap1' ? 2 : 3)) {
         await grantPet(tx,userId,next.id);
         newPet = next.nameVi;
+      }
+    }
+    if(win && s.map.code==='GamePlayMap3'){
+      const cub=await tx.pet.findUnique({where:{code:'FrostCub'}});
+      if(cub?.isActive&&!await tx.userPet.findUnique({where:{userId_petId:{userId,petId:cub.id}}})){
+        await grantPet(tx,userId,cub.id);newPet=cub.nameVi;
       }
     }
     if (win) {

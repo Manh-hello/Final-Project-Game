@@ -1,3 +1,4 @@
+import { season } from '../services/arena.js';
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -39,6 +40,21 @@ router.get('/', asyncHandler(async (req, res) => {
 }));
 
 // Bảng xếp hạng thắng nhanh nhất (top 20, mỗi người 1 dòng)
+router.get('/pvp',asyncHandler(async(req,res)=>{
+  const offset=Number(req.query.offset??0);
+  if(!Number.isInteger(offset)||offset<0||offset>119)return res.status(400).json({error:{message:'Mùa không hợp lệ'}});
+  const {label,range}=season(Date.now(),offset);
+  const rows=await prisma.rewardReceipt.groupBy({by:['userId'],where:{kind:'arena',createdAt:range,points:{gt:0},user:{isBanned:false}},
+    _sum:{points:true},_count:{_all:true},orderBy:[{_sum:{points:'desc'}},{userId:'asc'}],take:20});
+  const names=await prisma.playerProfile.findMany({where:{userId:{in:rows.map(r=>r.userId)}},select:{userId:true,displayName:true}});
+  const matches=await prisma.rewardReceipt.findMany({where:{userId:req.user.id,kind:{in:['arena','private','coop']},createdAt:range},
+    orderBy:[{createdAt:'desc'},{key:'desc'}],take:100});
+  const history=matches.map(row=>({...JSON.parse(row.payload),kind:row.kind,at:row.createdAt}));
+  const me=await prisma.rewardReceipt.aggregate({where:{userId:req.user.id,kind:'arena',createdAt:range},_sum:{points:true}});
+  res.json({season:label,myPoints:me._sum.points??0,history,last:history.find(m=>m.kind==='arena')??null,entries:rows.map((r,i)=>({rank:i+1,
+    displayName:names.find(n=>n.userId===r.userId)?.displayName,rankPoints:r._sum.points,scored:r._count._all}))});
+}));
+
 router.get('/ranking', asyncHandler(async (req,res)=>{
   const leaders=await prisma.playerProfile.findMany({
     where:{OR:[{totalMatches:{gt:0}},{rankPoints:{gt:0}}],user:{isBanned:false}},

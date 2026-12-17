@@ -1,3 +1,5 @@
+import { depth } from './depth.js';
+import { retention } from './retention.js';
 import { progression } from './progression.js';
 import { combat } from './combat.js';
 // Seed dữ liệu tĩnh (idempotent: chạy nhiều lần không nhân đôi). Giá trị khởi đầu - chỉnh theo cân bằng game.
@@ -78,7 +80,6 @@ async function main() {
     { code: 'daily_kill_10', title: 'Săn quái', description: 'Hạ 10 quái bất kỳ', period: 'daily', objective: 'kill_monsters', targetValue: 10, rewardGold: 500, rewardGems: 10 },
     { code: 'daily_win_3', title: 'Chiến thắng', description: 'Thắng 3 trận bất kỳ', period: 'daily', objective: 'win_matches', targetValue: 3, rewardGold: 300, rewardGems: 5 },
     { code: 'daily_play_1', title: 'Vào trận', description: 'Hoàn thành một trận đấu', period: 'daily', objective: 'play_matches', targetValue: 1, rewardGold: 150, rewardGems: 2 },
-    { code: 'weekly_evolve_1', title: 'Bước tiến hóa', description: 'Tiến hóa một thú bất kỳ', period: 'weekly', objective: 'evolve_pet', targetValue: 1, rewardGold: 500, rewardGems: 8 },
   ];
   for (const q of quests) await prisma.quest.upsert({ where: { code: q.code }, update: q, create: q });
 
@@ -87,7 +88,7 @@ async function main() {
     { code: 'first_pet', nameVi: 'Người đồng hành', description: 'Sở hữu thú đầu tiên', metric: 'pets_owned', targetValue: 1, rewardGold: 100, rewardGems: 2, sortOrder: 1 },
     { code: 'kill_100', nameVi: 'Thợ săn tập sự', description: 'Hạ tổng cộng 100 quái', metric: 'total_kills', targetValue: 100, rewardGold: 500, rewardGems: 10, sortOrder: 2 },
     { code: 'win_10', nameVi: 'Chiến binh', description: 'Thắng 10 trận', metric: 'total_wins', targetValue: 10, rewardGold: 500, rewardGems: 10, sortOrder: 3 },
-    { code: 'pets_5', nameVi: 'Nhà sưu tầm', description: 'Sở hữu 5 thú khác nhau', metric: 'pets_owned', targetValue: 5, rewardGold: 1000, rewardGems: 20, sortOrder: 4 },
+    { code: 'pets_5', nameVi: 'Nhà sưu tầm', description: 'Sở hữu 3 thú khác nhau', metric: 'pets_owned', targetValue: 3, rewardGold: 1000, rewardGems: 20, sortOrder: 4 },
     { code: 'matches_10', nameVi: 'Tân binh bền bỉ', description: 'Hoàn thành 10 trận', metric: 'total_matches', targetValue: 10, rewardGold: 600, rewardGems: 10, sortOrder: 5 },
     { code: 'maps_1', nameVi: 'Chinh phục vùng đất', description: 'Hoàn thành bản đồ đầu tiên', metric: 'maps_cleared', targetValue: 1, rewardGold: 400, rewardGems: 8, sortOrder: 6 },
   ];
@@ -95,6 +96,8 @@ async function main() {
 
   await prisma.$transaction(combat, { timeout: 30000 });
   await prisma.$transaction(progression,{timeout:30000});
+  await prisma.$transaction(retention);
+  await prisma.$transaction(depth);
   console.log('Seed xong.');
 }
 

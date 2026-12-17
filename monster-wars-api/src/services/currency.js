@@ -16,7 +16,7 @@ export async function changeCurrency(tx, userId, currency, amount, reason, refId
       data: { [field]: { decrement: conv(-amount) } },
     });
     if (r.count === 0) {
-      throw new HttpError(402, 'NOT_ENOUGH_CURRENCY', currency === 'gold' ? 'Không đủ vàng' : 'Không đủ đá');
+      throw new HttpError(402, 'NOT_ENOUGH_CURRENCY', currency === 'gold' ? 'Không đủ vàng' : 'Không đủ gem');
     }
   } else {
     await tx.playerProfile.update({ where: { userId }, data: { [field]: { increment: conv(amount) } } });

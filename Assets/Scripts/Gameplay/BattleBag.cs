@@ -33,7 +33,11 @@ public sealed partial class BattleHud
     }
     public void ZoneResult(string heading,string sub,string data){
         if(bag)bag.gameObject.SetActive(false);
-        Open(heading,data,"Chơi lại",battle.Restart);
+        if(battle.Arena){
+            Status(heading);detail.text=data;
+            Arrange(back,0,"Về menu",battle.Hub);
+        }
+        else Open(heading,data,"Chơi lại",battle.Restart);
         detail.supportRichText=false;
         stats.text=sub;
     }

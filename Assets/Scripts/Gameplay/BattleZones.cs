@@ -72,18 +72,18 @@ public sealed partial class BattleSession
             RouteHint="Đến gần bảo vật để mở";
             while(Mathf.Abs(transform.position.x-chest.transform.position.x)>1.4f && !Ended)yield return null;
             if(Ended)yield break;
-            bool saved=false;
+            bool saved=false;int received=0;
             for(int retry=0;!saved;retry++){
                 string error=null;
-                yield return api.Request("POST","/api/zones/chest",JsonUtility.ToJson(new Claim{room=Data.room,index=i,defeated=spec.monsterCode}),_=>saved=true,e=>error=e);
+                yield return api.Request("POST","/api/zones/chest",JsonUtility.ToJson(new Claim{room=Data.room,index=i,defeated=spec.monsterCode}),raw=>{received=JsonUtility.FromJson<Prize>(raw).count;saved=true;},e=>error=e);
                 if(!saved){
                     if(retry>=3){Ended=true;hud.Error(error??"Chưa mở được rương",Restart);yield break;}
                     hud.Notify(error??"Đang thử lưu lại…");
                     yield return new WaitForSecondsRealtime(2);
                 }
             }
-            treasure.Add(ItemName(spec.kind)+" ×"+spec.count);
-            hud.Notify("Đã nhận "+treasure.Last());
+            treasure.Add(ItemName(spec.kind)+" ×"+received);
+            hud.Notify(received>0?"Đã nhận "+treasure.Last():"Đã đầy • "+ItemName(spec.kind));
             Chests++;
             checkpoint=new Vector2(goal+4,Ground);
             Cue("chest");
@@ -101,14 +101,22 @@ public sealed partial class BattleSession
     }
 
     [Serializable] class Order {public string room;public float dx,dy;public int cast=-1;public bool leave;}
-    [Serializable] class Duelist {
+    [Serializable] class Duelist {public int skin;public string title;
         public string id,name,code;
         public bool me,online,shield;
-        public float x,y,revive,castX,castY;
+        public float shotSpeed,shotLife,x,y,revive,castX,castY;
         public int hp,maxHp,mp,face,cast,castFace,seq,kills,damage;
     }
     [Serializable] class Prize {public string kind;public int id,count;public float x,y;}
+    [Serializable] class SharedBoss {
+        public int hp,maxHp;
+        public bool warning;
+        public float target,height;
+    }
     [Serializable] class Round {
+        public string mode,invite;
+        public bool waiting,won;
+        public SharedBoss boss;
         public float wait,remaining;
         public bool done;
         public int points,place;
@@ -120,7 +128,28 @@ public sealed partial class BattleSession
     readonly Dictionary<string,Rival> rivals=new();
     readonly Dictionary<int,SpriteRenderer> lootIcons=new();
     int pendingCast=-1,collected;
-    bool movingOnline;
+    bool movingOnline,jumpRequested;
+    SpriteRenderer coopBoss,warningZone;
+    public int BossHp{get;private set;}
+    public int BossMax{get;private set;}
+    public string InviteCode{get;private set;}
+    public bool Unranked{get;private set;}
+    void ShowBoss(SharedBoss b){
+        if(b==null || b.maxHp<=0)return;
+        if(!coopBoss){
+            coopBoss=Mark(0,.6f,2.1f,2.1f,Color.white);
+            coopBoss.sortingOrder=actor.sortingOrder-1;
+            warningZone=Mark(0,0,4.6f,3,new Color(1,.08f,.04f,.42f));
+            warningZone.sortingOrder=actor.sortingOrder-2;
+        }
+        if(BossHp>b.hp)DamagePopup.Spawn(Vector3.up*2.3f,(BossHp-b.hp).ToString(),Color.yellow);
+        BossHp=b.hp;BossMax=b.maxHp;
+        coopBoss.enabled=b.hp>0;
+        coopBoss.sprite=enemyFrames[2][b.warning?2:(int)(Time.time*3)%2];
+        coopBoss.color=b.warning?new Color(1,.54f,.48f):Color.white;
+        warningZone.enabled=b.warning;
+        warningZone.transform.position=new Vector3(b.target,b.height,0);
+    }
     public string RankStatus{get;private set;}
     void SendLeave(){
         api.StartCoroutine(api.Request("POST","/api/zones/sync",JsonUtility.ToJson(new Order{room=Data.room,leave=true}),_=>{},_=>{}));
@@ -147,6 +176,10 @@ public sealed partial class BattleSession
                 if(k.sKey.isPressed||k.downArrowKey.isPressed)order.dy--;
                 if(k.wKey.isPressed||k.upArrowKey.isPressed||k.spaceKey.isPressed)order.dy++;
             }
+            if(Data.pet.code!="Dragon"){
+                order.dy=jumpRequested?1:0;
+                jumpRequested=false;
+            }
             Round round=null;
             string error=null;
             yield return api.Request("POST","/api/zones/sync",JsonUtility.ToJson(order),s=>round=JsonUtility.FromJson<Round>(s),e=>error=e);
@@ -163,15 +196,19 @@ public sealed partial class BattleSession
                 hud.Refresh(hp,mana,Wave,Kills,total);
                 Ended=Saved=true;
                 var text=string.Join("\n",round.players.OrderByDescending(p=>p.kills).ThenByDescending(p=>p.damage)
-                    .Select(p=>(p.me?"Bạn":p.name)+"   "+p.kills+" mạng   "+p.damage+" DMG"));
+                    .Select(p=>(string.IsNullOrEmpty(p.title)?"":p.title+" • ")+(p.me?"Bạn":p.name)+"   "+p.kills+" mạng   "+p.damage+" DMG"));
                 text+="\n"+string.Join("  ",round.loot.Select(d=>ItemName(d.kind)+" ×"+d.count));
-                hud.ZoneResult(round.players.Length==1?"LUYỆN TẬP":"HẠNG "+round.place,"+"+round.points+" điểm hạng",text);
+                string heading=round.waiting?"HẾT GIỜ CHỜ":round.mode=="coop"?(round.won?"HẠ CỔ THỤ":"CHƯA THẮNG"):"HẠNG "+round.place;
+                hud.ZoneResult(heading,Unranked||round.waiting?"Không tính hạng":"+"+round.points+" điểm mùa",text);
                 yield break;
             }
             yield return new WaitForSecondsRealtime(.055f);
         }
     }
     void ShowRound(Round round){
+        InviteCode=round.wait>0?round.invite:"";
+        Unranked=round.mode!="ranked";
+        ShowBoss(round.boss);
         for(int i=0;i<4;i++)next[i]=Time.time+round.cooldown[i];
         foreach(var a in rivals.Values){a.art.enabled=false;a.tag.enabled=false;}
         foreach(var p in round.players){
@@ -185,7 +222,7 @@ public sealed partial class BattleSession
             a.art.enabled=a.tag.enabled=p.online && p.hp>0;
             if(a.life>p.hp)DamagePopup.Spawn(pos+Vector3.up,(a.life-p.hp).ToString(),Color.red);
             a.life=p.hp;
-            hud.Track(a.tag,pos+Vector3.up*1.32f,(p.me?"Bạn":p.name)+"   "+p.hp+"/"+p.maxHp+(p.shield?"  ♦":""));
+            hud.Track(a.tag,pos+Vector3.up*1.32f,(string.IsNullOrEmpty(p.title)?"":p.title+" • ")+(p.me?"Bạn":p.name)+"   "+p.hp+"/"+p.maxHp+(p.shield?"  ♦":""));
             if(p.seq!=a.seq){
                 a.seq=p.seq;
                 a.animation=Time.time+.4f;
@@ -201,15 +238,17 @@ public sealed partial class BattleSession
                 mana.ResetForBattle(Data.pet.maxMana,0);
                 mana.TrySpend(Data.pet.maxMana-p.mp);
                 Kills=p.kills;
-                RankStatus=$"{p.kills} mạng  •  {p.damage} DMG";
-                RouteHint=round.wait>0?$"Chờ {Mathf.CeilToInt(round.wait)}s   •   {round.players.Length}/6":
-                    p.hp==0?$"Hồi sinh {Mathf.CeilToInt(p.revive)}s":$"{Mathf.CeilToInt(round.remaining)}s   •   {(round.players.Length==1?"Luyện tập":round.players.Length+" đấu sĩ")}";
+                RankStatus=round.mode=="coop"?$"{p.damage} DMG":$"{p.kills} mạng  •  {p.damage} DMG";
+                if(round.wait>0 && !string.IsNullOrEmpty(round.invite))RankStatus="Mã "+round.invite;
+                RouteHint=round.waiting?$"Chờ người chơi • {Mathf.CeilToInt(round.wait)}s":round.wait>0?$"Chờ {Mathf.CeilToInt(round.wait)}s   •   {round.players.Length}/6":
+                    p.hp==0?$"Hồi sinh {Mathf.CeilToInt(p.revive)}s":round.mode=="coop"?$"{Mathf.CeilToInt(round.remaining)}s • {(round.boss.warning?"Né vùng đỏ!":"Hạ Cổ thụ")}":$"{Mathf.CeilToInt(round.remaining)}s   •   {(round.players.Length==1?"Luyện tập":round.players.Length+" đấu sĩ")}";
             }else{
-                a.art.flipX=p.face<0;
+                a.art.color=PetForms.Tint(p.skin);
+                a.art.flipX=(p.face<0)^(p.code=="FrostCub");
                 a.art.transform.position=pos;
                 bool casting=Time.time<a.animation;
                 a.art.sprite=casting?kitP.casts[a.row*4+Mathf.Clamp((int)((Time.time-a.animation+.4f)*10),0,3)]:kitP.movement[(moving?6:0)+(int)(Time.time*10)%6];
-                a.art.transform.localScale=transform.lossyScale*(casting?.55f:1);
+                a.art.transform.localScale=transform.lossyScale*(casting&&p.code!="FrostCub"?.55f:1);
             }
         }
         foreach(var key in lootIcons.Keys.Where(id=>!round.nodes.Any(d=>d.id==id)).ToArray()){
@@ -239,14 +278,14 @@ public sealed partial class BattleSession
         var fx=Instantiate(k.effects[p.cast],new Vector3(p.castX,p.castY,0),Quaternion.identity);
         foreach(var script in fx.GetComponentsInChildren<MonoBehaviour>())script.enabled=false;
         foreach(var col in fx.GetComponentsInChildren<Collider2D>())col.enabled=false;
-        foreach(var sr in fx.GetComponentsInChildren<SpriteRenderer>()){sr.sortingLayerID=actor.sortingLayerID;sr.sortingOrder=actor.sortingOrder+5;}
+        foreach(var sr in fx.GetComponentsInChildren<SpriteRenderer>()){if(p.code=="FrostCub")sr.color=Color.cyan;sr.sortingLayerID=actor.sortingLayerID;sr.sortingOrder=actor.sortingOrder+5;}
         sound.PlayOneShot(k.sounds[p.cast],.22f);
         fx.transform.localScale=new Vector3(p.castFace,1,1);
-        bool bolt=p.code=="Dragon"?p.cast>=2:p.code=="Wolf"?p.cast==2:p.cast==1;
+        bool bolt=p.shotSpeed>0;
         bool heal=p.code=="CarnivorousPlant" && p.cast==3;
         fx.transform.position+=Vector3.right*((heal?0:1.15f)*p.castFace);
-        for(float t=0;t<.52f && fx;t+=Time.deltaTime){
-            if(bolt)fx.transform.position+=Vector3.right*(p.castFace*12*Time.deltaTime);
+        for(float t=0;t<(bolt?p.shotLife:.52f) && fx;t+=Time.deltaTime){
+            if(bolt)fx.transform.position+=Vector3.right*(p.castFace*p.shotSpeed*Time.deltaTime);
             yield return null;
         }
         if(fx)Destroy(fx);

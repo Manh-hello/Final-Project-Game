@@ -25,6 +25,7 @@ public sealed partial class BattleSession
         foreach(var c in FindObjectsByType<Collider2D>())
             if(!c.isTrigger && c.name.StartsWith("Ground_"))
                 flightTop=Mathf.Max(flightTop,c.bounds.max.y+collider.bounds.extents.y+.35f);
+        motor.Configure(Data.pet.speed,Data.pet.code=="Dragon",Ground,flightTop);
         var cam = Camera.main.GetComponent<ForestCameraFollow>();
         finishX = cam ? cam.mapMax.x - 12 : 94;
         Left = transform.position.x - 3;
@@ -63,7 +64,7 @@ public sealed partial class BattleSession
                     if(body.position.y<Ground+1.3f)Impact(6+region*2);
                 }
             }
-            if(trap && transform.position.x>=trapX-6){RouteHint="Bẫy!    Giữ W để bay lên";lastDistance=-1;}
+            if(trap && transform.position.x>=trapX-6){RouteHint=Data.pet.code=="Dragon"?"Bẫy! Giữ W để bay lên":"Bẫy! Nhấn Space để nhảy";lastDistance=-1;}
             else if(distance!=lastDistance){lastDistance=distance;RouteHint=$"{(Mine?"Kho báu "+(index+1):Zones[index])}    {distance} m  →";}
             marker.transform.position = new Vector3(goal,Ground+1.9f+.16f*Mathf.Sin(Time.time*4),0);
             if (pickup && transform.position.x >= supply-.4f)

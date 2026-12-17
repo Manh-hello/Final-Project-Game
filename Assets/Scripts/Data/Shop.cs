@@ -9,7 +9,7 @@ public sealed partial class ApiSceneController
     [Serializable] class Offer {
         public string code,nameVi,info;
         public int gold,gems,owned,limit;
-        public bool equipment;
+        public bool equipment,sale;
     }
     [Serializable] class Market {
         public Offer[] offers;
@@ -60,7 +60,7 @@ public sealed partial class ApiSceneController
             Card(sheet,"Tile",x,y,active?132:136,active?160:164,active?new Color(.12f,.26f,.42f):surface);
             Picture(catalog.Icon(item.code),x,y+34,74,70);
             Note(item.nameVi,x,y-18,127,36,17,Color.white);
-            Note(item.owned>=item.limit?(item.equipment?"Đã sở hữu":"Đã đầy"):$"{item.gold:N0} coin",x,y-48,130,24,16,goldInk);
+            Note(item.owned>=item.limit?(item.equipment?"Đã sở hữu":"Đã đầy"):(item.sale?"−20%  ":"")+$"{item.gold:N0} coin",x,y-48,130,24,16,goldInk);
             if(item.owned<item.limit)Note($"{item.gems} gem",x,y-67,128,21,15,gemInk);
             var tile=Card(sheet,item.code,x,y,138,166,Color.clear);
             tile.GetComponent<Image>().raycastTarget=true;
@@ -74,7 +74,7 @@ public sealed partial class ApiSceneController
 
         const int cx=300;
         Card(sheet,"Preview",cx,-20,382,354,surface);
-        Note(offer.nameVi,cx,123,352,46,24,goldInk);
+        Note(offer.nameVi+(offer.sale?"   •   −20% coin":""),cx,123,352,46,24,goldInk);
         Picture(catalog.Icon(offer.code),cx,63,84,78);
         Note(offer.info,cx,0,350,44,18,Color.white);
         Note($"Đang có  {offer.owned} / {offer.limit}",cx,-37,346,30,17,aqua);

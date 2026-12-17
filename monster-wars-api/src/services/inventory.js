@@ -2,19 +2,13 @@ import { HttpError } from '../utils/httpError.js';
 
 /** Thêm vật phẩm (xếp chồng, không vượt max_stack). */
 export async function addItem(tx, userId, itemId, qty) {
-  if (qty <= 0) return;
-  const item = await tx.item.findUnique({ where: { id: itemId }, select: { maxStack: true } });
-  if (!item) throw new HttpError(404, 'ITEM_NOT_FOUND', 'Vật phẩm không tồn tại');
-  await tx.userItem.upsert({
-    where: { userId_itemId: { userId, itemId } },
-    create: { userId, itemId, quantity: Math.min(qty, item.maxStack) },
-    update: { quantity: { increment: qty } },
-  });
-  // Nếu vượt trần xếp chồng thì cắt về max_stack
-  await tx.userItem.updateMany({
-    where: { userId, itemId, quantity: { gt: item.maxStack } },
-    data: { quantity: item.maxStack },
-  });
+  if (qty<=0) return 0;
+  const item=await tx.item.findUniqueOrThrow({where:{id:itemId},select:{maxStack:true}});
+  const current=await tx.userItem.upsert({where:{userId_itemId:{userId,itemId}},
+    create:{userId,itemId,quantity:0},update:{quantity:{increment:0}}});
+  const received=Math.max(0,Math.min(qty,item.maxStack-current.quantity));
+  if(received)await tx.userItem.update({where:{userId_itemId:{userId,itemId}},data:{quantity:{increment:received}}});
+  return received;
 }
 
 /** Trừ vật phẩm nguyên tử; lỗi 400 nếu không đủ. Dòng về 0 sẽ bị xóa. */

@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { validate } from '../middleware/validate.js';
+import { activities,claimActivity,visibleQuest } from '../services/activities.js';
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -18,8 +21,10 @@ router.get('/', asyncHandler(async (req, res) => {
   const rows = await prisma.userQuest.findMany({ where: { userId, periodKey: { in: keys } } });
   const byKey = new Map(rows.map((r) => [`${r.questId}:${r.periodKey}`, r]));
 
+  const activity=await activities(prisma,userId);
   res.json({
-    quests: quests.map((q) => {
+    activity,
+    quests: quests.filter(q=>visibleQuest(q.code,activity.day)||byKey.has(q.id+':'+periodKey(q.period))).map((q) => {
       const key = periodKey(q.period);
       const r = byKey.get(`${q.id}:${key}`);
       return {
@@ -32,6 +37,10 @@ router.get('/', asyncHandler(async (req, res) => {
       };
     }),
   });
+}));
+
+router.post('/activity',validate(z.object({kind:z.enum(['daily','raid']),key:z.string().max(12)})),asyncHandler(async(req,res)=>{
+  res.json(await prisma.$transaction(tx=>claimActivity(tx,req.user.id,req.body.kind,req.body.key)));
 }));
 
 // Nhận thưởng

@@ -1,3 +1,4 @@
+import { appearance } from '../services/depth.js';
 import { stats } from '../services/fighter.js';
 import { bonuses } from '../services/gear.js';
 import { Router } from 'express';
@@ -39,17 +40,20 @@ function shape(up,bonus) {
     stageName: stage?.nameVi ?? null,
     stats: stats(up,bonus),
     nextEvolution: next && up.evolutionStage < up.pet.maxEvolution
-      ? { stage: next.stage, nameVi: next.nameVi, requiredLevel: next.requiredLevel, goldCost: next.goldCost, stoneItemId: next.stoneItemId, stoneQty: next.stoneQty }
+      ? { stats:stats({...up,evolutionStage:next.stage},bonus), stage: next.stage, nameVi: next.nameVi, requiredLevel: next.requiredLevel, goldCost: next.goldCost, stoneItemId: next.stoneItemId, stoneQty: next.stoneQty }
       : null,
     skills: up.pet.skills.map((ps) => ({
       skillId: ps.skillId,
+      cooldown:Number(ps.skill.cooldown), manaCost:ps.skill.manaCost, speed:Number(ps.skill.speed),
+      baseDamage: Math.round(ps.skill.damage*stats(up,bonus).damageMultiplier),
       code: ps.skill.code,
       nameVi: ps.skill.nameVi,
       description: ps.skill.description,
       slotIndex: ps.slotIndex,
       unlocked: up.evolutionStage >= ps.unlockStage,
       unlockStage: ps.unlockStage,
-      level: skillLevels.get(ps.skillId) ?? 1,
+      learned: skillLevels.get(ps.skillId) ?? 1,
+      level: Math.min(up.level,skillLevels.get(ps.skillId) ?? 1),
       nextUpgradeCost: (skillLevels.get(ps.skillId) ?? 1) < MAX_SKILL_LEVEL ? upgradeCost(skillLevels.get(ps.skillId) ?? 1) : null,
     })),
     acquiredAt: up.acquiredAt,
@@ -72,9 +76,9 @@ router.get('/', asyncHandler(async (req, res) => {
   const [bonus, list, profile] = await Promise.all([
     bonuses(prisma,req.user.id),
     prisma.userPet.findMany({ where: { userId: req.user.id }, include: petInclude, orderBy: { id: 'asc' } }),
-    prisma.playerProfile.findUnique({ where: { userId: req.user.id }, select: { selectedUserPetId: true } }),
+    prisma.playerProfile.findUnique({ where: { userId: req.user.id }, select: { selectedUserPetId:true,skin:true,titleStyle:true,auraStyle:true,totalWins:true } }),
   ]);
-  res.json({ selectedUserPetId: profile.selectedUserPetId, pets: list.map(up=>shape(up,bonus)) });
+  res.json({ appearance:appearance(profile), selectedUserPetId: profile.selectedUserPetId, pets: list.map(up=>shape(up,bonus)) });
 }));
 
 router.get('/:id', asyncHandler(async (req, res) => {
@@ -137,6 +141,7 @@ router.post('/:id/skills/:skillId/upgrade', asyncHandler(async (req, res) => {
     const level = ups?.level ?? 1;
     if (level >= MAX_SKILL_LEVEL) throw badRequest('MAX_SKILL_LEVEL', 'Kỹ năng đã đạt cấp tối đa');
 
+    if(level>=up.level)throw badRequest('PET_LEVEL','Thú cần đạt cấp '+(level+1)+' trước khi nâng kỹ năng.');
     const stone = await tx.item.findUnique({ where: { code: 'upgrade_stone' } });
     if (!stone) throw badRequest('CONFIG_ERROR', 'Thiếu vật phẩm upgrade_stone');
     const cost = upgradeCost(level);
@@ -152,4 +157,11 @@ router.post('/:id/skills/:skillId/upgrade', asyncHandler(async (req, res) => {
   res.json({ pet: shape(result,await bonuses(prisma,req.user.id)) });
 }));
 
+const style=z.number().int().min(0).max(2);
+router.put('/appearance',validate(z.object({skin:style,titleStyle:style,auraStyle:style}).strict()),asyncHandler(async(req,res)=>{
+  const where={userId:req.user.id};
+  const current=appearance(await prisma.playerProfile.findUniqueOrThrow({where}));
+  if(Object.values(req.body).some(v=>v>current.unlocked))throw badRequest('LOCKED','Chưa đủ số trận thắng.');
+  res.json(appearance(await prisma.playerProfile.update({where,data:req.body})));
+}));
 export default router;

@@ -10,19 +10,29 @@ public sealed partial class ApiSceneController
     [Serializable] class Beast {public string code,nameVi; public bool discovered; public int kills;public BeastStats stats;public Loot[] drops,maps;}
     [Serializable] class BeastStats {public int maxHp,attackDamage,goldReward,expReward;}
     [Serializable] class Loot {public string nameVi;public float dropRate;}
-    [Serializable] class Leaders {public Leader[] entries;}
-    [Serializable] class Leader {public int rank,timeSec,rankPoints,totalWins; public string displayName;}
+    [Serializable] class Leaders {public string season;public LastMatch last;public Leader[] entries;}
+    [Serializable] class Leader {public int scored;public int rank,timeSec,rankPoints,totalWins; public string displayName;}
     [Serializable] class Regions {public Region[] maps;}
     [Serializable] class Region {public int id;public string nameVi;}
     [Serializable] class Wear {public string itemCode;public bool equipped;}
     RectTransform overlay,sheet;
     int revision,tab;
     bool processing;
-    readonly string[] pages={"Sổ quái","Trang bị","Xếp hạng","Hằng ngày"};
+    readonly string[] pages={"Sổ quái","Trang bị","Xếp hạng","Hoạt động"};
     readonly Color aqua=new Color(.4f,.91f,1), goldInk=new Color(1,.82f,.38f);
     readonly Color navy=new Color(.025f,.07f,.18f,.99f);
     Sprite trim;
     Text bookTitle;
+    [Serializable] class LastMatch {public int place,kills,points;}
+    [Serializable] class Activity {
+        public string day,week,boss;
+        public string[] days;
+        public int slot,map,wins,goal,contribution;
+        public bool claimed,raidClaimed;
+    }
+    [Serializable] class ClaimRequest {public string kind,key;}
+    int activityPage;
+    string lastRank;
     Sprite[][][] portraits;
 
     RectTransform Card(Transform parent,string id,float x,float y,float w,float h,Color color)
@@ -69,20 +79,26 @@ public sealed partial class ApiSceneController
         scale.referenceResolution=new Vector2(1280,720);scale.matchWidthOrHeight=Screen.width*9>Screen.height*16?1:0;
         sheet=(RectTransform)go.transform;
         if(menu){
-            var entry=Chip("Guide","SỔ TAY",-78,-49,151,54,()=>ShowPage(0),true);
+            var mode=Chip("Difficulty","Độ khó • "+BattleSession.Modes[BattleSession.Difficulty],0,169,278,54,DifficultyPage,true);
+            modeLabel=mode.GetComponentInChildren<Text>();
+            float top=Screen.width*10<Screen.height*16?-153:-49;
+            var entry=Chip("Guide","SỔ TAY",-66,top,130,52,()=>ShowPage(0),true);
             foreach (bool ranked in new[]{false,true}) {
                 string map=ranked?"CrystalArena":"CrystalMine";
-                var button=Chip(map,ranked?"ĐẤU HẠNG":"KHAI THÁC",ranked?80:-232,-49,150,54,
-                    ()=>UnityEngine.SceneManagement.SceneManager.LoadScene(map),true);
+                var button=Chip(map,ranked?"ĐẤU TRƯỜNG":"KHAI THÁC",ranked?82:-205,top,ranked?148:126,52,
+                    ()=>{if(ranked)ArenaMenu();else UnityEngine.SceneManagement.SceneManager.LoadScene(map);},true);
+                var caption=button.GetComponentInChildren<Text>();
+                caption.resizeTextMaxSize=17;
+                caption.fontSize=17;caption.horizontalOverflow=HorizontalWrapMode.Overflow;
                 var rect=(RectTransform)button.transform;
                 rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);
             }
-            var store=Chip("Shop","SHOP",232,-49,138,54,OpenShop,true);
+            var store=Chip("Shop","SHOP",220,top,108,52,OpenShop,true);
             var anchor=(RectTransform)store.transform;
             anchor.anchorMin=anchor.anchorMax=new Vector2(.5f,1);
             store.GetComponent<Image>().color=new Color(.65f,1,.84f);
             bookTitle=entry.GetComponentInChildren<Text>();
-            StartCoroutine(api.Request("GET","/api/quests",null,raw=>Badge(JsonUtility.FromJson<QuestList>(raw).quests),_=>{}));
+            StartCoroutine(api.Request("GET","/api/quests",null,raw=>Badge(JsonUtility.FromJson<QuestList>(raw)),_=>{}));
             var r=(RectTransform)entry.transform;r.anchorMin=r.anchorMax=new Vector2(.5f,1);
         }
         overlay=Card(go.transform,"Shade",0,0,6000,6000,new Color(.01f,.02f,.09f,.82f));
@@ -123,7 +139,7 @@ public sealed partial class ApiSceneController
             if(index==0)BestiaryPage(JsonUtility.FromJson<Bestiary>(raw),0);
             if(index==1)GearPage(JsonUtility.FromJson<ItemList>(raw).items);
             if(index==2)Scores(JsonUtility.FromJson<Regions>(raw).maps,-1);
-            if(index==3)Daily(JsonUtility.FromJson<QuestList>(raw).quests);
+            if(index==3)Daily(JsonUtility.FromJson<QuestList>(raw));
         });
     }
     void ReadPage(string path,Action<string> done)
@@ -176,11 +192,14 @@ public sealed partial class ApiSceneController
         for(int i=0;i<owned.Length;i++){
             var item=owned[i];int y=15-62*i;
             Picture(Resources.Load<BattleCatalog>("BattleCatalog").Icon(item.code),-411,y,55,55);
-            Note(item.nameVi,-265,y,220,44,21,Color.white);
-            Note(item.description,0,y,320,42,19,aqua);
+            Note(item.nameVi+" +"+item.enhancement+"\n"+item.quality,-282,y,192,55,18,item.quality=="Huyền thoại"?goldInk:Color.white);
+            Note(item.description,-88,y,188,42,17,aqua);
+            bool max=item.enhancement>=5;
+            Chip("Enhance"+i,max?"Tối đa":"Cường hóa",112,y,170,48,()=>EnhancePreview(item),!max).interactable=!max;
             Chip(item.code,item.equipped?"Tháo":"Trang bị",340,y,185,48,()=>StartCoroutine(EquipItem(item,true)),item.equipped);
         }
-        Note("Hạ Cổ thụ, Hoàng đế cát và Khổng lồ băng để thu thập đủ bộ.",0,-260,930,40,18,goldInk);
+        int set=owned.Count(a=>a.equipped && (a.code=="forest_gem"||a.code=="sand_boots"||a.code=="frost_charm"));
+        Note($"Bộ tam cảnh  {set}/3    •    Ngọc cổ thụ + Giày cát + Bùa băng    •    +50 HP, +5% chí mạng",0,-260,948,52,19,set==3?mint:goldInk);
     }
     IEnumerator EquipItem(Item item,bool book)
     {
@@ -196,49 +215,98 @@ public sealed partial class ApiSceneController
     void Scores(Region[] maps,int region)
     {
         Header("BẢNG XẾP HẠNG");
-        string path=region<0?"/api/maps/ranking":$"/api/maps/{maps[region].id}/leaderboard";
-        ReadPage(path,raw=>ScorePage(maps,region,JsonUtility.FromJson<Leaders>(raw).entries,0));
+        string path=region==-2?"/api/maps/pvp":region<0?"/api/maps/ranking":$"/api/maps/{maps[region].id}/leaderboard";
+        ReadPage(path,raw=>{
+            var result=JsonUtility.FromJson<Leaders>(raw);
+            var m=result.last;
+            lastRank=m==null||m.place==0?"Cần hai người gây sát thương và có hạ gục để tính điểm":
+                $"Trận gần nhất   •   Hạng {m.place}   •   {m.kills} hạ gục   •   +{m.points} điểm";
+            if(region==-2)lastRank=result.season+"   •   "+lastRank;
+            ScorePage(maps,region,result.entries,0);
+        });
     }
     void ScorePage(Region[] maps,int region,Leader[] entries,int start)
     {
         Header("BẢNG XẾP HẠNG");
-        for(int i=-1;i<maps.Length;i++){
+        for(int i=-2;i<maps.Length;i++){
             int k=i;
-            Chip("Rank"+i,i<0?"Tổng điểm":maps[i].nameVi,-354+(i+1)*236,128,220,48,()=>Scores(maps,k),i==region);
+            Chip("Rank"+i,i==-2?"PvP":i<0?"PvE + điểm cũ":maps[i].nameVi,-380+(i+2)*190,128,178,48,()=>Scores(maps,k),i==region);
         }
-        Note(region<0?"Top 20 theo điểm hạng và số trận thắng":"Top 20 thời gian chiến thắng nhanh nhất",0,75,820,34,18,aqua);
+        Note(region==-2?lastRank:region<0?"Top 20 theo điểm hạng và số trận thắng":"Top 20 thời gian chiến thắng nhanh nhất",0,75,820,34,18,aqua);
         if(entries.Length==0)Note("Chưa có kết quả",0,-60,700,55,23,Color.white);
         for(int i=start;i<Math.Min(start+6,entries.Length);i++){
             var l=entries[i];int y=28-(i-start)*46;
             Card(sheet,"Row",0,y,918,41,new Color(.07f,.21f,.37f,i%2==0?.9f:.5f));
             Note("#"+l.rank,-395,y,84,36,21,l.rank<=3?goldInk:aqua);
             Note(l.displayName,-128,y,420,36,20,Color.white);
-            Note(region<0?$"{l.rankPoints} điểm    •    {l.totalWins} thắng":$"{l.timeSec/60:00}:{l.timeSec%60:00}",252,y,335,36,20,goldInk);
+            Note(region==-2?$"{l.rankPoints} điểm   •   {l.scored} trận có điểm":region<0?$"{l.rankPoints} điểm    •    {l.totalWins} thắng":$"{l.timeSec/60:00}:{l.timeSec%60:00}",252,y,335,36,20,goldInk);
         }
         if(start>0)Chip("Prev","Trước",-320,-260,160,46,()=>ScorePage(maps,region,entries,start-6));
         if(start+6<entries.Length)Chip("More","Sau",320,-260,160,46,()=>ScorePage(maps,region,entries,start+6));
     }
-    void Badge(Quest[] all)
+    void Badge(QuestList list)
     {
-        if(!bookTitle||all==null)return;
-        int n=all.Count(q=>q.period=="daily" && q.status=="completed");
-        bookTitle.text=n>0?$"SỔ TAY   •   {n} quà":"SỔ TAY";
+        if(!bookTitle||list?.quests==null)return;
+        int n=list.quests.Count(q=>(q.period=="daily"||q.period=="weekly")&&q.status=="completed");
+        var a=list.activity;
+        if(a!=null && !a.claimed)n++;
+        if(a!=null && !a.raidClaimed && a.contribution>0 && a.wins>=a.goal)n++;
+        bookTitle.text=n>0?$"SỔ TAY • {n}":"SỔ TAY";
     }
-    void Daily(Quest[] all)
+    void Daily(QuestList list)
     {
-        Badge(all);
-        Header("NHIỆM VỤ NGÀY");
-        var daily=all.Where(q=>q.period=="daily").ToArray();
-        for(int i=0;i<daily.Length;i++){
-            var q=daily[i];int y=86-108*i;
-            Card(sheet,"Day",0,y,930,90,new Color(.05f,.15f,.32f));
-            Note(q.title,-275,y+16,345,35,21,goldInk);
-            Note(q.description,-275,y-18,345,32,17,Color.white);
-            Note($"{q.progress}/{q.target}   •   {q.reward.gold} vàng + {q.reward.gems} ngọc",50,y,335,55,18,aqua);
+        Badge(list);
+        Header("HOẠT ĐỘNG");
+        var a=list.activity;
+        string[] tabs={"Điểm danh","Mỗi ngày","Mỗi tuần","Boss tuần"};
+        for(int i=0;i<4;i++){
+            int k=i;
+            Chip("Activity"+k,tabs[k],-354+236*k,128,220,46,()=>{activityPage=k;Daily(list);},activityPage==k);
+        }
+        if(activityPage==0||activityPage==3){
+            bool login=activityPage==0;
+            bool claimed=login?a.claimed:a.raidClaimed;
+            bool ready=!claimed&&(login||a.wins>=a.goal&&a.contribution>0);
+            if(login){
+                Note("Mỗi ngày một phần quà   •   Nghỉ một ngày vẫn giữ tiến độ",0,59,905,42,22,aqua);
+                for(int i=0;i<a.days.Length;i++){
+                    int x=-396+i*132;
+                    bool taken=i<a.slot||i==a.slot&&a.claimed;
+                    Card(sheet,"Day",x,-59,124,142,i==a.slot?new Color(.13f,.38f,.52f):new Color(.07f,.19f,.31f));
+                    Note("Ngày "+(i+1),x,-14,115,32,20,i==a.slot?goldInk:aqua);
+                    Note(a.days[i],x,-59,118,51,18,Color.white);
+                    Note(taken?"Đã nhận":i==a.slot?"Hôm nay":"",x,-104,118,30,16,goldInk);
+                }
+            }else{
+                Note(a.boss+"    •    Bản đồ "+a.map,0,40,870,54,32,goldInk);
+                Note("Cùng cộng đồng thắng bản đồ này trong tuần. Bạn cần đóng góp ít nhất 1 trận.",0,-16,940,47,20,Color.white);
+                Note($"Cộng đồng   {a.wins}/{a.goal}     •     Bạn   {a.contribution} trận thắng",0,-73,910,52,25,aqua);
+                Note("450 coin   +   8 gem",0,-135,700,43,22,goldInk);
+            }
+            Chip("CollectActivity",claimed?"Đã nhận":ready?"Nhận thưởng":"Chưa đủ điều kiện",0,-220,290,62,
+                ()=>StartCoroutine(CollectActivity(login?"daily":"raid",login?a.day:a.week)),ready).interactable=ready;
+            return;
+        }
+        var rows=list.quests.Where(q=>q.period==(activityPage==1?"daily":"weekly")).OrderBy(q=>q.target).ToArray();
+        float step=380f/Math.Max(rows.Length,4);
+        for(int i=0;i<rows.Length;i++){
+            var q=rows[i];float y=92-step*(i+.5f);
+            Card(sheet,"Task",0,y,936,step-9,new Color(.07f,.21f,.37f));
+            Note(q.description,-268,y,370,step-14,20,Color.white);
+            Note($"{q.progress}/{q.target}    •    {q.reward.gold} coin + {q.reward.gems} gem",66,y,295,step-14,18,aqua);
             bool ready=q.status=="completed";
             Chip("Claim"+q.id,ready?"Nhận thưởng":q.status=="claimed"?"Đã nhận":"Đang làm",343,y,184,50,()=>StartCoroutine(ClaimDay(q.id)),ready).interactable=ready;
         }
-        Note("Đăng nhập bằng mật khẩu lần đầu trong ngày để nhận 1 tinh thể kinh nghiệm.",0,-244,940,56,19,Color.white);
+    }
+    IEnumerator CollectActivity(string kind,string key)
+    {
+        if(processing)yield break;
+        processing=true;
+        string error=null;
+        yield return api.Request("POST","/api/quests/activity",JsonUtility.ToJson(new ClaimRequest{kind=kind,key=key}),_=>{},e=>error=e);
+        processing=false;
+        if(error!=null){ErrorPage(error);yield break;}
+        ShowPage(3);yield return RefreshWallet();
     }
     IEnumerator ClaimDay(int id)
     {
@@ -263,7 +331,8 @@ public sealed partial class ApiSceneController
         Note("→",0,30,90,75,52,aqua);
         Note(PetForms.Passive(p.code,stage),0,-115,850,44,23,goldInk);
         if(max)return;
-        Note($"Yêu cầu cấp {next.requiredLevel}     •     {next.goldCost} vàng     •     {next.stoneQty} đá tiến hóa",0,-168,930,42,21,Color.white);
+        if(next.stats!=null)Note($"HP {p.stats.maxHp} → {next.stats.maxHp}     MP {p.stats.maxMana} → {next.stats.maxMana}",0,-147,820,29,18,aqua);
+        Note($"Yêu cầu cấp {next.requiredLevel}     •     {next.goldCost} vàng     •     {next.stoneQty} đá tiến hóa",0,-182,930,42,21,Color.white);
         bool eligible=p.level>=next.requiredLevel;
         Chip("ConfirmEvolve",eligible?"Xác nhận tiến hóa":"Chưa đủ cấp",0,-239,292,62,()=>StartCoroutine(ChangeForm(p)),eligible).interactable=eligible;
     }

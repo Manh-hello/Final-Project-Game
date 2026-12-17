@@ -1,3 +1,5 @@
+import { conflict } from '../utils/httpError.js';
+import { visibleQuest } from './activities.js';
 import { periodKey } from '../utils/period.js';
 import { changeCurrency } from './currency.js';
 import { addItem } from './inventory.js';
@@ -16,6 +18,7 @@ export async function trackQuest(tx, userId, objective, amount, { refId = null, 
     const key = periodKey(q.period);
     const where = { userId_questId_periodKey: { userId, questId: q.id, periodKey: key } };
     const row = await tx.userQuest.findUnique({ where });
+    if (!row && !visibleQuest(q.code))continue;
     if (!row) {
       const progress = Math.min(amount, q.targetValue);
       await tx.userQuest.create({
@@ -38,5 +41,6 @@ export async function grantReward(tx, userId, r, reason, refId) {
   if (r.rewardExp) {
     await tx.playerProfile.update({ where: { userId }, data: { totalExp: { increment: BigInt(r.rewardExp) } } });
   }
-  if (r.rewardItemId && r.rewardItemQty > 0) await addItem(tx, userId, r.rewardItemId, r.rewardItemQty);
+  if (r.rewardItemId && r.rewardItemQty > 0 && await addItem(tx,userId,r.rewardItemId,r.rewardItemQty)!==r.rewardItemQty)
+    throw conflict('FULL','Hãy dành đủ chỗ trong túi rồi nhận lại.');
 }

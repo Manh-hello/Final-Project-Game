@@ -41,8 +41,10 @@ public partial class EnemyAI : MonoBehaviour
     public bool ActiveTarget => isActiveAndEnabled && !health.IsDead;
     public float Radius => transform.localScale.x * .5f;
 
+    public float Affinity {get;private set;}=1;
     public void Setup(BattleSession.Spawn spec, Sprite[] poses, int tier, BattleSession owner)
     {
+        Affinity=spec.affinity>0?spec.affinity:1;
         state=State.Patrol;
         flash=slow=stun=swing=push=nextAttack=0;
         rb.linearVelocity=Vector2.zero;
@@ -71,10 +73,10 @@ public partial class EnemyAI : MonoBehaviour
     {
         if(health.IsDead)return;
         flash=Time.time+.12f;
-        if(code=="dragon_echo" || code=="plant_bite"){
+        if(code=="ice_roar" || code=="dragon_echo" || code=="plant_bite"){
             stun=Time.time+(rank==2?.25f:.85f);push=facing*(rank==2?3:8);
         }
-        if(code=="wolf_howl" || code=="thorn_vine")slow=Time.time+2;
+        if(code=="ice_wave" || code=="ice_bite" || code=="wolf_howl" || code=="thorn_vine")slow=Time.time+2;
         if(critical)DamagePopup.Spawn(transform.position+Vector3.up*1.5f,"CRIT",Color.yellow);
         health.TakeDamage(amount);
         if(!health.IsDead && (code=="plant_venom"||code=="fire_breath"))StartCoroutine(Burn(amount/4));
