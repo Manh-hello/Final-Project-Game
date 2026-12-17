@@ -369,6 +369,7 @@ model UserPetSkill {
 
 // Vật phẩm XẾP CHỒNG: 1 dòng / (người chơi, vật phẩm), số lượng trong `quantity`
 model UserItem {
+  equipped Boolean @default(false)
   userId   Int @map("user_id") @db.UnsignedInt
   itemId   Int @map("item_id") @db.UnsignedInt
   quantity Int @default(0) @db.UnsignedInt

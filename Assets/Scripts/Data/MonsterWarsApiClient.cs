@@ -14,7 +14,7 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
     {
         "/api/me", "/api/pets", "/api/maps", "/api/quests", "/api/achievements", "/api/inventory"
     };
-    [SerializeField] string baseUrl = "http://localhost:3000";
+    [SerializeField] string baseUrl = "http://127.0.0.1:3000";
     public string AccessToken => PlayerPrefs.GetString(TokenKey, "");
     public bool IsAuthenticated => !string.IsNullOrEmpty(AccessToken);
 
@@ -36,17 +36,39 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
         return go.AddComponent<MonsterWarsApiClient>();
     }
 
-    public IEnumerator Request(string method, string path, string json, Action<string> success, Action<string> failure = null, bool authenticated = true)
+    public IEnumerator Request(string method, string path, string json, Action<string> success, Action<string> failure = null, bool authenticated = true, bool allowRefresh = true)
     {
+        string sentToken = authenticated ? AccessToken : null;
         using (var req = new UnityWebRequest(baseUrl + path, method))
         {
             if (!string.IsNullOrEmpty(json)) req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
             req.downloadHandler = new DownloadHandlerBuffer();
             req.SetRequestHeader("Accept", "application/json");
             if (!string.IsNullOrEmpty(json)) req.SetRequestHeader("Content-Type", "application/json");
-            if (authenticated && IsAuthenticated) req.SetRequestHeader("Authorization", "Bearer " + AccessToken);
+            if (!string.IsNullOrEmpty(sentToken)) req.SetRequestHeader("Authorization", "Bearer " + sentToken);
             req.timeout = 12;
             yield return req.SendWebRequest();
+            bool expired=authenticated && allowRefresh && req.responseCode==401 && !string.IsNullOrEmpty(sentToken);
+            bool rotated=sentToken==renewedFrom && AccessToken==renewedTo && IsAuthenticated;
+            if(authenticated && sentToken!=AccessToken && !rotated){
+                failure?.Invoke("Phiên đã thay đổi.");
+                yield break;
+            }
+            if(expired)
+            {
+                // One rotation per expired token, shared by concurrent scene requests.
+                if(!rotated && !refreshing)StartCoroutine(Renew(sentToken));
+                while (refreshing) yield return null;
+                if (renewedFrom == sentToken && AccessToken == renewedTo && IsAuthenticated)
+                {
+                    yield return Request(method,path,json,success,failure,true,false);
+                    yield break;
+                }
+                if (refreshUnavailable) {
+                    failure?.Invoke("Không thể kết nối để gia hạn phiên. Hãy thử lại.");
+                    yield break;
+                }
+            }
             if (req.result == UnityWebRequest.Result.Success)
             {
                 string response = req.downloadHandler.text;
@@ -63,9 +85,37 @@ public sealed class MonsterWarsApiClient : MonoBehaviour
                 }
                 catch { }
                 if (req.responseCode == 401) message = "401: " + (string.IsNullOrEmpty(message) ? "Phiên đăng nhập đã hết hạn hoặc không hợp lệ." : message);
+                if (req.responseCode == 403) message = "403: " + message;
                 failure?.Invoke(message);
             }
         }
+    }
+
+    bool refreshing, refreshUnavailable;
+    string renewedFrom, renewedTo;
+    IEnumerator Renew(string previous)
+    {
+        refreshing=true;
+        refreshUnavailable=false;
+        renewedFrom=renewedTo=null;
+        try
+        {
+            string token=PlayerPrefs.GetString(RefreshKey,PlayerPrefs.GetString("refreshToken",""));
+            if(string.IsNullOrEmpty(token)) yield break;
+            var body=JsonUtility.ToJson(new RefreshTokenBody { refreshToken=token });
+            yield return Request("POST","/api/auth/refresh",body,raw=>{
+                if(AccessToken!=previous)return;
+                var pair=JsonUtility.FromJson<AuthResult>(raw);
+                if(string.IsNullOrEmpty(pair?.accessToken)||string.IsNullOrEmpty(pair.refreshToken))return;
+                PlayerPrefs.SetString(TokenKey,pair.accessToken);
+                PlayerPrefs.SetString(RefreshKey,pair.refreshToken);
+                PlayerPrefs.SetString("refreshToken",pair.refreshToken);
+                PlayerPrefs.Save();
+                renewedFrom=previous;
+                renewedTo=pair.accessToken;
+            },e=>refreshUnavailable=!e.StartsWith("401:")&&!e.StartsWith("403:"),false);
+        }
+        finally {refreshing=false;}
     }
 
     public IEnumerator Login(string login, string password, Action<string> done)

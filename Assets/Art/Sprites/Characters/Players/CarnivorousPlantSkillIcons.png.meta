@@ -1,0 +1,673 @@
+fileFormatVersion: 2
+guid: 60749f065fed4125aef46a47b54278f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -508433558924264345
+    second: CarnivorousPlantSkillIcons_0
+  - first:
+      213: 3518925286519763827
+    second: CarnivorousPlantSkillIcons_1
+  - first:
+      213: -3948717524654616958
+    second: CarnivorousPlantSkillIcons_2
+  - first:
+      213: -1813166073357091147
+    second: CarnivorousPlantSkillIcons_3
+  - first:
+      213: 4687485123960191566
+    second: CarnivorousPlantSkillIcons_4
+  - first:
+      213: -1608326197715300539
+    second: CarnivorousPlantSkillIcons_5
+  - first:
+      213: -8994612732684919074
+    second: CarnivorousPlantSkillIcons_6
+  - first:
+      213: 3983615998012475451
+    second: CarnivorousPlantSkillIcons_7
+  - first:
+      213: 3860966528248520085
+    second: CarnivorousPlantSkillIcons_8
+  - first:
+      213: -8379081363775105177
+    second: CarnivorousPlantSkillIcons_9
+  - first:
+      213: -2596062253982978211
+    second: CarnivorousPlantSkillIcons_10
+  - first:
+      213: -465868884003994475
+    second: CarnivorousPlantSkillIcons_11
+  - first:
+      213: 6023258794965613589
+    second: CarnivorousPlantSkillIcons_12
+  - first:
+      213: -5352757994666008565
+    second: CarnivorousPlantSkillIcons_13
+  - first:
+      213: -2225759908441279011
+    second: CarnivorousPlantSkillIcons_14
+  - first:
+      213: -6124269519852641709
+    second: CarnivorousPlantSkillIcons_15
+  - first:
+      213: 4284977485097881608
+    second: CarnivorousPlantSkillIcons_16
+  - first:
+      213: 8073631275861479380
+    second: CarnivorousPlantSkillIcons_17
+  - first:
+      213: 4700456771241811408
+    second: CarnivorousPlantSkillIcons_18
+  - first:
+      213: 630705486741557881
+    second: CarnivorousPlantSkillIcons_19
+  - first:
+      213: 4431122072904433259
+    second: CarnivorousPlantSkillIcons_20
+  - first:
+      213: -8877263007770601779
+    second: CarnivorousPlantSkillIcons_21
+  - first:
+      213: -6331141044440700904
+    second: CarnivorousPlantSkillIcons_22
+  - first:
+      213: 353946872458290245
+    second: CarnivorousPlantSkillIcons_23
+  - first:
+      213: 6239005712044758911
+    second: CarnivorousPlantSkillIcons_24
+  - first:
+      213: 4773725526396081222
+    second: CarnivorousPlantSkillIcons_25
+  - first:
+      213: -3910754264017801230
+    second: CarnivorousPlantSkillIcons_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abed414cb7fe405e9a8cdeb7c8510d2f
+      internalID: -508433558924264345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_1
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 768
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32c8577f1704f83ada04e9484838847
+      internalID: 3518925286519763827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_2
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 768
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30381e816204fe3adb49fcc953515d2
+      internalID: -3948717524654616958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_3
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 768
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399998512e1a4b688f3ef24e18d9a0d3
+      internalID: -1813166073357091147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_4
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 768
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7449dce54778454ea52cf4e1e426b1a0
+      internalID: 4687485123960191566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1249ee4a351f450d972cd9b50926c6d1
+      internalID: -1608326197715300539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_6
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 512
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d66a1f73e62474a9a075799c082bb98
+      internalID: -8994612732684919074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_7
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 512
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c20465f3d5b9479593afc3df74157123
+      internalID: 3983615998012475451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_8
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 512
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85dab3e675d548beb86e0c4199b43aa9
+      internalID: 3860966528248520085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_9
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 512
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba4bd87fc0f42e5bfc8e28f49279afc
+      internalID: -8379081363775105177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d624442e60492995bcc83ec56d8664
+      internalID: -2596062253982978211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_11
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 256
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4aeb8b862c2499a9dfd3e97e3b6f116
+      internalID: -465868884003994475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_12
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 256
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f46048397a4eb3bcba3950bbb4cdaf
+      internalID: 6023258794965613589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_13
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 256
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd017dc012f34787bd4db5ba8d71db21
+      internalID: -5352757994666008565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_14
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 256
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2b2097b26342f1851c62400fc2fbc3
+      internalID: -2225759908441279011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ff969e3a0040558f55e85e8eedf663
+      internalID: -6124269519852641709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_16
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 0
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9332deeef764498bb67a0a60d0638d92
+      internalID: 4284977485097881608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_17
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 0
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09408e1a5fd4d0f83a7e952af993fab
+      internalID: 8073631275861479380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_18
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 0
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d37a46c15004533a8bbad16c80424e5
+      internalID: 4700456771241811408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CarnivorousPlantSkillIcons_19
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 0
+        width: 307
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03442d37ef9640d482c7219f2c4725c6
+      internalID: 630705486741557881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 49396cd7b9414b3e83cd877fa715ae05
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":307.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      CarnivorousPlantSkillIcons_0: -508433558924264345
+      CarnivorousPlantSkillIcons_1: 3518925286519763827
+      CarnivorousPlantSkillIcons_10: -2596062253982978211
+      CarnivorousPlantSkillIcons_11: -465868884003994475
+      CarnivorousPlantSkillIcons_12: 6023258794965613589
+      CarnivorousPlantSkillIcons_13: -5352757994666008565
+      CarnivorousPlantSkillIcons_14: -2225759908441279011
+      CarnivorousPlantSkillIcons_15: -6124269519852641709
+      CarnivorousPlantSkillIcons_16: 4284977485097881608
+      CarnivorousPlantSkillIcons_17: 8073631275861479380
+      CarnivorousPlantSkillIcons_18: 4700456771241811408
+      CarnivorousPlantSkillIcons_19: 630705486741557881
+      CarnivorousPlantSkillIcons_2: -3948717524654616958
+      CarnivorousPlantSkillIcons_3: -1813166073357091147
+      CarnivorousPlantSkillIcons_4: 4687485123960191566
+      CarnivorousPlantSkillIcons_5: -1608326197715300539
+      CarnivorousPlantSkillIcons_6: -8994612732684919074
+      CarnivorousPlantSkillIcons_7: 3983615998012475451
+      CarnivorousPlantSkillIcons_8: 3860966528248520085
+      CarnivorousPlantSkillIcons_9: -8379081363775105177
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

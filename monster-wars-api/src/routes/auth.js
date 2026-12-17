@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { addItem } from '../services/inventory.js';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -53,7 +54,14 @@ router.post('/login', validate(loginSchema), asyncHandler(async (req, res) => {
   if (user.isBanned) throw forbidden('BANNED', 'Tài khoản đã bị khóa');
 
   const tokens = await prisma.$transaction(async (tx) => {
-    await tx.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+    const now = new Date();
+    const offset = config.tzOffsetMinutes * 60000;
+    const day = new Date(Math.floor((now.getTime()+offset)/86400000)*86400000-offset);
+    const first = await tx.user.updateMany({where:{id:user.id,OR:[{lastLoginAt:null},{lastLoginAt:{lt:day}}]},data:{lastLoginAt:now}});
+    if (first.count) {
+      const crystal = await tx.item.findUnique({where:{code:'xp_crystal'}});
+      if(crystal) await addItem(tx,user.id,crystal.id,1);
+    } else await tx.user.update({where:{id:user.id},data:{lastLoginAt:now}});
     return issueTokens(tx, user);
   });
   res.json({ user: { id: user.id, username: user.username, email: user.email, role: user.role }, ...tokens });

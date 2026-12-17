@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: cf98ca87311750842b6fab0758f3bc3d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3737280077112748964
+    second: GearIcons_0
+  - first:
+      213: 537491038667194293
+    second: GearIcons_1
+  - first:
+      213: 222683102556262331
+    second: GearIcons_2
+  - first:
+      213: 7070744216315093997
+    second: GearIcons_3
+  - first:
+      213: -891330883283649718
+    second: GearIcons_4
+  - first:
+      213: 5283886887101308713
+    second: GearIcons_5
+  - first:
+      213: -7524572990540076253
+    second: GearIcons_6
+  - first:
+      213: -6225225069872615402
+    second: GearIcons_7
+  - first:
+      213: 9150604197095614931
+    second: GearIcons_8
+  - first:
+      213: 6556067689479203943
+    second: GearIcons_9
+  - first:
+      213: -8196639398469411967
+    second: GearIcons_10
+  - first:
+      213: 2274604975821242015
+    second: GearIcons_11
+  - first:
+      213: 6316215900298789098
+    second: GearIcons_12
+  - first:
+      213: -138183073505563033
+    second: GearIcons_13
+  - first:
+      213: 4305427923625899102
+    second: GearIcons_14
+  - first:
+      213: 5475312508480748585
+    second: GearIcons_15
+  - first:
+      213: -274836027239290680
+    second: GearIcons_16
+  - first:
+      213: 2868612153883550092
+    second: GearIcons_17
+  - first:
+      213: 6693166054982715884
+    second: GearIcons_18
+  - first:
+      213: 2923478692475462743
+    second: GearIcons_19
+  - first:
+      213: -6208531130183804688
+    second: GearIcons_20
+  - first:
+      213: -5326256666072976326
+    second: GearIcons_21
+  - first:
+      213: 155219507024967166
+    second: GearIcons_22
+  - first:
+      213: -8277594145918819387
+    second: GearIcons_23
+  - first:
+      213: 1690626795442475625
+    second: GearIcons_24
+  - first:
+      213: -5888211299834291099
+    second: GearIcons_25
+  - first:
+      213: -3233655387849365465
+    second: GearIcons_26
+  - first:
+      213: -8971124185746509623
+    second: GearIcons_27
+  - first:
+      213: 3046982299977847227
+    second: GearIcons_28
+  - first:
+      213: 3408913520672188568
+    second: GearIcons_29
+  - first:
+      213: 5221775707356065537
+    second: GearIcons_30
+  - first:
+      213: 8267805429838799038
+    second: GearIcons_31
+  - first:
+      213: 1126485486427190686
+    second: GearIcons_32
+  - first:
+      213: -503637056578708440
+    second: GearIcons_33
+  - first:
+      213: 4820466566973831015
+    second: GearIcons_34
+  - first:
+      213: -8612460822125723517
+    second: GearIcons_35
+  - first:
+      213: -137021841029093161
+    second: GearIcons_36
+  - first:
+      213: -7484933604637648685
+    second: GearIcons_37
+  - first:
+      213: -9041543294753534403
+    second: GearIcons_38
+  - first:
+      213: 7639831735485808856
+    second: GearIcons_39
+  - first:
+      213: 5454865419628221553
+    second: GearIcons_40
+  - first:
+      213: -8120012705860440145
+    second: GearIcons_41
+  - first:
+      213: -1286282596759582833
+    second: GearIcons_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GearIcons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1046
+        width: 49
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54dc812293822cc0800000000000000
+      internalID: -3737280077112748964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 586
+        width: 556
+        height: 656
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfb6bd704d857700800000000000000
+      internalID: 537491038667194293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1189
+        width: 62
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf09591a11271300800000000000000
+      internalID: 222683102556262331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_3
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 540
+        width: 665
+        height: 692
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3eb1ff664502260800000000000000
+      internalID: 7070744216315093997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_4
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 1102
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4bfa8cb84b51a3f0800000000000000
+      internalID: -891330883283649718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_5
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1108
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f940be023245940800000000000000
+      internalID: 5283886887101308713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_6
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 1100
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b2c546bb8539790800000000000000
+      internalID: -7524572990540076253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1020
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610f26718ce8b99a0800000000000000
+      internalID: -6225225069872615402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_8
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 1002
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d92518090a7dfe70800000000000000
+      internalID: 9150604197095614931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 1002
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ce2daf3d4dbfa50800000000000000
+      internalID: 6556067689479203943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_10
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 983
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b524e05efaf3e80800000000000000
+      internalID: -8196639398469411967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_11
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 951
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e39249c25019f10800000000000000
+      internalID: 2274604975821242015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_12
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 853
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0cbf585e4b7a750800000000000000
+      internalID: 6316215900298789098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 827
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76eaabd0a33151ef0800000000000000
+      internalID: -138183073505563033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_14
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 783
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54f4c9a2e3ffbb30800000000000000
+      internalID: 4305427923625899102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_15
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 746
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c7f3e87b73cfb40800000000000000
+      internalID: 5475312508480748585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_16
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 642
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c82ce0e6169f2cf0800000000000000
+      internalID: -274836027239290680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_17
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 648
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81e89e2e8b5fc720800000000000000
+      internalID: 2868612153883550092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_18
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 660
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce982f9a017e2ec50800000000000000
+      internalID: 6693166054982715884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_19
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 642
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7546c6da168429820800000000000000
+      internalID: 2923478692475462743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_20
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 0
+        width: 722
+        height: 630
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f89070d4ddd6d9a0800000000000000
+      internalID: -6208531130183804688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_21
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 586
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34f92c28c55516b0800000000000000
+      internalID: -5326256666072976326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_22
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 562
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef53f6ab153772200800000000000000
+      internalID: 155219507024967166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_23
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 485
+        width: 202
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3e7a91bf3102d80800000000000000
+      internalID: -8277594145918819387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 39
+        width: 612
+        height: 544
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9621b16fc10567710800000000000000
+      internalID: 1690626795442475625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_25
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 465
+        width: 19
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c9fe6150fd84ea0800000000000000
+      internalID: -5888211299834291099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_26
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 437
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728e531be8fbf13d0800000000000000
+      internalID: -3233655387849365465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_27
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 373
+        width: 44
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0f9a8851a208380800000000000000
+      internalID: -8971124185746509623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_28
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 314
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1151b124e094a20800000000000000
+      internalID: 3046982299977847227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_29
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 306
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89821bd29c4ee4f20800000000000000
+      internalID: 3408913520672188568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_30
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 89
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fe8b5f659777840800000000000000
+      internalID: 5221775707356065537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_31
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 89
+        width: 65
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb06695db352db270800000000000000
+      internalID: 8267805429838799038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_32
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95302fd49412af00800000000000000
+      internalID: 1126485486427190686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_33
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 22
+        width: 122
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c17e2f3c8b209f0800000000000000
+      internalID: -503637056578708440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_34
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 27
+        width: 64
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7673f108dccb5e240800000000000000
+      internalID: 4820466566973831015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_35
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 47
+        width: 59
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3804a3753846a7880800000000000000
+      internalID: -8612460822125723517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_36
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 20
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8adfe8c53391ef0800000000000000
+      internalID: -137021841029093161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_37
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 31
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d850302b8c202890800000000000000
+      internalID: -7484933604637648685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_38
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 31
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e86ee074cf58280800000000000000
+      internalID: -9041543294753534403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_39
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 41
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d043616c72260a60800000000000000
+      internalID: 7639831735485808856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_40
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 15
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1749082b23393bb40800000000000000
+      internalID: 5454865419628221553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_41
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 15
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafa787377bef4f80800000000000000
+      internalID: -8120012705860440145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GearIcons_42
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 17
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87c0631bc4362ee0800000000000000
+      internalID: -1286282596759582833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GearIcons_0: -3737280077112748964
+      GearIcons_1: 537491038667194293
+      GearIcons_10: -8196639398469411967
+      GearIcons_11: 2274604975821242015
+      GearIcons_12: 6316215900298789098
+      GearIcons_13: -138183073505563033
+      GearIcons_14: 4305427923625899102
+      GearIcons_15: 5475312508480748585
+      GearIcons_16: -274836027239290680
+      GearIcons_17: 2868612153883550092
+      GearIcons_18: 6693166054982715884
+      GearIcons_19: 2923478692475462743
+      GearIcons_2: 222683102556262331
+      GearIcons_20: -6208531130183804688
+      GearIcons_21: -5326256666072976326
+      GearIcons_22: 155219507024967166
+      GearIcons_23: -8277594145918819387
+      GearIcons_24: 1690626795442475625
+      GearIcons_25: -5888211299834291099
+      GearIcons_26: -3233655387849365465
+      GearIcons_27: -8971124185746509623
+      GearIcons_28: 3046982299977847227
+      GearIcons_29: 3408913520672188568
+      GearIcons_3: 7070744216315093997
+      GearIcons_30: 5221775707356065537
+      GearIcons_31: 8267805429838799038
+      GearIcons_32: 1126485486427190686
+      GearIcons_33: -503637056578708440
+      GearIcons_34: 4820466566973831015
+      GearIcons_35: -8612460822125723517
+      GearIcons_36: -137021841029093161
+      GearIcons_37: -7484933604637648685
+      GearIcons_38: -9041543294753534403
+      GearIcons_39: 7639831735485808856
+      GearIcons_4: -891330883283649718
+      GearIcons_40: 5454865419628221553
+      GearIcons_41: -8120012705860440145
+      GearIcons_42: -1286282596759582833
+      GearIcons_5: 5283886887101308713
+      GearIcons_6: -7524572990540076253
+      GearIcons_7: -6225225069872615402
+      GearIcons_8: 9150604197095614931
+      GearIcons_9: 6556067689479203943
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>Loads backend data into the text and hit areas already placed in each scene.</summary>
-public sealed class ApiSceneController : MonoBehaviour
+public sealed partial class ApiSceneController : MonoBehaviour
 {
     static ApiSceneController active;
     MonsterWarsApiClient api;
@@ -25,18 +25,21 @@ public sealed class ApiSceneController : MonoBehaviour
     int selectedIndex;
     int page;
 
-    [Serializable] class PetList { public string selectedUserPetId; public Pet[] pets; }
-    [Serializable] class Pet { public string id; public string code; public string nameVi; public string nickname; public int level; public int exp; public int evolutionStage; public string element; public PetStats stats; public PetSkill[] skills; public NextEvolution nextEvolution; }
+    [Serializable] class PetList { public long selectedUserPetId; public Pet[] pets; }
+    [Serializable] class Pet { public string stageName; public long id; public string code; public string nameVi; public string nickname; public int level; public int exp; public int evolutionStage; public string element; public PetStats stats; public PetSkill[] skills; public NextEvolution nextEvolution; }
     [Serializable] class PetStats { public int maxHp; public int maxMana; public float manaRegen; public float moveSpeed; }
-    [Serializable] class PetSkill { public string nameVi; public string description; public bool unlocked; public int level; }
+    [Serializable] class PetSkill { public int skillId; public string nameVi; public string description; public bool unlocked; public int level; public Upgrade nextUpgradeCost; }
+    [Serializable] class Upgrade { public int gold; public int stones; }
+    int skillPage;
+    bool upgrading;
     [Serializable] class NextEvolution { public int stage; public string nameVi; public int requiredLevel; public int goldCost; public int stoneQty; }
     [Serializable] class QuestList { public Quest[] quests; }
-    [Serializable] class Quest { public int id; public string title; public string description; public int progress; public int target; public string status; public Reward reward; }
+    [Serializable] class Quest { public string period; public int id; public string title; public string description; public int progress; public int target; public string status; public Reward reward; }
     [Serializable] class AchievementList { public int unlocked; public int total; public Achievement[] achievements; }
     [Serializable] class Achievement { public int id; public string nameVi; public string description; public int progress; public int target; public bool unlocked; public bool claimed; public Reward reward; }
     [Serializable] class Reward { public int gold; public int gems; public int exp; }
     [Serializable] class ItemList { public Item[] items; }
-    [Serializable] class Item { public string code; public string nameVi; public string description; public int quantity; public string category; public string effectType; }
+    [Serializable] class Item { public bool equipped; public string slot; public string code; public string nameVi; public string description; public int quantity; public string category; public string effectType; }
     [Serializable] class ProfileResult { public User user; public Profile profile; public Stats stats; }
     [Serializable] class User { public string username; }
     [Serializable] class Profile { public string displayName; public string rank; public int level; public string totalExp; public string gold; public int gems; public int lastMapId = 0; }
@@ -78,6 +81,7 @@ public sealed class ApiSceneController : MonoBehaviour
         status = "";
         selectedIndex = 0;
         page = 0;
+        revision++;
         api = MonsterWarsApiClient.Ensure();
         petSprites = Resources.Load<PetSpriteCatalog>("MonsterWarsPetSpriteCatalog");
         if (scene == "MainMenu")
@@ -88,6 +92,7 @@ public sealed class ApiSceneController : MonoBehaviour
                 return;
             }
 
+            MountBook(true);
             if (!ApplyWalletCache()) SetWalletDisplay("--", "--");
             StartCoroutine(LoadMainMenuProfile());
             StartCoroutine(LoadPets());
@@ -97,8 +102,7 @@ public sealed class ApiSceneController : MonoBehaviour
         if (!api.IsAuthenticated) { ShowStatus("Hãy đăng nhập để tải dữ liệu."); return; }
 
         if (scene == "ProfileScene") StartCoroutine(LoadProfile());
-        else if (scene == "PlayerScene") StartCoroutine(LoadPets());
-        else if (scene.StartsWith("GamePlayMap", StringComparison.Ordinal)) StartCoroutine(LoadPets());
+        else if (scene == "PlayerScene") { MountBook(false); StartCoroutine(LoadPets()); }
         else if (scene == "QuestScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadQuests()); }
         else if (scene == "AchievementScene") { BindPager(); BindClaimButton(); StartCoroutine(LoadAchievements()); }
         else if (scene == "InventoryScene") { BindInventoryCategories(); StartCoroutine(LoadItems()); StartCoroutine(LoadInventoryWallet()); }
@@ -197,7 +201,7 @@ public sealed class ApiSceneController : MonoBehaviour
             var x = JsonUtility.FromJson<PetList>(raw);
             pets.Clear();
             if (x?.pets != null) pets.AddRange(x.pets);
-            long.TryParse(x?.selectedUserPetId, out selectedPetId);
+            selectedPetId=x?.selectedUserPetId ?? 0;
             if (scene == "PlayerScene") RenderPetList();
             else ApplySelectedPet();
         });
@@ -322,7 +326,7 @@ public sealed class ApiSceneController : MonoBehaviour
                 if (avatar != null)
                 {
                     avatar.enabled = owned;
-                    if (owned && petSprites != null) avatar.sprite = petSprites.Get(pets[i].code);
+                    if (owned && petSprites != null) avatar.sprite = PetForms.Get(pets[i].code,pets[i].evolutionStage);
                 }
                 if (name != null) name.text = owned ? DisplayPetName(pets[i]) : "";
                 if (level != null) level.text = owned ? $"Lv.{pets[i].level}   EXP {pets[i].exp}" : "";
@@ -338,42 +342,72 @@ public sealed class ApiSceneController : MonoBehaviour
                     }
                 }
 
-                if (name != null && owned && long.TryParse(pets[i].id, out var petId) && petId == selectedPetId)
+                if (name != null && owned && pets[i].id == selectedPetId)
                     name.color = new Color(1f, 0.84f, 0.25f);
             }
         }
-        Pet selected = pets.Find(p => { long.TryParse(p.id, out var id); return id == selectedPetId; }) ?? (pets.Count > 0 ? pets[0] : null);
+        Pet selected = pets.Find(p => p.id == selectedPetId) ?? (pets.Count > 0 ? pets[0] : null);
         if (selected != null)
         {
-            if (selectedPetId == 0) long.TryParse(selected.id, out selectedPetId);
+            if (selectedPetId == 0) selectedPetId=selected.id;
             SetText("CharName", DisplayPetName(selected));
             SetText("CharLevel", "Lv. " + selected.level);
             SetText("TitleText", "THÚ CỦA TÔI");
-            var skill = selected.skills != null && selected.skills.Length > 0 ? selected.skills[0] : null;
-            SetText("SkillName", skill != null ? skill.nameVi : "Chưa có kỹ năng");
+            var skill = selected.skills != null && selected.skills.Length > 0 ? selected.skills[skillPage % selected.skills.Length] : null;
+            SetText("SkillName", skill != null ? $"{skill.nameVi}  Lv.{skill.level}" : "Chưa có kỹ năng");
             SetText("SkillDesc", skill != null
                 ? $"{skill.description}\nHP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}"
                 : $"HP {selected.stats?.maxHp ?? 0}  •  MP {selected.stats?.maxMana ?? 0}  •  EXP {selected.exp}");
             ApplyPetSprite(FindRect("Image"), selected);
-            SetImageSprite(FindRect("SkillIcon"), selected);
+            var icon = FindRect("SkillIcon");
+            var kit = Resources.Load<BattleCatalog>("BattleCatalog")?.Get(selected.code);
+            if(icon && kit != null && skill != null){
+                var image = icon.GetComponent<Image>();
+                if(image) { image.sprite = kit.icons[skillPage%4]; image.raycastTarget = true; }
+                var cycle = icon.GetComponent<Button>() ?? icon.gameObject.AddComponent<Button>();
+                cycle.targetGraphic=image;
+                cycle.onClick.RemoveAllListeners();
+                cycle.onClick.AddListener(()=>{skillPage=(skillPage+1)%selected.skills.Length;RenderPetList();});
+                var cost = skill.nextUpgradeCost;
+                string label = cost==null ? "Tối đa" : $"Nâng cấp • {cost.gold} vàng + {cost.stones} đá";
+                var parent = FindRect("SkillDesc");
+                if(parent){
+                    var old=parent.Find("UpgradeSkill");
+                    if(old) { old.gameObject.SetActive(false); Destroy(old.gameObject); }
+                    var btn=CreateTextHitArea(parent,"UpgradeSkill",label,new Vector2(0,-.45f),new Vector2(1,0),18);
+                    btn.GetComponent<Image>().color=new Color(.06f,.14f,.23f,.95f);
+                    btn.interactable=cost!=null && cost.gold>0 && !upgrading;
+                    btn.onClick.AddListener(()=>StartCoroutine(UpgradeSkill(selected,skill)));
+                }
+            }
             Button equip = FindButton("EquipButton");
             if (equip != null) { equip.onClick.RemoveAllListeners(); equip.onClick.AddListener(() => SelectPetAt(pets.IndexOf(selected))); }
             Button evolve = FindButton("EvolveButton");
             if (evolve != null)
             {
                 evolve.onClick.RemoveAllListeners();
-                evolve.interactable = selected.nextEvolution != null && selected.level >= selected.nextEvolution.requiredLevel;
-                evolve.onClick.AddListener(() => StartCoroutine(EvolvePet(selected)));
+                evolve.interactable = true;
+                evolve.onClick.AddListener(() => PreviewForm(selected));
             }
         }
         else ShowStatus("Tài khoản chưa có thú.");
     }
 
+    IEnumerator UpgradeSkill(Pet pet,PetSkill skill)
+    {
+        if(upgrading)yield break;
+        upgrading=true;
+        bool ok=false;
+        yield return api.Request("POST",$"/api/pets/{pet.id}/skills/{skill.skillId}/upgrade","{}",_=>ok=true,HandleApiError);
+        upgrading=false;
+        if(ok){yield return LoadPets();yield return RefreshWallet();}
+    }
+
     void ApplySelectedPet()
     {
-        Pet selected = pets.Find(p => { long.TryParse(p.id, out var id); return id == selectedPetId; }) ?? (pets.Count > 0 ? pets[0] : null);
+        Pet selected = pets.Find(p => p.id == selectedPetId) ?? (pets.Count > 0 ? pets[0] : null);
         if (selected == null) return;
-        if (selectedPetId == 0) long.TryParse(selected.id, out selectedPetId);
+        if (selectedPetId == 0) selectedPetId=selected.id;
         if (scene == "MainMenu")
         {
             SetText("CharName", DisplayPetName(selected));
@@ -397,12 +431,12 @@ public sealed class ApiSceneController : MonoBehaviour
     void ApplyPetSprite(Transform root, Pet pet)
     {
         if (root == null || pet == null || petSprites == null) return;
-        Sprite sprite = petSprites.Get(pet.code);
+        Sprite sprite = PetForms.Get(pet.code,pet.evolutionStage);
         if (sprite == null) return;
         var images = root.GetComponentsInChildren<Image>(true);
         foreach (var image in images)
         {
-            if (image.sprite == petSprites.dragon || image.sprite == petSprites.wolf || image.sprite == petSprites.carnivorousPlant)
+            if ((image.sprite && image.sprite.name.StartsWith("Form_")) || image.sprite == petSprites.dragon || image.sprite == petSprites.wolf || image.sprite == petSprites.carnivorousPlant)
                 image.sprite = sprite;
         }
     }
@@ -411,7 +445,7 @@ public sealed class ApiSceneController : MonoBehaviour
     {
         if (root == null || pet == null || petSprites == null) return;
         var image = root.GetComponent<Image>() ?? root.GetComponentInChildren<Image>(true);
-        var sprite = petSprites.Get(pet.code);
+        var sprite = PetForms.Get(pet.code,pet.evolutionStage);
         if (image != null && sprite != null)
         {
             image.sprite = sprite;
@@ -422,19 +456,9 @@ public sealed class ApiSceneController : MonoBehaviour
     void SelectPetAt(int index)
     {
         if (index < 0 || index >= pets.Count) return;
-        long.TryParse(pets[index].id, out var id);
+        long id=pets[index].id;
         StartCoroutine(api.Request("PUT", "/api/pets/selected", JsonUtility.ToJson(new SelectPet { userPetId = id }),
             _ => { selectedPetId = id; RenderPetList(); }, HandleApiError));
-    }
-
-    IEnumerator EvolvePet(Pet selected)
-    {
-        if (selected == null || selected.nextEvolution == null) yield break;
-        yield return api.Request("POST", "/api/pets/" + selected.id + "/evolve", "{}", _ =>
-        {
-            StartCoroutine(LoadPets());
-            StartCoroutine(RefreshWallet());
-        }, HandleApiError);
     }
 
     void RenderQuestPage()
@@ -632,6 +656,7 @@ public sealed class ApiSceneController : MonoBehaviour
         button.onClick.AddListener(() => { category = value; StartCoroutine(LoadItems()); });
     }
 
+    Image itemPreview;
     void RenderInventory()
     {
         var background = FindRect("InventoryBG");
@@ -646,6 +671,17 @@ public sealed class ApiSceneController : MonoBehaviour
             var label = use.GetComponentInChildren<TMP_Text>(true);
             if (label != null) label.text = "DÙNG";
         }
+        if(!itemPreview){
+            var go=new GameObject("ItemPreview",typeof(RectTransform),typeof(Image));
+            go.transform.SetParent(background,false);
+            itemPreview=go.GetComponent<Image>();
+            itemPreview.preserveAspect=true;
+            itemPreview.raycastTarget=false;
+            itemPreview.rectTransform.anchorMin=new Vector2(.79f,.565f);
+            itemPreview.rectTransform.anchorMax=new Vector2(.95f,.75f);
+            itemPreview.rectTransform.offsetMin=itemPreview.rectTransform.offsetMax=Vector2.zero;
+        }
+        itemPreview.enabled=false;
         Transform root = background.Find("ApiItemSlots");
         if (root == null)
         {
@@ -654,7 +690,7 @@ public sealed class ApiSceneController : MonoBehaviour
             var holderRect = holder.GetComponent<RectTransform>();
             holderRect.anchorMin = Vector2.zero; holderRect.anchorMax = Vector2.one; holderRect.offsetMin = Vector2.zero; holderRect.offsetMax = Vector2.zero;
         }
-        for (int i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject);
+        for (int i = root.childCount - 1; i >= 0; i--){root.GetChild(i).gameObject.SetActive(false);Destroy(root.GetChild(i).gameObject);}
         int count = Mathf.Min(items.Count, 24);
         for (int i = 0; i < count; i++)
         {
@@ -662,9 +698,18 @@ public sealed class ApiSceneController : MonoBehaviour
             int index = i;
             int col = i % 6, row = i / 6;
             // Coordinates match the six-by-four slots drawn in BGBag.png.
-            var slot = CreateTextHitArea(root, "ApiItem_" + i, $"{item.nameVi}\nx{item.quantity}",
-                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f),
-                new Vector2(0.279f + col * 0.072f, 0.686f - row * 0.143f), 20, new Vector2(120, 120));
+            var center=new Vector2(.277f+.083f*col,.675f-.142f*row);
+            var slot=CreateTextHitArea(root,"ApiItem_"+i,item.equipped?"Đang đeo":"×"+item.quantity,
+                center-new Vector2(.036f,.059f),center+new Vector2(.036f,.059f),18);
+            var icon=new GameObject("Icon",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
+            icon.transform.SetParent(slot.transform,false);
+            icon.sprite=Resources.Load<BattleCatalog>("BattleCatalog").Icon(item.code);
+            icon.enabled=icon.sprite!=null;icon.preserveAspect=true;icon.raycastTarget=false;
+            icon.rectTransform.anchorMin=new Vector2(.05f,.24f);icon.rectTransform.anchorMax=new Vector2(.95f,1);
+            icon.rectTransform.offsetMin=icon.rectTransform.offsetMax=Vector2.zero;
+            var caption=slot.GetComponentInChildren<TMP_Text>();
+            caption.rectTransform.anchorMax=new Vector2(1,.28f);
+            if(item.equipped)caption.color=goldInk;
             slot.onClick.AddListener(() => SelectItem(index));
         }
         OverlayText(background, "ApiItemDetailName", new Vector2(0.77f, 0.48f), new Vector2(0.97f, 0.55f), "Chọn vật phẩm", 22);
@@ -672,8 +717,10 @@ public sealed class ApiSceneController : MonoBehaviour
         var useButton = FindButton("UseButton");
         if (useButton == null)
         {
-            var createdUseButton = CreateTextHitArea(root, "UseButton", "DÙNG", new Vector2(0.775f, 0.17f), new Vector2(0.865f, 0.24f), 22);
-            createdUseButton.interactable = false;
+            var createdUseButton = CreateTextHitArea(background, "UseButton", "DÙNG", new Vector2(0.775f, 0.17f), new Vector2(0.96f, 0.24f), 23);
+            var bg=createdUseButton.GetComponent<Image>();
+            bg.sprite=Resources.Load<Sprite>("ClaimButtonBackground");bg.color=Color.white;
+            createdUseButton.interactable=false;
         }
     }
 
@@ -682,14 +729,22 @@ public sealed class ApiSceneController : MonoBehaviour
         if (index < 0 || index >= items.Count) return;
         selectedIndex = index;
         var item = items[index];
+        itemPreview.sprite=Resources.Load<BattleCatalog>("BattleCatalog").Icon(item.code);
+        itemPreview.enabled=itemPreview.sprite!=null;
         SetOverlayText("ApiItemDetailName", item.nameVi);
         SetOverlayText("ApiItemDetailDesc", item.description);
         var use = FindButton("UseButton");
         if (use != null)
         {
             use.onClick.RemoveAllListeners();
-            use.interactable = item.effectType == "grant_exp";
+            use.interactable = item.effectType == "grant_exp" || item.category=="equipment";
             var label = use.GetComponentInChildren<TMP_Text>(true);
+            if(item.category=="equipment"){
+                SetOverlayText("ApiItemDetailDesc",item.slot+" • "+item.description);
+                if(label)label.text=item.equipped?"THÁO":"TRANG BỊ";
+                use.onClick.AddListener(()=>{use.interactable=false;StartCoroutine(EquipItem(item,false));});
+                return;
+            }
             if (label != null) label.text = item.effectType == "grant_exp" ? "DÙNG" : "TRONG TRẬN";
             use.onClick.AddListener(() => StartCoroutine(UseItemAt(index)));
         }
@@ -702,7 +757,7 @@ public sealed class ApiSceneController : MonoBehaviour
         if (item.effectType != "grant_exp") { ShowStatus("Vật phẩm này chỉ dùng được trong trận."); yield break; }
         if (pets.Count == 0) yield return LoadPets();
         long petId = selectedPetId;
-        if (petId == 0 && pets.Count > 0) long.TryParse(pets[0].id, out petId);
+        if (petId == 0 && pets.Count > 0) petId=pets[0].id;
         if (petId == 0) { ShowStatus("Cần có thú để dùng vật phẩm."); yield break; }
         yield return api.Request("POST", "/api/inventory/use", JsonUtility.ToJson(new UseItem { itemCode = item.code, quantity = 1, userPetId = petId }),
             _ => StartCoroutine(LoadItems()), HandleApiError);
@@ -791,7 +846,7 @@ public sealed class ApiSceneController : MonoBehaviour
         }
     }
 
-    static string DisplayPetName(Pet pet) => string.IsNullOrEmpty(pet.nickname) ? (string.IsNullOrEmpty(pet.nameVi) ? pet.code : pet.nameVi) : pet.nickname;
+    static string DisplayPetName(Pet pet) => string.IsNullOrEmpty(pet.nickname) ? (pet.stageName ?? pet.nameVi ?? pet.code) : pet.nickname;
     static string FormatPlayTime(int seconds) => seconds < 3600
         ? TimeSpan.FromSeconds(seconds).ToString(@"m\m\ ss\s")
         : TimeSpan.FromSeconds(seconds).ToString(@"h\h\ mm\m");

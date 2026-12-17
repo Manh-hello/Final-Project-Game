@@ -1,6 +1,6 @@
 {
   "generator": "built-in image_gen",
-  "reference_image": "Assets/Sprites/Backgrounds/BGFlash.png",
+  "reference_image": "Assets/Art/Sprites/Backgrounds/BGFlash.png",
   "reference_scene": "Assets/Scenes/LoadingScene.unity",
   "status": "Art only. No Unity scenes, prefabs, colliders or gameplay mechanics created.",
   "assets": {

@@ -19,6 +19,11 @@ public class Health : MonoBehaviour
     public event Action OnDied;
 
     void Awake() => Current = maxHealth;
+    public void ResetForBattle(int hp)
+    {
+        Current = maxHealth = Mathf.Max(1,hp);
+        OnChanged?.Invoke(Current, Max);
+    }
     void Start() => OnChanged?.Invoke(Current, maxHealth);
 
     public void TakeDamage(int amount)

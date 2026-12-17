@@ -1,3 +1,4 @@
+import { bonuses, gear } from '../services/gear.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -9,7 +10,7 @@ import { parseBigId } from '../utils/ids.js';
 import { badRequest, conflict, notFound } from '../utils/httpError.js';
 import { changeCurrency } from '../services/currency.js';
 import { addItem } from '../services/inventory.js';
-import { addPetExp } from '../services/pets.js';
+import { addPetExp, grantPet } from '../services/pets.js';
 import { trackQuest } from '../services/quests.js';
 import { syncAchievements } from '../services/achievements.js';
 
@@ -40,7 +41,9 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
       userPetId = p.selectedUserPetId;
     }
     if (!userPetId) throw badRequest('NO_PET_SELECTED', 'Chưa chọn thú');
-    const pet = await tx.userPet.findFirst({ where: { id: userPetId, userId }, include: { pet: true } });
+    const pet = await tx.userPet.findFirst({ where: { id: userPetId, userId }, include: {
+      skills: true, pet: { include: { evolutions: true, skills: { include: { skill: true }, orderBy: { slotIndex: 'asc' } } } }
+    } });
     if (!pet) throw notFound('PET_NOT_FOUND', 'Bạn không sở hữu thú này');
 
     // Ván cũ bị bỏ dở -> đánh dấu abandoned (không thưởng)
@@ -49,6 +52,8 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
       data: { status: 'abandoned', endedAt: new Date() },
     });
 
+    const mult = Number(pet.pet.evolutions.find(e => e.stage === pet.evolutionStage)?.statMultiplier ?? 1);
+    const bonus=await bonuses(tx,userId);
     const session = await tx.gameSession.create({ data: { userId, mapId: map.id, userPetId } });
     await tx.userMap.update({ where: { userId_mapId: { userId, mapId: map.id } }, data: { timesPlayed: { increment: 1 } } });
     await tx.playerProfile.update({ where: { userId }, data: { lastMapId: map.id, selectedUserPetId: userPetId } });
@@ -57,9 +62,14 @@ router.post('/start', validate(startSchema), asyncHandler(async (req, res) => {
     return {
       sessionId: session.id,
       map: { id: map.id, code: map.code, loadingScene: map.loadingScene },
-      pet: { userPetId, code: pet.pet.code, level: pet.level, evolutionStage: pet.evolutionStage },
+      pet: { userPetId, code: pet.pet.code, stageName:pet.pet.evolutions.find(e=>e.stage===pet.evolutionStage)?.nameVi, level: pet.level, evolutionStage: pet.evolutionStage,
+        maxHp: Math.round((pet.pet.baseHp + pet.pet.hpPerLevel*(pet.level-1))*mult) + bonus.hp,
+        maxMana: Math.round((pet.pet.baseMana + pet.pet.manaPerLevel*(pet.level-1))*mult) + bonus.mana,
+        speed: Number(pet.pet.moveSpeed)+bonus.speed, regen: pet.pet.manaRegen,
+        skills: pet.pet.skills.map(({skill})=>({...skill,level:pet.skills.find(x=>x.skillId===skill.id)?.level ?? 1})),
+      },
       spawns: spawns.map((s) => ({
-        monsterCode: s.monster.code, totalToSpawn: s.totalToSpawn, maxAlive: s.maxAlive,
+        monsterCode: s.monster.code, nameVi: s.monster.nameVi, totalToSpawn: s.totalToSpawn, maxAlive: s.maxAlive,
         spawnInterval: s.spawnInterval, maxHp: s.monster.maxHp, attackDamage: s.monster.attackDamage,
       })),
     };
@@ -146,6 +156,7 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
     if (dropMap.size) {
       const items = await tx.item.findMany({ where: { id: { in: [...dropMap.keys()] } }, select: { id: true, code: true, nameVi: true } });
       for (const it of items) {
+        if(gear[it.code] && await tx.userItem.findFirst({where:{userId,itemId:it.id,quantity:{gt:0}}})) continue;
         const qty = dropMap.get(it.id);
         await tx.gameSessionDrop.create({ data: { sessionId, itemId: it.id, quantity: qty } });
         await addItem(tx, userId, it.id, qty);
@@ -181,6 +192,16 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
 
     // --- tiến trình map + mở map kế tiếp
     const unlockedMaps = [];
+    let newPet = null;
+    if (win && ['GamePlayMap1','GamePlayMap2'].includes(s.map.code)) {
+      const candidates = await tx.pet.findMany({where:{isStarter:true,isActive:true},orderBy:{id:'asc'}});
+      const owned = await tx.userPet.findMany({where:{userId}});
+      const next = candidates.find(p => !owned.some(o => o.petId === p.id));
+      if(next && owned.length < (s.map.code === 'GamePlayMap1' ? 2 : 3)) {
+        await grantPet(tx,userId,next.id);
+        newPet = next.nameVi;
+      }
+    }
     if (win) {
       const um = await tx.userMap.findUnique({ where: { userId_mapId: { userId, mapId: s.mapId } } });
       await tx.userMap.update({
@@ -216,7 +237,7 @@ router.post('/:id/finish', validate(finishSchema), asyncHandler(async (req, res)
       drops,
       pet: { userPetId: s.userPetId, ...pet },
       unlockedMaps,
-      newAchievements,
+      newPet, newAchievements,
     };
   }, { timeout: 20000 });
 

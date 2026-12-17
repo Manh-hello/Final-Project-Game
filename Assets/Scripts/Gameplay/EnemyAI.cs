@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Thay thế EnemyPatrol: tuần tra -> thấy Player thì đuổi -> đủ gần thì tấn công.
 [RequireComponent(typeof(Rigidbody2D), typeof(Health))]
-public class EnemyAI : MonoBehaviour
+public partial class EnemyAI : MonoBehaviour
 {
     public static int Alive { get; private set; }
 
@@ -34,12 +34,64 @@ public class EnemyAI : MonoBehaviour
     Vector2 startPos;
     int dir = 1;
     float nextAttack;
+    Sprite[] frames;
+    BattleSession battle;
+    float flash, slow, stun, swing, push;
+    int rank;
+    public bool ActiveTarget => isActiveAndEnabled && !health.IsDead;
+    public float Radius => transform.localScale.x * .5f;
+
+    public void Setup(BattleSession.Spawn spec, Sprite[] poses, int tier, BattleSession owner)
+    {
+        state=State.Patrol;
+        flash=slow=stun=swing=push=nextAttack=0;
+        rb.linearVelocity=Vector2.zero;
+        sr.color=Color.white;
+        frames=poses; rank=tier;
+        if(anim && frames!=null) anim.enabled=false;
+        if(frames!=null)sr.sprite=frames[0];
+        attackTrigger="";
+        sr.sortingOrder=8;
+        transform.localScale=Vector3.one*(tier==2?1.95f:tier==1?1.18f:1);
+        health.ResetForBattle(spec.maxHp);
+        attackDamage=spec.attackDamage;
+        chaseSpeed=tier==2?3.3f:tier==1?2.2f:2.75f;
+        attackRange=tier==2?.8f:tier==1?.65f:.32f;
+        detectRange=loseRange=250;
+        rb.gravityScale=0;
+        rb.freezeRotation=true;
+        myCol.isTrigger=true;
+        battle=owner;
+        BeginPattern(spec.monsterCode);
+        sr.sortingLayerID=battle.GetComponent<SpriteRenderer>().sortingLayerID;
+        sr.sharedMaterial=battle.GetComponent<SpriteRenderer>().sharedMaterial;
+        Physics2D.IgnoreCollision(myCol,battle.GetComponent<Collider2D>());
+    }
+    public void Strike(string code,int amount,int facing,bool critical)
+    {
+        if(health.IsDead)return;
+        flash=Time.time+.12f;
+        if(code=="dragon_echo" || code=="plant_bite"){
+            stun=Time.time+(rank==2?.25f:.85f);push=facing*(rank==2?3:8);
+        }
+        if(code=="wolf_howl" || code=="thorn_vine")slow=Time.time+2;
+        if(critical)DamagePopup.Spawn(transform.position+Vector3.up*1.5f,"CRIT",Color.yellow);
+        health.TakeDamage(amount);
+        if(!health.IsDead && (code=="plant_venom"||code=="fire_breath"))StartCoroutine(Burn(amount/4));
+    }
+    System.Collections.IEnumerator Burn(int damage){
+        for(int i=0;i<3;i++){
+            yield return new WaitForSeconds(.55f);
+            if(health.IsDead)yield break;
+            health.TakeDamage(damage);
+        }
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() => Alive = 0;
 
     void OnEnable() => Alive++;
-    void OnDisable() => Alive--;
+    void OnDisable() { Alive--; ClearWarning(); }
 
     void Awake()
     {
@@ -49,7 +101,7 @@ public class EnemyAI : MonoBehaviour
         myCol = GetComponent<Collider2D>();
         anim = GetComponent<Animator>();
         startPos = transform.position;
-        health.OnDied += () => Destroy(gameObject);
+        health.OnDied += () => { if(battle){battle.Fall(sr);gameObject.SetActive(false);} else Destroy(gameObject); };
     }
 
     void Start()
@@ -60,6 +112,19 @@ public class EnemyAI : MonoBehaviour
 
     void FixedUpdate()
     {
+        if(battle){
+            sr.color=Time.time<flash?new Color(1,.35f,.28f):Time.time<slow?Color.cyan:Color.white;
+            if(frames!=null)sr.sprite=frames[Time.time<swing?2:(int)(Time.time*5)%2];
+            sr.flipX=frames!=null?dir>0:dir<0;
+            if(Time.time<stun){
+                ClearWarning();
+                rb.linearVelocity=new Vector2(push,0);
+                push=Mathf.MoveTowards(push,0,35*Time.fixedDeltaTime);
+                return;
+            }
+            TickPattern();
+            return;
+        }
         bool playerAlive = player && playerHealth && !playerHealth.IsDead;
         float dist = playerAlive ? Vector2.Distance(transform.position, player.position) : float.MaxValue;
 
@@ -91,20 +156,25 @@ public class EnemyAI : MonoBehaviour
     void DoChase()
     {
         dir = player.position.x >= transform.position.x ? 1 : -1;
-        Move(dir * chaseSpeed);
+        if(battle){
+            Vector2 heading=player.position-transform.position;
+            rb.linearVelocity=heading.normalized*chaseSpeed*(Time.time<slow?.4f:1);
+        } else Move(dir * chaseSpeed);
     }
 
     void DoAttack()
     {
         dir = player.position.x >= transform.position.x ? 1 : -1;
-        Move(0f);
-        if (sr) sr.flipX = dir < 0;
+        if(battle)rb.linearVelocity=Vector2.zero;
+        else Move(0f);
+        if (sr) sr.flipX = frames!=null?dir>0:dir<0;
 
         if (Time.time < nextAttack) return;
         nextAttack = Time.time + attackCooldown;
 
         if (anim && !string.IsNullOrEmpty(attackTrigger)) anim.SetTrigger(attackTrigger);
-        playerHealth.TakeDamage(attackDamage);
+        swing=Time.time+.28f;
+        if(!battle||!battle.Dashing)playerHealth.TakeDamage(attackDamage);
     }
 
     void Move(float vx)

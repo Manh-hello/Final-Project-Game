@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 /// <summary>Builds the forest from the existing artwork, with separate reusable sprite/prefab assets.</summary>
 public static class ForestMapBuilder
 {
-    const string Atlas = "Assets/Sprites/Environment/ForestAtlas.png";
+    const string Atlas = "Assets/Art/Sprites/Environment/Forest/ForestAtlas.png";
     const string Prefabs = "Assets/Prefabs/Environment/Forest";
     const string RootName = "ForestMap_Designed";
     static readonly string[] Names = ("Tree_Ancient Tree_Round Canopy_Hanging Tree_Tall Tree_Young Vine_Loop Vine_Short Vine_Long Vine_Arch Leaves_Cluster Leaves_Broad Fern_Large Bush_Large Shrub_Large Flower_RedTall Flower_OrangeTall Flower_Purple Flower_Blue Bush_RockMoss Flower_Pink Flower_Yellow Bush_Round Grass_Tall Bush_Moss Bush_Small Bush_Wide Grass_Tuft Rock_Small Grass_Sprout Grass_Low Rock_Tower Rock_Large Rock_Pointed Log_Fallen Rock_Tall Stump_Old Rock_RoundA Rock_RoundB Rock_RoundC Mushroom_BlueLarge Mushroom_PurpleTall Lotus_Large Mushroom_PurpleCluster Flower_MagicBush Crystal_CyanA Flower_MagicTall Mushroom_Orange Mushroom_BlueSmall Crystal_CyanB Mushroom_PurpleSmall Crystal_Pink Plant_Moss Mushroom_OrangeSmall Flower_MagicSmall Waterfall_Rocks Waterfall_Stream Pond_Forest Sparkle_CyanA Sparkle_CyanB Sparkle_PinkA Sparkle_BlueA Water_Splash Sparkle_TinyCyan Sparkle_PinkB Water_Ripple Sparkle_BlueB Sparkle_CyanSmall Sparkle_CyanTiny Sparkle_BlueSmall Sparkle_PinkSmall Sparkle_Purple Sparkle_PinkC Sparkle_BlueTiny Ground_Pillar Ground_SlopeDown Ground_SlopeUp Ground_Long Ground_Short").Split(' ');
@@ -28,11 +28,11 @@ public static class ForestMapBuilder
             throw new InvalidOperationException("Open GamePlayMap1 in Edit mode first.");
         if (scene.GetRootGameObjects().Any(g => g.name == RootName))
             throw new InvalidOperationException("The designed map already exists. Move or rename it before building another.");
-        Folder("Assets/Sprites/Environment"); Folder(Prefabs); Folder("Assets/Materials/Environment");
+        Folder("Assets/Art/Sprites/Environment/Forest"); Folder(Prefabs); Folder("Assets/Art/Materials/Environment");
         if (!AssetDatabase.LoadAssetAtPath<Texture2D>(Atlas))
         {
-            string source = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/Items/Map1_Environment.png")
-                ? "Assets/Sprites/Items/Map1_Environment.png" : "Assets/Sprites/Items/map1_resources.png";
+            string source = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Sprites/Environment/Forest/Source/Map1_Environment.png")
+                ? "Assets/Art/Sprites/Environment/Forest/Source/Map1_Environment.png" : "Assets/Art/Sprites/Environment/Forest/Source/map1_resources_unity_grid.png";
             if (!AssetDatabase.CopyAsset(source, Atlas)) throw new InvalidOperationException("Could not copy the forest atlas.");
         }
         var importer = (TextureImporter)AssetImporter.GetAtPath(Atlas);
@@ -68,8 +68,8 @@ public static class ForestMapBuilder
             outlineProvider.SetOutlines(piece.guid, Outlines(piece, labels, texture.width, texture.height));
         provider.Apply(); importer.SaveAndReimport();
         importer.isReadable = false; importer.SaveAndReimport();
-        unlit = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Environment/Forest_Unlit.mat");
-        if (!unlit) { unlit = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default")); AssetDatabase.CreateAsset(unlit, "Assets/Materials/Environment/Forest_Unlit.mat"); }
+        unlit = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/Environment/Forest_Unlit.mat");
+        if (!unlit) { unlit = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default")); AssetDatabase.CreateAsset(unlit, "Assets/Art/Materials/Environment/Forest_Unlit.mat"); }
         prefabs = new Dictionary<string, GameObject>();
         foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(Atlas).OfType<Sprite>()) MakePrefab(sprite);
         rng = new System.Random(1427); instances = 0;
