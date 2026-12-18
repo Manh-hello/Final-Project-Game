@@ -12,14 +12,14 @@
 
 [CrystalField](../Assets/Scripts/Gameplay/CrystalField.cs) chuyển qua GamePlayMap1 và lưu tên chế độ để BattleSession nhận. Vì vậy nhìn thấy GamePlayMap1 trong Editor khi vào PvP là hành vi dự kiến. Cả hai chế độ đặc biệt dùng chuỗi room. Trận cày cấp dùng sessionId.
 
-## Theo một lần nhấn J
+## Theo một lần nhấn H
 
 1. [SkillManager](../Assets/Scripts/Core/SkillManager.cs) đọc Keyboard.current. [BattleHud.Bind](../Assets/Scripts/Gameplay/BattleHud.cs) đặt phím theo vị trí. Nút HUD cũng gọi BattleSession.Cast với chỉ số ô.
 2. [BattleSession.Cast](../Assets/Scripts/Gameplay/BattleSession.cs) kiểm tra Ready, Ended, tạm dừng và hồi chiêu. PvP chuyển sang pendingCast. PvE kiểm tra mana, ghi castTime, phát âm thanh, xử lý lướt hoặc hồi máu nếu có.
 3. [DragonCast.cs](../Assets/Scripts/Gameplay/DragonCast.cs) đồng bộ tư thế, âm thanh và hiệu ứng theo thời gian ra đòn trong [fighter.js](../monster-wars-api/src/services/fighter.js). Cào và Phun lửa bắt đầu sau 0,16 giây, Cầu lửa sau 0,22 giây và Thét sau 0,18 giây. Phun lửa bám theo Rồng trong 0,9 giây. Mỗi mục tiêu chỉ nhận sát thương một lần mỗi lượt tung chiêu.
 4. [EnemyAI.Strike](../Assets/Scripts/Gameplay/EnemyAI.cs) xử lý trạng thái và gọi Health.TakeDamage. OnDied dẫn đến ẩn địch, CountKill và cập nhật HUD. Địch phun độc hoặc cháy có thể chết sau cú đánh ban đầu.
 
-| Thú | J | K | L | H |
+| Thú | H · Đánh thường | J · Chiêu 1 | K · Chiêu 2 | L · Chiêu 3 |
 | --- | --- | --- | --- | --- |
 | Dragon | Cào | Phun lửa | Hỏa cầu | Thét |
 | Wolf | Vuốt lửa | Nanh lửa | Hú trăng | Lướt lửa |

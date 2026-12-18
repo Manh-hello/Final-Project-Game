@@ -14,7 +14,7 @@ public sealed partial class BattleHud : MonoBehaviour
     string bossName;
     readonly Image[] masks=new Image[4];
     readonly Text[] timers=new Text[4];
-    readonly Key[] keys={Key.J,Key.K,Key.L,Key.H};
+    readonly Key[] keys={Key.H,Key.J,Key.K,Key.L};
     Button primary,back,pause,copyInvite;
     float shake;
     Font font;
@@ -213,7 +213,7 @@ public sealed partial class BattleHud : MonoBehaviour
         }
         if(Time.timeScale==0){Time.timeScale=1;battle.PauseMusic(false);modal.gameObject.SetActive(false);return;}
         Time.timeScale=0;battle.PauseMusic(true);
-        Open("TẠM DỪNG","A/D di chuyển • W/Space nhảy hoặc bay • S hạ cánh\nJ • K • L • H để dùng kỹ năng\nQ dùng trái hồi máu   •   Esc tiếp tục","Tiếp tục",Pause);
+        Open("TẠM DỪNG","A/D di chuyển • W/Space nhảy hoặc bay • S hạ cánh\nH đánh thường • J, K, L dùng chiêu 1, 2, 3\nQ dùng trái hồi máu   •   Esc tiếp tục","Tiếp tục",Pause);
         stats.text=$"Đã hạ {battle.Kills} quái     •     {battle.Chests}/2 rương";
     }
     public void Error(string msg,Action retry)=>Open("Kết nối trận đấu",msg,"Thử lại",retry);

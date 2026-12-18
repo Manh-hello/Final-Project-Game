@@ -38,8 +38,10 @@ public class PlayerSkills : MonoBehaviour
 
         var k = Keyboard.current;
         if (k == null) return;
-        if (k.jKey.wasPressedThisFrame) UseSkill(0);
-        if (k.kKey.wasPressedThisFrame) UseSkill(1);
+        if (k.hKey.wasPressedThisFrame) UseSkill(0);
+        if (k.jKey.wasPressedThisFrame) UseSkill(1);
+        if (k.kKey.wasPressedThisFrame) UseSkill(2);
+        if (k.lKey.wasPressedThisFrame) UseSkill(3);
     }
 
     public void UseSkill(int index)

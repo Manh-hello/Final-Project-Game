@@ -21,7 +21,7 @@
 
 ## Điều khiển và kỹ năng
 
-Rồng giữ W hoặc Space để bay, S để hạ độ cao. Các thú khác chỉ nhảy khi đứng trên mặt đất hoặc bậc. Bấm W, Space hoặc mũi tên lên để nhảy một lần. Giữ phím sẽ không tự nhảy tiếp. J, K, L, H sử dụng bốn chiêu.
+Rồng giữ W hoặc Space để bay, S để hạ độ cao. Các thú khác chỉ nhảy khi đứng trên mặt đất hoặc bậc. Bấm W, Space hoặc mũi tên lên để nhảy một lần. Giữ phím sẽ không tự nhảy tiếp. H đánh thường. J, K, L lần lượt dùng chiêu 1, 2, 3.
 
 Cấp kỹ năng hiệu lực ở PvE bằng cấp đã học, giới hạn bởi cấp của thú sở hữu. Không thể mua cấp vượt quá cấp thú hoặc vượt 10. Nếu đã học cao hơn từ bản trước, cấp đã mua vẫn còn và tự có hiệu lực khi thú đủ cấp.
 

@@ -1333,7 +1333,7 @@ MonoBehaviour:
     cooldown: 0
     animTrigger: 
     cooldownImage: {fileID: 0}
-    hotkey: 24
+    hotkey: 22
     moveForward: 1
     speed: 8
     lifeTime: 3
@@ -1351,7 +1351,7 @@ MonoBehaviour:
     cooldown: 0
     animTrigger: 
     cooldownImage: {fileID: 0}
-    hotkey: 25
+    hotkey: 24
     moveForward: 0
     speed: 8
     lifeTime: 3
@@ -1369,7 +1369,7 @@ MonoBehaviour:
     cooldown: 0
     animTrigger: 
     cooldownImage: {fileID: 0}
-    hotkey: 26
+    hotkey: 25
     moveForward: 1
     speed: 8
     lifeTime: 3
@@ -1387,7 +1387,7 @@ MonoBehaviour:
     cooldown: 0
     animTrigger: 
     cooldownImage: {fileID: 0}
-    hotkey: 23
+    hotkey: 26
     moveForward: 1
     speed: 8
     lifeTime: 3

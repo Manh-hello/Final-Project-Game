@@ -167,7 +167,7 @@ Module DOTween của Demigiant cho Utils. Đọc khi cần đối chiếu extens
 
 [PlayerSkills.cs](../Assets/Scripts/Core/PlayerSkills.cs) · `PlayerSkills`
 
-Bộ Skill cũ chứa effectPrefab, spawnPoint, Animator và hồi chiêu. Khi sửa phím J K L H của bản build, xem SkillManager và BattleHud.
+Bộ Skill cũ chứa effectPrefab, spawnPoint, Animator và hồi chiêu. Khi sửa phím H J K L của bản build, xem SkillManager và BattleHud.
 
 - Trường riêng có SerializeField — `sprite`
 - Phương thức — `Awake`, `Update`, `UseSkill`, `GetAimDirection`, `FindNearestEnemy`
